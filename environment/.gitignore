@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+.DS_Store
+
+# Large outputs kept out of the repo; the scripts rebuild them (see README).
+results/regrasp_examples/*
+!results/regrasp_examples/maze_005.pkl
+figures/baseline_demo*.html
+
+# LaTeX build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+
+# Team documents kept outside the repo
+Progress_*.pdf
+Project Proposal.pdf
+next_steps_plan.md

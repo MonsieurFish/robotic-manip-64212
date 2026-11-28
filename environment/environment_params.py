@@ -96,7 +96,7 @@ class EnvironmentParams:
     max_block_lift: float = 0.02
 
     # Each roof must leave at least this much of the block uncovered so that
-    # some grasp is always possible. (The WSG palm is 7.25 cm long in this
+    # some grasp is always possible. (The WSG palm is 5 cm long in this
     # direction, plus some margin.)
     min_uncovered_block_length: float = 0.10
 

@@ -1,0 +1,222 @@
+[1/120] seed 3: skipped: The block alone cannot get from the start to the goal.  (2 s elapsed)
+[2/120] seed 2: skipped: The block alone cannot get from the start to the goal.  (2 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[3/120] seed 5: ok, 8693 edges, 91 s  (92 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[4/120] seed 0: ok, 8120 edges, 97 s  (98 s elapsed)
+[5/120] seed 4: ok, 6385 edges, 102 s  (103 s elapsed)
+[6/120] seed 6: ok, 7406 edges, 102 s  (105 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[7/120] seed 1: ok, 8612 edges, 128 s  (129 s elapsed)
+[8/120] seed 7: ok, 8706 edges, 131 s  (134 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[9/120] seed 10: ok, 4849 edges, 57 s  (160 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[10/120] seed 9: ok, 4989 edges, 78 s  (177 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[11/120] seed 8: ok, 12061 edges, 113 s  (206 s elapsed)
+[12/120] seed 11: ok, 8368 edges, 106 s  (212 s elapsed)
+[13/120] seed 17: skipped: The block alone cannot get from the start to the goal.  (214 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[14/120] seed 18: skipped: The block alone cannot get from the start to the goal.  (216 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[15/120] seed 12: ok, 7620 edges, 112 s  (242 s elapsed)
+[16/120] seed 20: skipped: The block alone cannot get from the start to the goal.  (244 s elapsed)
+[17/120] seed 14: ok, 6983 edges, 86 s  (247 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[18/120] seed 13: ok, 8511 edges, 126 s  (260 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[19/120] seed 22: ok, 2853 edges, 47 s  (296 s elapsed)
+[20/120] seed 15: ok, 8662 edges, 124 s  (301 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[21/120] seed 16: ok, 6366 edges, 106 s  (313 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[22/120] seed 19: ok, 7985 edges, 104 s  (322 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[23/120] seed 21: ok, 6795 edges, 93 s  (338 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[24/120] seed 23: ok, 7779 edges, 94 s  (355 s elapsed)
+[25/120] seed 25: ok, 3893 edges, 53 s  (356 s elapsed)
+[26/120] seed 29: skipped: The corridors overlap each other (the ring closed on itself).  (356 s elapsed)
+[27/120] seed 26: ok, 2581 edges, 44 s  (358 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[28/120] seed 27: ok, 6431 edges, 72 s  (395 s elapsed)
+[29/120] seed 31: ok, 2078 edges, 43 s  (400 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[30/120] seed 24: ok, 6732 edges, 110 s  (406 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[31/120] seed 32: ok, 5223 edges, 88 s  (447 s elapsed)
+[32/120] seed 28: ok, 10459 edges, 111 s  (451 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[33/120] seed 30: ok, 5796 edges, 98 s  (455 s elapsed)
+[34/120] seed 38: skipped: The block alone cannot get from the start to the goal.  (457 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[35/120] seed 34: ok, 8057 edges, 66 s  (467 s elapsed)
+[36/120] seed 40: skipped: The block alone cannot get from the start to the goal.  (470 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[37/120] seed 33: ok, 8748 edges, 104 s  (501 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[38/120] seed 36: ok, 5703 edges, 79 s  (528 s elapsed)
+[39/120] seed 39: ok, 6251 edges, 71 s  (529 s elapsed)
+[40/120] seed 35: ok, 9186 edges, 124 s  (532 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[41/120] seed 37: ok, 7780 edges, 92 s  (544 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[42/120] seed 41: ok, 6682 edges, 101 s  (572 s elapsed)
+[43/120] seed 42: ok, 5282 edges, 75 s  (577 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[44/120] seed 46: ok, 2544 edges, 42 s  (587 s elapsed)
+[45/120] seed 44: ok, 3387 edges, 58 s  (588 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[46/120] seed 43: ok, 3999 edges, 68 s  (596 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[47/120] seed 45: ok, 5408 edges, 102 s  (635 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[48/120] seed 51: ok, 3621 edges, 66 s  (663 s elapsed)
+[49/120] seed 53: skipped: The corridors overlap each other (the ring closed on itself).  (664 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[50/120] seed 49: ok, 5386 edges, 92 s  (681 s elapsed)
+[51/120] seed 48: ok, 8131 edges, 104 s  (682 s elapsed)
+[52/120] seed 47: ok, 7872 edges, 111 s  (684 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[53/120] seed 52: ok, 6892 edges, 75 s  (711 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[54/120] seed 54: ok, 5048 edges, 60 s  (725 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[55/120] seed 50: ok, 9238 edges, 145 s  (734 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[56/120] seed 57: ok, 3965 edges, 73 s  (758 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[57/120] seed 56: ok, 6594 edges, 83 s  (765 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[58/120] seed 60: ok, 5288 edges, 70 s  (806 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[59/120] seed 55: ok, 9852 edges, 144 s  (826 s elapsed)
+[60/120] seed 58: ok, 9471 edges, 119 s  (831 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[61/120] seed 59: ok, 10830 edges, 150 s  (877 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[62/120] seed 61: ok, 8675 edges, 134 s  (893 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[63/120] seed 62: ok, 12570 edges, 141 s  (908 s elapsed)
+[64/120] seed 64: ok, 5679 edges, 83 s  (910 s elapsed)
+[65/120] seed 65: ok, 7509 edges, 82 s  (915 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[66/120] seed 70: skipped: The block alone cannot get from the start to the goal.  (917 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[67/120] seed 63: ok, 8950 edges, 131 s  (938 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[68/120] seed 67: ok, 4858 edges, 70 s  (965 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[69/120] seed 66: ok, 9895 edges, 99 s  (977 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[70/120] seed 72: ok, 3527 edges, 57 s  (997 s elapsed)
+[71/120] seed 75: skipped: The block alone cannot get from the start to the goal.  (998 s elapsed)
+[72/120] seed 71: ok, 5902 edges, 83 s  (1001 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[73/120] seed 68: ok, 8226 edges, 108 s  (1017 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[74/120] seed 74: ok, 3452 edges, 55 s  (1033 s elapsed)
+[75/120] seed 69: ok, 8337 edges, 130 s  (1041 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[76/120] seed 80: skipped: The block alone cannot get from the start to the goal.  (1043 s elapsed)
+[77/120] seed 81: skipped: The block alone cannot get from the start to the goal.  (1045 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[78/120] seed 73: ok, 7990 edges, 104 s  (1070 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[79/120] seed 77: ok, 6581 edges, 86 s  (1088 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[80/120] seed 76: ok, 8494 edges, 98 s  (1097 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[81/120] seed 83: ok, 2766 edges, 44 s  (1115 s elapsed)
+[82/120] seed 78: ok, 10085 edges, 101 s  (1119 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[83/120] seed 87: skipped: The block alone cannot get from the start to the goal.  (1121 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[84/120] seed 79: ok, 6281 edges, 100 s  (1134 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[85/120] seed 82: ok, 9481 edges, 114 s  (1160 s elapsed)
+[86/120] seed 90: skipped: The block alone cannot get from the start to the goal.  (1163 s elapsed)
+[87/120] seed 85: ok, 4579 edges, 70 s  (1169 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[88/120] seed 86: ok, 8846 edges, 93 s  (1210 s elapsed)
+[89/120] seed 84: ok, 12854 edges, 130 s  (1219 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[90/120] seed 92: ok, 3227 edges, 61 s  (1231 s elapsed)
+[91/120] seed 95: skipped: The block alone cannot get from the start to the goal.  (1233 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[92/120] seed 89: ok, 11418 edges, 121 s  (1257 s elapsed)
+[93/120] seed 97: skipped: The block alone cannot get from the start to the goal.  (1260 s elapsed)
+[94/120] seed 88: ok, 9071 edges, 139 s  (1261 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[95/120] seed 91: ok, 8035 edges, 112 s  (1276 s elapsed)
+[96/120] seed 100: skipped: The block alone cannot get from the start to the goal.  (1279 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[97/120] seed 93: ok, 5474 edges, 80 s  (1291 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[98/120] seed 94: ok, 9775 edges, 146 s  (1367 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[99/120] seed 101: ok, 6477 edges, 95 s  (1375 s elapsed)
+[100/120] seed 102: ok, 6564 edges, 84 s  (1377 s elapsed)
+[101/120] seed 99: ok, 7814 edges, 118 s  (1380 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[102/120] seed 96: ok, 10938 edges, 163 s  (1397 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[103/120] seed 98: ok, 10982 edges, 152 s  (1413 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[104/120] seed 103: ok, 6719 edges, 72 s  (1440 s elapsed)
+[105/120] seed 106: ok, 4959 edges, 61 s  (1442 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[106/120] seed 104: ok, 9277 edges, 115 s  (1491 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[107/120] seed 109: ok, 5224 edges, 68 s  (1509 s elapsed)
+[108/120] seed 112: skipped: The corridors overlap each other (the ring closed on itself).  (1510 s elapsed)
+[109/120] seed 107: ok, 7232 edges, 117 s  (1515 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[110/120] seed 105: ok, 8859 edges, 139 s  (1517 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[111/120] seed 108: ok, 7176 edges, 118 s  (1533 s elapsed)
+[112/120] seed 110: ok, 7766 edges, 94 s  (1537 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[113/120] seed 111: ok, 2240 edges, 50 s  (1542 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[114/120] seed 117: ok, 4226 edges, 50 s  (1588 s elapsed)
+INFO:drake:Allocating contexts to support implicit context parallelism 10
+[115/120] seed 113: ok, 6222 edges, 89 s  (1600 s elapsed)
+[116/120] seed 114: ok, 4817 edges, 84 s  (1601 s elapsed)
+[117/120] seed 115: ok, 11992 edges, 115 s  (1633 s elapsed)
+[118/120] seed 118: ok, 8692 edges, 103 s  (1646 s elapsed)
+[119/120] seed 116: ok, 8827 edges, 114 s  (1647 s elapsed)
+[120/120] seed 119: ok, 8690 edges, 98 s  (1687 s elapsed)
+Saved results/regrasp_mazes.csv, results/regrasp_methods.csv, results/regrasp_edges.csv.gz in 1687 s

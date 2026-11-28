@@ -83,13 +83,18 @@ def soft_contact_properties() -> ProximityProperties:
 class Environment:
     """Handles to what was added, for use by later code (planning, etc.)."""
     layout: MazeLayout
-    block: RigidBody
+    block: RigidBody | None  # None if the block was left out
     block_start_pose: RigidTransform  # pose of the block in the world (X_WB)
     block_goal_pose: RigidTransform
 
 
-def add_environment_to_plant(plant: MultibodyPlant, layout: MazeLayout) -> Environment:
-    """Add everything in `layout` to `plant`. Call before plant.Finalize()."""
+def add_environment_to_plant(plant: MultibodyPlant, layout: MazeLayout,
+                             include_block: bool = True) -> Environment:
+    """Add everything in `layout` to `plant`. Call before plant.Finalize().
+
+    `include_block=False` leaves out the free-floating block. The planners use
+    this: they treat the block as attached to the gripper instead.
+    """
     p = layout.params
 
     # --- Floor: a slab whose top surface is at z = 0 ---
@@ -122,8 +127,10 @@ def add_environment_to_plant(plant: MultibodyPlant, layout: MazeLayout) -> Envir
     block_z = p.block_height / 2
     block_start_pose = pose_of_rect(layout.block_start, z_center=block_z)
     block_goal_pose = pose_of_rect(layout.block_goal, z_center=block_z)
-    block = add_block(plant, p.block_length, p.block_width, p.block_height,
-                      p.block_mass, block_start_pose)
+    block = None
+    if include_block:
+        block = add_block(plant, p.block_length, p.block_width, p.block_height,
+                          p.block_mass, block_start_pose)
 
     # --- A see-through "ghost" block showing the goal (visual only) ---
     add_visual_only_box(plant, "block_goal_marker",

@@ -75,6 +75,11 @@ class MazeLayout:
     block_start: Rect  # footprint of the block at the start
     block_goal: Rect   # footprint of the block at the goal
 
+    # The route the block follows, as a list of (x, y) points from start to
+    # goal. Used to measure "how far along" a pose is. None means the default
+    # start -> bay center -> goal (the two-segment maze); ring mazes set it.
+    route_points: list | None = None
+
 
 # ======================================================================
 # The two-segment corridor from the proposal
