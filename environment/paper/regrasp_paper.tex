@@ -22,12 +22,11 @@
 %  and make_regrasp_figures.py). figures/ring_noflip_progress_doc.png was cut out
 %  of the Nov 26 progress report.
 % =====================================================================
-\documentclass[10pt,twocolumn]{article}
-\usepackage[letterpaper,margin=0.75in,columnsep=0.25in]{geometry}
+\documentclass[conference]{IEEEtran}   % IEEE conference template: sets page, margins, Times
 \usepackage[T1]{fontenc}
-\usepackage{times}                 % Times text and Helvetica sans; Computer Modern math
 \renewcommand{\ttdefault}{lmtt}   % Latin Modern typewriter (TinyTeX lacks Courier and the rsfs font mathptmx needs)
 \usepackage{microtype}
+\let\proof\relax \let\endproof\relax   % IEEEtran defines proof; let amsthm define it
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs,multirow,tabularx,array}
@@ -36,9 +35,8 @@
 \tcbuselibrary{breakable}
 \usepackage{enumitem}
 \usepackage{xspace}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage{caption}
-\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
 
 \graphicspath{{figures/}{../figures/}}
 % Let LaTeX put more and bigger floats on a page (this paper is figure-heavy).
@@ -50,7 +48,6 @@
 \setcounter{topnumber}{3}
 \setcounter{dbltopnumber}{3}
 \setlist{nosep,leftmargin=*}
-\captionsetup{font=small,labelfont=bf}
 
 % ---------------------------------------------------------------------
 %  Draft switch and tracking macros
@@ -84,10 +81,11 @@
 \newtheorem{definition}{Definition}
 \newtheorem{example}{Example}
 
-\title{\textbf{Planning Regrasps on a Cheap but Wrong Graph:\\Check the Arm, or Weigh the Risk?}}
-\author{Jinjou Wang \qquad Hailey Lin \qquad Raymond Jiang\\[2pt]
-  \normalsize MIT 6.4212 Robotic Manipulation, Fall 2026}
-\date{\ifdraft\small\textcolor{BurntOrange}{\sffamily Working draft, compiled \today}\fi}
+\title{Planning Regrasps on a Cheap but Wrong Graph:\\Check the Arm, or Weigh the Risk?}
+\author{\IEEEauthorblockN{Jinjou Wang, Hailey Lin, Raymond Jiang}
+\IEEEauthorblockA{MIT 6.4212 Robotic Manipulation, Fall 2026\\
+Massachusetts Institute of Technology, Cambridge, MA, USA%
+\ifdraft\\[2pt]\textcolor{BurntOrange}{\sffamily Working draft, compiled \today}\fi}}
 
 \begin{document}
 \maketitle
@@ -96,6 +94,10 @@
 \begin{abstract}
 A robot carrying a long block through narrow corridors often cannot reach the goal with the grasp it started with; it must set the block down and take it again. We plan such motions on a \emph{regrasp graph} whose vertices are grasps at concrete block poses and whose edges are carries and regrasps. The graph is cheap to build from 2D footprints of the block and gripper, but it ignores the 7-DoF arm, so some of its edges are impossible for the real robot. On 101 random ring mazes around a KUKA iiwa, we check every edge of every graph with inverse kinematics (IK) and collision checks to get ground truth, and compare three ways to plan: plain Dijkstra on the cheap graph (no checks); Dijkstra after checking a chosen subset of edges; and Dijkstra with edge costs raised by a reach table's predicted risk (no checks). Only 3.1\% of the cheap graph's edges fail on the arm, three quarters of them because the arm cannot reach a spot, yet plain Dijkstra's plan fails in 19\% of the 94 solvable mazes. Checking the riskiest quarter of the edges first cuts that to 5\%, at a third of the cost of checking everything; checking random edges barely helps. Risk-weighted Dijkstra cuts it to 3\% with no checks at all and almost no extra regrasps, but only for a middle range of the risk weight: weighting risk more heavily makes plans fail more often again. Lazy Dijkstra, which checks only the edges of its current best plan and re-plans when one fails, never failed, at 1.4--1.6\% of the cost of checking everything.
 \end{abstract}
+
+\begin{IEEEkeywords}
+regrasp planning, manipulation planning, lazy search, inverse kinematics
+\end{IEEEkeywords}
 
 % =====================================================================
 \section{Introduction}
@@ -125,13 +127,13 @@ We measure how often each method's plan fails on the arm, how many regrasps it u
 \statusdone{Literature pass Nov 26.}
 
 \paragraph{Regrasping and manipulation graphs.}
-\citet{tournassoud1987regrasping} chained stable placements and grasps to reorient a part. \citet{simeon2004manipulation} formalized manipulation planning as search over a graph of transit paths (the robot moves alone) and transfer paths (the robot carries the object); multi-modal planning~\cite{hauser2010multimodal} and task and motion planning~\cite{garrett2021tamp} generalize this to many modes. \citet{levit2025regrasp} build \emph{regrasp maps} whose nodes are (area, grasp) pairs and search them with Dijkstra's algorithm using $-\log$ feasibility edge weights, as guidance for an optimization-based planner; their experiments use a 2-DoF point agent. Our risk-weighted Dijkstra uses the same $-\log$ trick, with feasibility predicted for a 7-DoF arm.
+Tournassoud et al.~\cite{tournassoud1987regrasping} chained stable placements and grasps to reorient a part. Sim\'eon et al.~\cite{simeon2004manipulation} formalized manipulation planning as search over a graph of transit paths (the robot moves alone) and transfer paths (the robot carries the object); multi-modal planning~\cite{hauser2010multimodal} and task and motion planning~\cite{garrett2021tamp} generalize this to many modes. Levit and Toussaint~\cite{levit2025regrasp} build \emph{regrasp maps} whose nodes are (area, grasp) pairs and search them with Dijkstra's algorithm using $-\log$ feasibility edge weights, as guidance for an optimization-based planner; their experiments use a 2-DoF point agent. Our risk-weighted Dijkstra uses the same $-\log$ trick, with feasibility predicted for a 7-DoF arm.
 
 \paragraph{Lazy search with expensive edges.}
 Lazy PRM~\cite{bohlin2000lazyprm} defers collision checks until a candidate path is found. LazySP~\cite{dellin2016lazysp} generalizes this to shortest paths with expensive edge evaluations and shows that lazy search returns the same path as checking everything. Bayesian active edge evaluation~\cite{choudhury2018bisect} chooses which edges to check using a prior over their outcomes. Our ``check riskiest first'' rule is a simple version of that idea, with a reach table as the prior; we also report lazy Dijkstra as a reference point. Capability maps~\cite{zacharias2007capability} precompute where an arm can reach; our reach table is a planar version.
 
 \paragraph{Graphs of convex sets.}
-Graphs of convex sets combine discrete choice with trajectory optimization~\cite{marcucci2023gcs,chia2024gcsstar}, and \citet{liu2026reachable} plan contact-rich planar manipulation on a graph of convex reachable sets, with regrasps as transitions. Our pieces are not convex and we do not optimize trajectories inside them.
+Graphs of convex sets combine discrete choice with trajectory optimization~\cite{marcucci2023gcs,chia2024gcsstar}, and Liu et al.~\cite{liu2026reachable} plan contact-rich planar manipulation on a graph of convex reachable sets, with regrasps as transitions. Our pieces are not convex and we do not optimize trajectories inside them.
 
 % =====================================================================
 \section{Preliminary Results}
@@ -391,7 +393,7 @@ A regrasp graph built from 2D footprints is cheap, but it ignores the arm, and t
 \tbd{Physics: run one working plan (and one plain-Dijkstra plan that fails) in Drake with contact, for the video. Test $\lambda$ on new mazes. Try risk-weighted costs combined with lazy checking.}
 
 % =====================================================================
-\bibliographystyle{unsrtnat}
+\bibliographystyle{IEEEtran}
 \bibliography{refs}
 
 % =====================================================================
