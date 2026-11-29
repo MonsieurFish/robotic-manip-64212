@@ -1,0 +1,541 @@
+corridor,block_length,wall,radius,seed,status,edges,cheap_regrasps,lazy_regrasps,baseline_works,rounds,units_checked,seconds,fail_no_ik,fail_block,fail_gripper,fail_link,fail_self,fail_free_move,fail_unknown,fail_by_unit
+0.22,0.55,0.15,0.5,8,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,5,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,3,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,7,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,15,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,2,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,0,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,18,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,20,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,17,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,22,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,25,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,26,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,10,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,13,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,29,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,4,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.5,1,ok,5605,0,0,True,1,64,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.5,12,ok,6882,0,0,True,1,98,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.5,24,ok,4282,0,0,True,1,56,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.5,23,ok,7901,0,1,False,3,186,1.1,2,0,0,0,0,0,0,vertex:no_ik=2
+0.22,0.55,0.15,0.5,27,ok,5730,0,0,True,1,80,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.5,19,ok,5636,0,0,False,2,61,0.8,1,0,0,0,0,0,0,vertex:no_ik=1
+0.22,0.55,0.15,0.6,1,ok,5535,0,0,True,1,80,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.5,16,ok,5868,0,0,True,1,74,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,3,ok,3738,0,0,True,1,36,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,2,ok,3665,0,0,True,1,46,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.5,11,no arm plan,7461,0,,False,54,559,3.9,54,0,0,0,0,0,0,carry:no_ik=22;release:no_ik=4;vertex:no_ik=28
+0.22,0.55,0.15,0.5,9,ok,9171,0,0,True,1,134,1.2,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.5,6,ok,9361,0,0,True,1,150,1.3,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.6,0,ok,4144,0,0,True,1,50,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,5,ok,2528,0,0,True,1,8,0.4,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.5,28,no arm plan,5396,0,,False,34,664,4.6,34,0,0,0,0,0,0,carry:no_ik=10;vertex:no_ik=24
+0.22,0.55,0.15,0.6,4,ok,4191,0,0,True,1,46,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,8,ok,3778,0,0,True,1,38,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,7,ok,5546,0,0,True,1,70,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.5,21,no arm plan,6943,0,,False,62,554,6.4,62,0,0,0,0,0,0,carry:no_ik=42;vertex:no_ik=20
+0.22,0.55,0.15,0.6,6,ok,8772,0,0,True,1,124,0.9,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,10,ok,3104,0,0,True,1,14,0.4,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,12,ok,7039,0,0,True,1,104,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,13,ok,6225,0,0,True,1,78,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,11,ok,7331,0,0,True,1,98,0.9,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,17,ok,3740,0,0,True,1,48,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,9,ok,8860,0,0,True,1,130,1.3,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,20,ok,4039,0,0,True,1,48,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,21,ok,7174,0,0,True,1,102,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,23,ok,7556,0,0,True,1,118,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,19,ok,5714,0,0,True,1,74,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,16,ok,6243,0,0,False,2,113,1.2,0,0,0,0,0,0,1,carry:unknown=1
+0.22,0.55,0.15,0.6,22,ok,5207,0,0,True,1,54,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,27,ok,6972,0,0,True,1,92,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,18,ok,2445,0,0,True,1,18,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,15,ok,5771,0,0,True,1,78,1.1,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,25,ok,6350,0,0,True,1,84,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,26,ok,4315,0,0,True,1,44,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,24,ok,4052,0,0,True,1,56,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.6,28,ok,5398,0,0,True,1,64,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.6,29,ok,2412,0,0,True,1,12,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,0,ok,4191,0,0,True,1,46,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,2,ok,3476,0,0,True,1,44,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,3,ok,3142,0,0,True,1,32,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,5,ok,2338,0,0,True,1,8,0.4,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,8,ok,3031,0,0,True,1,16,0.4,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,7,ok,5313,0,0,True,1,74,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,1,ok,5817,0,0,True,1,76,1.0,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,4,ok,3926,0,0,True,1,46,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,11,ok,7357,0,0,True,1,104,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,12,ok,7057,0,0,True,1,104,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,6,ok,8749,0,0,True,1,134,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,10,ok,2323,0,0,True,1,12,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,20,ok,4004,0,0,True,1,48,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,17,ok,3293,0,0,True,1,36,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,0,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.7,9,ok,8643,0,0,True,1,132,1.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,2,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.5,3,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.7,19,ok,5500,0,0,True,1,80,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,5,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.7,15,ok,5355,0,0,True,1,84,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,7,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.5,8,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.7,18,ok,2380,0,0,True,1,28,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,10,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.7,21,ok,7284,0,0,True,1,96,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,4,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.5,13,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.7,22,ok,4304,0,0,True,1,42,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,15,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.7,13,ok,5992,0,0,True,1,82,1.2,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,17,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.5,18,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.5,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.5,20,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.7,24,ok,4147,0,0,True,1,60,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,22,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.7,16,ok,6303,0,0,True,1,88,1.0,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,25,ok,5666,0,0,True,1,70,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,25,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.5,26,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.7,23,ok,7252,0,0,True,1,118,1.2,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,1,ok,5605,0,0,True,1,64,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,29,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.15,0.7,26,ok,3683,0,0,True,1,50,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,27,ok,7255,0,0,True,1,120,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,12,ok,6882,0,0,True,1,98,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,6,ok,9361,0,0,True,1,150,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,9,ok,9171,0,0,True,1,134,0.9,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,16,ok,5868,0,0,True,1,74,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,28,ok,5410,0,0,True,1,64,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.15,0.7,29,ok,2412,0,0,True,1,20,0.4,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,23,ok,7901,0,1,False,3,186,1.1,2,0,0,0,0,0,0,vertex:no_ik=2
+0.22,0.55,0.2,0.5,27,ok,5730,0,0,True,1,80,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,11,no arm plan,7461,0,,False,54,559,4.1,54,0,0,0,0,0,0,carry:no_ik=22;release:no_ik=4;vertex:no_ik=28
+0.22,0.55,0.2,0.5,19,ok,5636,0,0,False,2,61,0.8,1,0,0,0,0,0,0,vertex:no_ik=1
+0.22,0.55,0.2,0.6,1,ok,5535,0,0,True,1,80,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,2,ok,3665,0,0,True,1,46,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,24,ok,4282,0,0,True,1,56,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,0,ok,4144,0,0,True,1,50,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.6,3,ok,3738,0,0,True,1,36,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,5,ok,2528,0,0,True,1,8,0.4,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,8,ok,3778,0,0,True,1,38,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,7,ok,5546,0,0,True,1,70,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,4,ok,4191,0,0,True,1,46,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,6,ok,8772,0,0,True,1,124,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,11,ok,7331,0,0,True,1,98,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,10,ok,3104,0,0,True,1,14,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,21,no arm plan,6943,0,,False,62,554,6.7,62,0,0,0,0,0,0,carry:no_ik=42;vertex:no_ik=20
+0.22,0.55,0.2,0.6,9,ok,8860,0,0,True,1,130,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,17,ok,3740,0,0,True,1,48,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,13,ok,6225,0,0,True,1,78,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.5,28,no arm plan,5396,0,,False,34,664,6.6,34,0,0,0,0,0,0,carry:no_ik=10;vertex:no_ik=24
+0.22,0.55,0.2,0.6,18,ok,2445,0,0,True,1,18,0.4,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,20,ok,4039,0,0,True,1,48,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,16,ok,6243,0,0,False,2,113,1.2,0,0,0,0,0,0,1,carry:unknown=1
+0.22,0.55,0.2,0.6,21,ok,7174,0,0,True,1,102,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,12,ok,7039,0,0,True,1,104,1.2,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,22,ok,5207,0,0,True,1,54,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,19,ok,5714,0,0,True,1,74,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,23,ok,7556,0,0,True,1,118,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,27,ok,6972,0,0,True,1,92,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,24,ok,4052,0,0,True,1,56,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,15,ok,5771,0,0,True,1,78,1.2,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,25,ok,6350,0,0,True,1,84,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,29,ok,2412,0,0,True,1,12,0.4,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,26,ok,4315,0,0,True,1,44,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.6,28,ok,5398,0,0,True,1,64,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,2,ok,3476,0,0,True,1,44,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,1,ok,5817,0,0,True,1,76,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,0,ok,4191,0,0,True,1,46,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.7,8,ok,3031,0,0,True,1,16,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,7,ok,5313,0,0,True,1,74,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,6,ok,8749,0,0,True,1,134,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,4,ok,3926,0,0,True,1,46,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,3,ok,3142,0,0,True,1,32,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,10,ok,2323,0,0,True,1,12,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,5,ok,2338,0,0,True,1,8,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,9,ok,8643,0,0,True,1,132,0.9,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,12,ok,7057,0,0,True,1,104,0.9,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,11,ok,7357,0,0,True,1,104,1.1,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,17,ok,3293,0,0,True,1,36,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,0,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.7,16,ok,6303,0,0,True,1,88,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,2,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.5,3,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.7,13,ok,5992,0,0,True,1,82,0.9,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,5,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.7,15,ok,5355,0,0,True,1,84,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,7,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.5,8,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.5,4,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.5,10,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.7,20,ok,4004,0,0,True,1,48,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,18,ok,2380,0,0,True,1,28,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,13,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.7,21,ok,7284,0,0,True,1,96,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,15,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.5,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.5,17,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.5,18,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.7,23,ok,7252,0,0,True,1,118,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,20,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.7,22,ok,4304,0,0,True,1,42,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,22,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.7,27,ok,7255,0,0,True,1,120,0.8,0,0,0,0,0,0,0,
+0.22,0.55,0.2,0.7,25,ok,5666,0,0,True,1,70,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,25,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.5,26,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.7,19,ok,5500,0,0,True,1,80,1.0,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,1,ok,5605,0,1,False,7,160,1.5,0,0,0,6,0,0,0,carry:link=4;vertex:link=2
+0.22,0.55,0.25,0.5,29,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.2,0.7,28,ok,5410,0,0,True,1,64,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,12,ok,6882,0,0,False,3,100,0.7,0,0,0,2,0,0,0,vertex:link=2
+0.22,0.55,0.2,0.7,24,ok,4147,0,0,True,1,60,1.0,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,6,ok,9361,0,0,False,3,292,1.8,0,0,0,2,0,0,0,carry:link=2
+0.22,0.55,0.2,0.7,26,ok,3683,0,0,True,1,50,0.9,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,11,no arm plan,7461,0,,False,64,617,4.6,54,0,0,10,0,0,0,carry:link=6;carry:no_ik=28;release:no_ik=2;vertex:link=4;vertex:no_ik=24
+0.22,0.55,0.25,0.5,19,no arm plan,5636,0,,False,36,235,2.2,30,0,0,6,0,0,0,carry:link=4;carry:no_ik=2;vertex:link=2;vertex:no_ik=28
+0.22,0.55,0.2,0.7,29,ok,2412,0,0,True,1,20,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.5,9,ok,9171,0,2,False,15,674,4.2,0,0,0,14,0,0,0,carry:link=10;vertex:link=4
+0.22,0.55,0.25,0.5,16,ok,5868,0,2,False,17,507,4.1,4,0,0,12,0,0,0,carry:link=10;vertex:link=2;vertex:no_ik=4
+0.22,0.55,0.25,0.5,21,no arm plan,6943,0,,False,68,528,4.3,46,0,0,22,0,0,0,carry:link=12;carry:no_ik=38;vertex:link=10;vertex:no_ik=8
+0.22,0.55,0.25,0.5,24,ok,4282,0,1,False,15,224,2.2,0,0,0,14,0,0,0,carry:link=14
+0.22,0.55,0.25,0.5,23,ok,7901,0,4,False,89,862,6.0,48,0,0,40,0,0,0,carry:link=18;carry:no_ik=44;vertex:link=22;vertex:no_ik=4
+0.22,0.55,0.25,0.5,27,ok,5730,0,3,False,56,686,5.7,15,0,0,40,0,0,0,carry:link=28;carry:no_ik=11;vertex:link=12;vertex:no_ik=4
+0.22,0.55,0.25,0.6,1,ok,5535,0,1,False,17,418,3.6,0,0,0,16,0,0,0,carry:link=10;vertex:link=6
+0.22,0.55,0.25,0.6,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.6,0,ok,4144,0,1,False,21,293,4.0,0,0,0,20,0,0,0,carry:link=20
+0.22,0.55,0.25,0.6,4,ok,4191,0,1,False,17,193,2.4,0,0,0,16,0,0,0,carry:link=8;vertex:link=8
+0.22,0.55,0.25,0.6,3,ok,3738,0,0,False,5,144,2.1,0,0,0,2,0,2,0,carry:free_move=2;carry:link=2
+0.22,0.55,0.25,0.6,7,ok,5546,0,1,False,7,246,2.2,0,0,0,6,0,0,0,carry:link=2;vertex:link=4
+0.22,0.55,0.25,0.6,2,ok,3665,0,2,False,35,556,6.1,0,0,0,34,0,0,0,carry:link=30;vertex:link=4
+0.22,0.55,0.25,0.6,10,ok,3104,0,0,False,7,78,1.8,0,0,0,6,0,0,0,carry:link=6
+0.22,0.55,0.25,0.6,11,ok,7331,0,3,False,15,375,2.6,0,0,0,14,0,0,0,carry:link=8;vertex:link=6
+0.22,0.55,0.25,0.5,28,no arm plan,5396,0,,False,46,645,6.9,34,0,0,12,0,0,0,carry:link=4;carry:no_ik=10;vertex:link=8;vertex:no_ik=24
+0.22,0.55,0.25,0.6,6,ok,8772,0,2,False,19,728,4.6,0,0,0,18,0,0,0,carry:link=10;vertex:link=8
+0.22,0.55,0.25,0.6,9,ok,8860,0,2,False,21,759,5.2,0,0,0,19,0,0,1,carry:link=13;carry:unknown=1;vertex:link=6
+0.22,0.55,0.25,0.6,5,no arm plan,2528,0,,False,32,234,5.9,0,0,0,32,0,0,0,carry:link=28;vertex:link=4
+0.22,0.55,0.25,0.6,13,ok,6225,0,1,False,11,421,3.2,0,0,0,10,0,0,0,carry:link=10
+0.22,0.55,0.25,0.6,12,ok,7039,0,1,False,41,586,4.8,0,0,0,40,0,0,0,carry:link=32;vertex:link=8
+0.22,0.55,0.25,0.6,8,ok,3778,0,1,False,35,414,7.3,0,0,0,34,0,0,0,carry:link=18;vertex:link=16
+0.22,0.55,0.25,0.6,22,ok,5207,0,0,False,5,120,1.1,0,0,0,4,0,0,0,carry:link=4
+0.22,0.55,0.25,0.6,16,ok,6243,0,2,False,46,725,5.3,0,0,0,44,0,0,1,carry:link=32;carry:unknown=1;vertex:link=12
+0.22,0.55,0.25,0.6,25,ok,6350,0,0,True,1,84,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.6,19,ok,5714,0,0,False,3,212,2.7,0,0,0,2,0,0,0,vertex:link=2
+0.22,0.55,0.25,0.6,26,ok,4315,0,0,True,1,44,0.5,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.6,18,ok,2445,0,1,False,31,267,5.7,0,0,0,30,0,0,0,carry:link=30
+0.22,0.55,0.25,0.6,15,ok,5771,0,2,False,34,599,6.8,1,0,0,32,0,0,0,carry:link=26;carry:no_ik=1;vertex:link=6
+0.22,0.55,0.25,0.6,17,ok,3740,0,2,False,43,652,8.7,0,0,0,42,0,0,0,carry:link=42
+0.22,0.55,0.25,0.6,21,ok,7174,0,4,False,60,773,6.2,0,0,0,58,0,0,1,carry:link=34;carry:unknown=1;vertex:link=24
+0.22,0.55,0.25,0.6,23,ok,7556,0,3,False,49,826,6.2,0,0,0,48,0,0,0,carry:link=22;vertex:link=26
+0.22,0.55,0.25,0.6,24,ok,4052,0,0,False,11,186,2.9,0,0,0,10,0,0,0,carry:link=8;vertex:link=2
+0.22,0.55,0.25,0.6,27,no arm plan,6972,0,,False,52,707,5.9,0,0,0,52,0,0,0,carry:link=24;vertex:link=28
+0.22,0.55,0.25,0.6,20,no arm plan,4039,0,,False,48,788,10.4,0,0,0,48,0,0,0,carry:link=44;vertex:link=4
+0.22,0.55,0.25,0.6,28,ok,5398,0,2,False,36,630,5.3,0,0,0,34,0,0,1,carry:link=24;carry:unknown=1;vertex:link=10
+0.22,0.55,0.25,0.7,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.6,29,ok,2412,0,1,False,35,297,6.1,0,0,0,34,0,0,0,carry:link=34
+0.22,0.55,0.25,0.7,0,ok,4191,0,0,False,5,100,2.2,0,0,0,4,0,0,0,carry:link=2;vertex:link=2
+0.22,0.55,0.25,0.7,10,ok,2323,0,0,False,13,130,1.9,0,0,0,12,0,0,0,carry:link=10;vertex:link=2
+0.22,0.55,0.25,0.7,5,no arm plan,2338,0,,False,38,267,5.0,0,0,0,38,0,0,0,carry:link=34;vertex:link=4
+0.22,0.55,0.25,0.7,7,ok,5313,0,1,False,9,290,2.9,0,0,0,8,0,0,0,carry:link=8
+0.22,0.55,0.25,0.7,2,ok,3476,0,1,False,37,480,7.3,0,0,0,36,0,0,0,carry:link=32;vertex:link=4
+0.22,0.55,0.25,0.7,8,ok,3031,0,1,False,38,406,4.9,3,0,0,34,0,0,0,carry:link=14;carry:no_ik=3;vertex:link=20
+0.22,0.55,0.25,0.7,4,ok,3926,0,1,False,35,309,4.1,0,0,0,34,0,0,0,carry:link=24;vertex:link=10
+0.22,0.55,0.25,0.7,3,ok,3142,0,1,False,46,628,9.2,2,0,0,42,0,0,1,carry:link=38;carry:no_ik=2;carry:unknown=1;vertex:link=4
+0.22,0.55,0.25,0.7,12,ok,7057,0,1,False,27,390,3.5,0,0,0,26,0,0,0,carry:link=16;vertex:link=10
+0.22,0.55,0.25,0.7,16,ok,6303,0,1,False,11,368,2.7,0,0,0,10,0,0,0,carry:link=8;vertex:link=2
+0.22,0.55,0.25,0.7,1,no arm plan,5817,0,,False,91,912,12.4,2,0,0,84,2,2,1,carry:free_move=2;carry:link=64;carry:unknown=1;release:no_ik=2;release:self=2;vertex:link=20
+0.22,0.55,0.25,0.7,6,ok,8749,0,3,False,53,1387,9.9,0,0,0,52,0,0,0,carry:link=36;vertex:link=16
+0.22,0.55,0.25,0.7,18,ok,2380,0,0,False,3,46,0.9,0,0,0,2,0,0,0,carry:link=2
+0.22,0.55,0.25,0.7,11,ok,7357,0,3,False,73,897,8.8,0,0,0,70,2,0,0,carry:link=60;release:self=2;vertex:link=10
+0.22,0.6,0.15,0.5,0,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,1,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,2,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,3,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,4,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,5,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,6,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,7,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,8,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,9,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,10,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.7,9,ok,8643,0,3,False,29,950,9.6,0,0,0,28,0,0,0,carry:link=22;vertex:link=6
+0.22,0.6,0.15,0.5,12,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,13,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.7,22,ok,4304,0,0,False,3,78,0.9,0,0,0,1,0,0,1,carry:link=1;carry:unknown=1
+0.22,0.6,0.15,0.5,15,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,16,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,17,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,18,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,19,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,20,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,21,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,22,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,24,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,25,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,26,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,23,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.7,13,ok,5992,0,2,False,57,871,9.2,0,0,0,56,0,0,0,carry:link=50;vertex:link=6
+0.22,0.6,0.15,0.5,29,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.7,21,no arm plan,7284,0,,False,66,377,3.1,0,0,0,66,0,0,0,carry:link=60;vertex:link=6
+0.22,0.6,0.15,0.5,27,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.6,2,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.6,3,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.7,15,ok,5355,0,2,False,41,801,8.3,0,0,0,40,0,0,0,carry:link=28;vertex:link=12
+0.22,0.6,0.15,0.6,5,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.5,11,cheap graph unsolvable,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.7,24,ok,4147,0,0,False,9,156,1.7,0,0,0,8,0,0,0,carry:link=6;vertex:link=2
+0.22,0.6,0.15,0.6,8,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.7,19,ok,5500,0,2,False,41,670,5.6,0,0,0,40,0,0,0,carry:link=32;vertex:link=8
+0.22,0.55,0.25,0.7,17,ok,3293,0,1,False,24,470,6.1,0,0,0,21,0,2,0,carry:free_move=2;carry:link=21
+0.22,0.55,0.25,0.7,23,ok,7252,0,4,False,66,819,5.9,1,0,0,64,0,0,0,carry:link=38;carry:no_ik=1;vertex:link=26
+0.22,0.55,0.25,0.7,20,ok,4004,0,3,False,53,719,9.3,0,0,0,52,0,0,0,carry:link=44;vertex:link=8
+0.22,0.6,0.15,0.6,0,ok,4531,0,0,True,1,62,0.6,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.6,1,ok,8302,1,1,True,1,124,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.6,15,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.6,6,ok,9956,3,3,True,1,206,1.0,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.6,17,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.6,18,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.6,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.6,20,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.6,7,ok,6368,1,1,True,1,116,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.6,22,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.55,0.25,0.7,26,ok,3683,0,0,False,15,398,5.1,0,0,0,14,0,0,0,carry:link=14
+0.22,0.6,0.15,0.6,21,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.6,11,ok,7293,5,5,True,1,138,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.6,26,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.6,23,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.6,9,ok,10402,4,4,True,1,198,1.1,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.6,29,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.6,10,ok,5888,0,0,True,1,82,0.6,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.6,27,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.6,4,ok,6287,0,0,True,1,90,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.6,12,ok,8301,1,1,True,1,158,1.0,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.5,28,no arm plan,8538,1,,False,129,978,6.0,129,0,0,0,0,0,0,carry:no_ik=57;release:no_ik=10;vertex:no_ik=62
+0.22,0.55,0.25,0.7,29,ok,2412,0,1,False,31,275,6.1,0,0,0,30,0,0,0,carry:link=28;vertex:link=2
+0.22,0.6,0.15,0.6,13,ok,6685,3,3,True,1,108,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.6,16,ok,8062,3,3,True,1,160,1.0,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.6,19,ok,6509,1,1,True,1,106,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.7,28,ok,5410,0,1,False,49,831,8.1,0,0,0,48,0,0,0,carry:link=42;vertex:link=6
+0.22,0.6,0.15,0.6,25,ok,8413,2,2,True,1,154,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.6,24,ok,7326,0,0,True,1,96,0.7,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.7,25,ok,5666,0,3,False,45,970,12.1,0,0,0,44,0,0,0,carry:link=38;vertex:link=6
+0.22,0.6,0.15,0.6,28,ok,9122,1,1,True,1,146,1.0,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,0,ok,4986,0,0,True,1,70,0.6,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,1,ok,8283,1,1,True,1,132,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,2,ok,7119,0,0,True,1,108,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.7,3,ok,5349,0,0,True,1,70,0.6,0,0,0,0,0,0,0,
+0.22,0.55,0.25,0.7,27,no arm plan,7255,0,,False,76,990,11.5,0,0,0,74,2,0,0,carry:link=34;release:self=2;vertex:link=40
+0.22,0.6,0.15,0.7,6,ok,9452,1,1,True,1,178,1.1,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,4,ok,5929,0,0,True,1,84,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,5,ok,4237,0,0,True,1,64,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,7,ok,6373,1,1,True,1,110,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,21,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.7,23,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.7,8,ok,6142,0,0,True,1,82,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,11,ok,7211,5,5,True,1,156,1.1,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,9,ok,10172,5,5,True,1,212,1.2,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,27,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,0,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,1,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,2,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,3,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,4,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,5,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,6,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,7,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,8,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,9,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,10,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.7,12,ok,8212,1,1,True,1,144,1.1,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.5,12,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,13,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.7,10,ok,6019,0,0,True,1,88,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.5,15,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,16,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,17,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,18,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,19,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,20,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,22,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,21,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,24,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,25,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,26,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.7,16,ok,7748,3,3,True,1,132,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.5,23,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,29,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,27,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.7,15,ok,6032,1,1,True,1,92,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,2,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.6,3,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.7,19,ok,6170,1,1,True,1,106,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,5,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.5,11,cheap graph unsolvable,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.7,17,ok,5364,0,0,True,1,78,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,8,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.7,18,ok,2761,0,0,True,1,24,0.5,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,13,ok,6478,2,2,True,1,124,1.3,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,22,ok,6644,0,0,True,1,100,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,25,ok,7668,2,2,True,1,130,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,26,ok,5745,0,0,True,1,98,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.15,0.7,24,ok,7215,0,0,True,1,106,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,15,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.7,29,ok,2323,0,0,True,1,12,0.4,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,17,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.6,18,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.6,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.6,20,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.7,20,ok,7568,0,0,True,1,108,1.2,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,22,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.15,0.7,28,ok,9425,2,2,True,1,174,1.0,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,21,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.6,0,ok,4531,0,0,True,1,62,0.6,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,26,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.6,1,ok,8302,1,1,True,1,124,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,27,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.6,29,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.6,7,ok,6368,1,1,True,1,116,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,23,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.6,6,ok,9956,3,3,True,1,206,1.2,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,9,ok,10402,4,4,True,1,198,1.2,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,4,ok,6287,0,0,True,1,90,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,10,ok,5888,0,0,True,1,82,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,12,ok,8301,1,1,True,1,158,1.0,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,11,ok,7293,5,5,True,1,138,1.4,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,13,ok,6685,3,3,True,1,108,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,16,ok,8062,3,3,True,1,160,1.2,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,19,ok,6509,1,1,True,1,106,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.5,28,no arm plan,8538,1,,False,129,978,6.3,129,0,0,0,0,0,0,carry:no_ik=57;release:no_ik=10;vertex:no_ik=62
+0.22,0.6,0.2,0.6,25,ok,8413,2,2,True,1,154,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.6,24,ok,7326,0,0,True,1,96,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.6,28,ok,9122,1,1,True,1,146,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,1,ok,8283,1,1,True,1,132,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,3,ok,5349,0,0,True,1,70,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,0,ok,4986,0,0,True,1,70,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,5,ok,4237,0,0,True,1,64,0.6,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,4,ok,5929,0,0,True,1,84,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,7,ok,6373,1,1,True,1,110,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,6,ok,9452,1,1,True,1,178,1.2,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,11,ok,7211,5,5,True,1,156,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,21,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.7,23,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.7,9,ok,10172,5,5,True,1,212,1.4,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,12,ok,8212,1,1,True,1,144,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,2,ok,7119,0,0,True,1,108,1.3,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,27,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,0,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,1,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,2,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,3,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,4,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,5,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,6,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,7,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,8,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,9,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,10,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.7,10,ok,6019,0,0,True,1,88,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.5,12,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,13,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.7,13,ok,6478,2,2,True,1,124,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.5,15,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,16,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,17,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,18,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,19,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,20,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,22,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,21,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,24,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,25,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,26,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,23,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.7,8,ok,6142,0,0,True,1,82,1.0,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.5,29,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,27,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.7,16,ok,7748,3,3,True,1,132,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.6,2,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.6,3,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.7,15,ok,6032,1,1,True,1,92,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.6,5,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.5,11,cheap graph unsolvable,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.7,19,ok,6170,1,1,True,1,106,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.6,8,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.7,18,ok,2761,0,0,True,1,24,0.5,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,20,ok,7568,0,0,True,1,108,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,17,ok,5364,0,0,True,1,78,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,22,ok,6644,0,0,True,1,100,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.2,0.7,25,ok,7668,2,2,True,1,130,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.6,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.6,15,skipped: The block's goal position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.7,24,ok,7215,0,0,True,1,106,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.6,17,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.6,18,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.7,26,ok,5745,0,0,True,1,98,0.8,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.6,20,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.6,21,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.6,22,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.7,28,ok,9425,2,2,True,1,174,1.0,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.6,23,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.6,11,no arm plan,7293,5,,False,2,19,0.1,0,0,0,2,0,0,0,vertex:link=2
+0.22,0.6,0.25,0.6,26,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.2,0.7,29,ok,2323,0,0,True,1,12,0.6,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.6,27,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.6,29,skipped: The block's start position overlaps a wall.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.6,4,ok,6287,0,0,True,1,90,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.6,1,ok,8302,1,2,False,9,324,2.2,0,0,0,8,0,0,0,carry:link=6;vertex:link=2
+0.22,0.6,0.25,0.6,7,ok,6368,1,1,False,3,191,1.4,0,0,0,2,0,0,0,carry:link=2
+0.22,0.6,0.25,0.6,6,ok,9956,3,3,False,5,291,1.6,0,0,0,4,0,0,0,carry:link=2;vertex:link=2
+0.22,0.6,0.25,0.6,0,ok,4531,0,0,True,1,62,1.1,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.6,9,ok,10402,4,4,False,7,338,2.1,0,0,0,6,0,0,0,carry:link=6
+0.22,0.6,0.25,0.6,12,ok,8301,1,3,False,7,264,1.9,0,0,0,6,0,0,0,carry:link=6
+0.22,0.6,0.25,0.6,19,ok,6509,1,1,False,5,199,1.4,0,0,0,4,0,0,0,carry:link=4
+0.22,0.6,0.25,0.6,16,ok,8062,3,3,False,7,313,1.9,0,0,0,6,0,0,0,carry:link=4;vertex:link=2
+0.22,0.6,0.25,0.6,10,ok,5888,0,2,False,11,399,3.6,0,0,0,10,0,0,0,carry:link=10
+0.22,0.6,0.25,0.6,13,ok,6685,3,3,False,19,378,3.7,0,0,0,18,0,0,0,carry:link=12;vertex:link=6
+0.22,0.6,0.25,0.5,28,no arm plan,8538,1,,False,133,946,7.3,129,0,0,4,0,0,0,carry:no_ik=57;release:no_ik=10;vertex:link=4;vertex:no_ik=62
+0.22,0.6,0.25,0.6,25,ok,8413,2,2,False,3,184,1.2,0,0,0,2,0,0,0,vertex:link=2
+0.22,0.6,0.25,0.6,24,ok,7326,0,1,False,7,275,2.0,0,0,0,6,0,0,0,carry:link=6
+0.22,0.6,0.25,0.7,14,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.7,1,no arm plan,8283,1,,False,10,195,1.6,0,0,0,10,0,0,0,carry:link=8;vertex:link=2
+0.22,0.6,0.25,0.7,0,ok,4986,0,1,False,5,161,1.5,0,0,0,4,0,0,0,carry:link=4
+0.22,0.6,0.25,0.7,7,ok,6373,1,1,True,1,110,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.7,2,ok,7119,0,1,False,9,348,2.5,0,0,0,8,0,0,0,carry:link=8
+0.22,0.6,0.25,0.6,28,ok,9122,1,1,False,5,154,1.5,0,0,0,4,0,0,0,vertex:link=4
+0.22,0.6,0.25,0.7,11,no arm plan,7211,5,,False,4,54,0.3,0,0,0,4,0,0,0,carry:link=4
+0.22,0.6,0.25,0.7,6,ok,9452,1,3,False,19,466,2.8,0,0,0,16,0,2,0,carry:free_move=2;carry:link=4;vertex:link=12
+0.22,0.6,0.25,0.7,4,ok,5929,0,1,False,13,294,2.8,0,0,0,12,0,0,0,carry:link=10;vertex:link=2
+0.22,0.6,0.25,0.7,21,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.7,23,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.7,3,ok,5349,0,1,False,16,433,4.7,1,0,0,14,0,0,0,carry:link=14;carry:no_ik=1
+0.22,0.6,0.25,0.7,8,ok,6142,0,0,False,7,382,2.7,0,0,0,6,0,0,0,carry:link=2;vertex:link=4
+0.22,0.6,0.25,0.7,10,ok,6019,0,0,False,6,102,1.0,1,0,0,4,0,0,0,carry:link=4;carry:no_ik=1
+0.22,0.6,0.25,0.7,9,ok,10172,5,5,False,29,662,3.8,0,0,0,28,0,0,0,carry:link=24;vertex:link=4
+0.22,0.6,0.25,0.7,27,skipped: The block alone cannot get from the start to the goal.,,,,,,,,,,,,,,,
+0.22,0.6,0.25,0.7,12,ok,8212,1,4,False,17,418,3.1,0,0,0,16,0,0,0,carry:link=14;vertex:link=2
+0.22,0.6,0.25,0.7,16,ok,7748,3,3,True,1,132,0.9,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.7,15,ok,6032,1,1,False,3,139,1.0,0,0,0,2,0,0,0,carry:link=2
+0.22,0.6,0.25,0.7,5,ok,4237,0,1,False,15,278,4.5,0,0,0,14,0,0,0,carry:link=14
+0.22,0.6,0.25,0.7,17,ok,5364,0,0,True,1,78,0.7,0,0,0,0,0,0,0,
+0.22,0.6,0.25,0.7,18,ok,2761,0,0,False,3,52,0.9,0,0,0,2,0,0,0,carry:link=2
+0.22,0.6,0.25,0.7,19,ok,6170,1,2,False,7,186,2.0,0,0,0,6,0,0,0,carry:link=6
+0.22,0.6,0.25,0.7,13,ok,6478,2,3,False,33,641,6.0,0,0,0,32,0,0,0,carry:link=26;vertex:link=6
+0.22,0.6,0.25,0.7,22,ok,6644,0,1,False,9,305,2.1,0,0,0,8,0,0,0,carry:link=8
+0.22,0.6,0.25,0.7,26,ok,5745,0,0,False,3,106,0.9,0,0,0,2,0,0,0,vertex:link=2
+0.22,0.6,0.25,0.7,24,ok,7215,0,1,False,5,343,2.3,0,0,0,4,0,0,0,carry:link=4
+0.22,0.6,0.25,0.7,20,ok,7568,0,1,False,13,487,3.5,0,0,0,12,0,0,0,carry:link=6;vertex:link=6
+0.22,0.6,0.25,0.7,29,ok,2323,0,0,False,13,154,3.0,0,0,0,12,0,0,0,carry:link=12
+0.22,0.6,0.25,0.7,28,ok,9425,2,4,False,17,574,3.5,0,0,0,16,0,0,0,carry:link=10;vertex:link=6
+0.22,0.6,0.25,0.7,25,ok,7668,2,5,False,50,780,7.7,1,0,0,48,0,0,0,carry:link=46;carry:no_ik=1;vertex:link=2

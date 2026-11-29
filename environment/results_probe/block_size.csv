@@ -1,0 +1,321 @@
+length,width,corridor,seed,status,edges,regrasp_edges,regrasps,plan_edges
+0.3,0.05,0.18,6,ok,2555,1393,0,6
+0.3,0.05,0.18,1,ok,2482,1364,0,10
+0.3,0.05,0.18,11,ok,2504,1392,0,10
+0.3,0.05,0.18,9,ok,2623,1399,0,5
+0.3,0.05,0.18,12,ok,2634,1414,0,11
+0.3,0.05,0.18,14,ok,2499,1375,0,13
+0.3,0.05,0.18,2,ok,2454,1370,0,5
+0.3,0.05,0.18,7,ok,2464,1372,0,7
+0.3,0.05,0.18,8,ok,2665,1419,0,10
+0.3,0.05,0.18,13,ok,2589,1401,0,6
+0.3,0.05,0.18,3,ok,2507,1377,0,6
+0.3,0.05,0.18,10,ok,2701,1423,0,10
+0.3,0.05,0.18,16,ok,2554,1388,0,6
+0.3,0.05,0.18,0,ok,2621,1411,0,7
+0.3,0.05,0.18,15,ok,2619,1411,0,7
+0.3,0.05,0.18,5,ok,1682,902,0,9
+0.3,0.05,0.18,19,ok,2512,1378,0,12
+0.3,0.05,0.18,4,ok,2403,1291,0,16
+0.3,0.05,0.18,18,ok,2623,1403,0,8
+0.3,0.05,0.22,8,ok,2345,1329,0,9
+0.3,0.05,0.22,2,ok,2485,1369,0,6
+0.3,0.05,0.18,17,ok,2912,1638,0,8
+0.3,0.05,0.22,6,ok,2360,1328,0,8
+0.3,0.05,0.22,1,ok,2430,1342,0,10
+0.3,0.05,0.22,0,ok,2503,1375,0,4
+0.3,0.05,0.22,3,ok,2456,1364,0,5
+0.3,0.05,0.22,7,ok,2556,1380,0,10
+0.3,0.05,0.22,9,ok,2422,1344,0,4
+0.3,0.05,0.22,5,ok,2534,1390,0,4
+0.3,0.08,0.18,1,ok,2312,1316,0,5
+0.3,0.08,0.18,0,ok,2568,1394,0,5
+0.3,0.08,0.18,2,ok,2392,1354,0,6
+0.3,0.05,0.22,4,ok,1356,740,0,10
+0.3,0.05,0.22,12,ok,2402,1340,0,4
+0.3,0.05,0.22,14,ok,2484,1358,0,10
+0.3,0.05,0.22,10,ok,2397,1341,0,5
+0.3,0.08,0.18,3,ok,2329,1339,0,5
+0.3,0.08,0.18,6,ok,2392,1350,0,13
+0.3,0.08,0.18,4,ok,2541,1383,0,10
+0.3,0.05,0.22,11,ok,1911,1061,0,4
+0.3,0.08,0.18,7,ok,2362,1342,0,4
+0.3,0.05,0.22,16,ok,2405,1337,0,6
+0.3,0.08,0.18,9,ok,3632,2054,0,19
+0.3,0.05,0.22,13,ok,2683,1419,0,10
+0.3,0.08,0.18,8,ok,2571,1391,0,5
+0.3,0.08,0.18,11,ok,2271,1313,0,14
+0.3,0.08,0.18,14,ok,3176,1860,0,19
+0.3,0.08,0.18,5,ok,2630,1404,0,9
+0.3,0.08,0.18,10,ok,2545,1387,0,8
+0.3,0.08,0.18,12,ok,2510,1382,0,8
+0.3,0.08,0.18,13,ok,2621,1403,0,7
+0.3,0.08,0.18,16,ok,2445,1351,0,6
+0.3,0.05,0.22,15,ok,2400,1338,0,9
+0.3,0.08,0.18,19,ok,2370,1340,0,5
+0.3,0.08,0.18,17,ok,2477,1375,0,7
+0.3,0.08,0.18,15,ok,2773,1555,0,7
+0.3,0.05,0.22,19,ok,1722,922,0,5
+0.3,0.05,0.22,18,ok,1676,916,0,10
+0.3,0.08,0.18,18,ok,2504,1374,0,5
+0.3,0.08,0.22,6,ok,2177,1281,0,5
+0.3,0.08,0.22,2,ok,2317,1331,0,5
+0.3,0.08,0.22,8,ok,2396,1334,0,11
+0.3,0.08,0.22,1,ok,2286,1310,0,7
+0.3,0.08,0.22,7,ok,2424,1352,0,8
+0.3,0.08,0.22,9,ok,2324,1316,0,6
+0.3,0.08,0.22,3,ok,2399,1345,0,6
+0.3,0.08,0.22,12,ok,2217,1295,0,6
+0.3,0.08,0.22,11,ok,2279,1341,0,9
+0.3,0.08,0.22,4,ok,2783,1835,0,4
+0.3,0.05,0.22,17,ok,2416,1376,0,12
+0.3,0.08,0.22,0,ok,2458,1358,0,4
+0.3,0.08,0.22,10,ok,2382,1336,0,6
+0.4,0.05,0.18,1,ok,2366,1342,0,5
+0.4,0.05,0.18,0,ok,4235,2405,0,24
+0.3,0.08,0.22,16,ok,2282,1306,0,5
+0.3,0.08,0.22,13,ok,2640,1410,0,10
+0.3,0.08,0.22,5,ok,2488,1354,0,6
+0.4,0.05,0.18,2,ok,2486,1370,0,5
+0.3,0.08,0.22,14,ok,2298,1310,0,10
+0.4,0.05,0.18,3,ok,2459,1367,0,6
+0.4,0.05,0.18,7,ok,3134,1762,0,9
+0.4,0.05,0.18,6,ok,7188,4252,0,37
+0.4,0.05,0.18,4,ok,2613,1409,0,5
+0.4,0.05,0.18,9,ok,6061,3547,0,31
+0.4,0.05,0.18,8,ok,2546,1386,0,9
+0.4,0.05,0.18,5,ok,2645,1407,0,7
+0.4,0.05,0.18,11,ok,3977,2379,0,19
+0.4,0.05,0.18,10,ok,2656,1416,0,7
+0.3,0.08,0.22,18,ok,2418,1338,0,4
+0.3,0.08,0.22,19,ok,2379,1339,0,6
+0.4,0.05,0.18,12,ok,5776,3352,0,23
+0.4,0.05,0.18,14,ok,7038,4548,0,37
+0.4,0.05,0.18,13,ok,3289,1803,0,9
+0.4,0.05,0.18,16,ok,4071,2371,0,20
+0.3,0.08,0.22,17,ok,2354,1332,0,6
+0.4,0.05,0.18,19,ok,2451,1365,0,14
+0.4,0.05,0.18,17,ok,2614,1412,0,8
+0.4,0.05,0.18,15,ok,4246,2442,0,25
+0.3,0.08,0.22,15,ok,2324,1322,0,5
+0.4,0.05,0.18,18,ok,2540,1390,0,12
+0.4,0.05,0.22,3,ok,2478,1364,0,5
+0.4,0.05,0.22,2,ok,2491,1369,0,7
+0.4,0.05,0.22,9,ok,2327,1323,0,4
+0.4,0.05,0.22,8,ok,2461,1353,0,4
+0.4,0.05,0.22,11,ok,2224,1300,0,4
+0.4,0.05,0.22,6,ok,2256,1306,0,11
+0.4,0.05,0.22,5,ok,2507,1363,0,5
+0.4,0.05,0.22,1,ok,2401,1337,0,7
+0.4,0.05,0.22,4,ok,2456,1356,0,4
+0.4,0.05,0.22,7,ok,2394,1340,0,9
+0.4,0.08,0.18,1,ok,7285,4561,0,41
+0.4,0.05,0.22,14,ok,2418,1344,0,14
+0.4,0.05,0.22,0,ok,2488,1372,0,6
+0.4,0.08,0.18,2,ok,3685,2341,0,22
+0.4,0.05,0.22,12,ok,2376,1338,0,5
+0.4,0.08,0.18,0,ok,6014,3598,0,38
+0.4,0.08,0.18,3,ok,3845,2365,0,23
+0.4,0.05,0.22,16,ok,2269,1305,0,5
+0.4,0.05,0.22,15,ok,2313,1325,0,6
+0.4,0.08,0.18,14,skipped: The block alone cannot get from the start to the goal.,,,,
+0.4,0.08,0.18,4,ok,3918,2386,0,23
+0.4,0.05,0.22,10,ok,2378,1338,0,7
+0.4,0.08,0.18,9,ok,9222,5862,0,66
+0.4,0.08,0.18,11,ok,7563,4773,0,39
+0.4,0.08,0.18,6,ok,9072,5756,0,57
+0.4,0.08,0.18,7,ok,5544,3484,0,31
+0.4,0.08,0.18,8,ok,5963,3595,0,39
+0.4,0.08,0.18,5,ok,3731,2155,0,19
+0.4,0.05,0.22,17,ok,2374,1330,0,4
+0.4,0.05,0.22,13,ok,2595,1395,0,7
+0.4,0.08,0.18,12,ok,7712,4770,0,53
+0.4,0.08,0.18,13,ok,5555,3539,0,28
+0.4,0.05,0.22,19,ok,2474,1358,0,7
+0.4,0.08,0.18,16,ok,7110,4340,0,41
+0.4,0.08,0.18,10,ok,3127,1759,0,16
+0.4,0.08,0.18,15,ok,5497,3463,0,31
+0.4,0.08,0.18,19,ok,5836,3590,0,34
+0.4,0.08,0.18,18,ok,2444,1366,0,12
+0.4,0.08,0.18,17,ok,5162,3096,0,32
+0.4,0.05,0.22,18,ok,2442,1354,0,9
+0.4,0.08,0.22,6,ok,2191,1293,0,11
+0.4,0.08,0.22,1,ok,2147,1281,0,6
+0.4,0.08,0.22,2,ok,2285,1323,0,6
+0.4,0.08,0.22,11,ok,2135,1273,0,4
+0.4,0.08,0.22,7,ok,2334,1334,0,5
+0.4,0.08,0.22,9,ok,2360,1326,0,4
+0.4,0.08,0.22,4,ok,2346,1330,0,14
+0.4,0.08,0.22,8,ok,2372,1328,0,5
+0.4,0.08,0.22,5,ok,2348,1340,0,4
+0.4,0.08,0.22,3,ok,2348,1338,0,4
+0.4,0.08,0.22,0,ok,2279,1321,0,5
+0.4,0.08,0.22,12,ok,2180,1292,0,10
+0.4,0.08,0.22,14,ok,4716,2860,0,25
+0.5,0.05,0.18,1,unsolvable,9934,6202,,0
+0.4,0.08,0.22,10,ok,2307,1319,0,6
+0.5,0.05,0.18,0,ok,6940,4008,1,53
+0.4,0.08,0.22,13,ok,2645,1409,0,8
+0.5,0.05,0.18,2,ok,7388,4638,1,36
+0.5,0.05,0.18,6,unsolvable,9461,5945,,0
+0.5,0.05,0.18,3,ok,5383,3223,0,31
+0.4,0.08,0.22,15,ok,2300,1322,0,4
+0.5,0.05,0.18,4,ok,6123,3833,1,39
+0.5,0.05,0.18,5,ok,4595,2643,0,28
+0.5,0.05,0.18,7,unsolvable,6363,3887,,0
+0.4,0.08,0.22,16,ok,2207,1291,0,4
+0.5,0.05,0.18,14,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.05,0.18,9,ok,8999,5847,7,59
+0.5,0.05,0.18,8,ok,6882,3998,3,54
+0.5,0.05,0.18,11,unsolvable,7557,4863,,0
+0.4,0.08,0.22,19,ok,2353,1327,0,5
+0.4,0.08,0.22,17,ok,2246,1308,0,4
+0.5,0.05,0.18,12,ok,7609,4813,5,57
+0.5,0.05,0.18,13,unsolvable,7201,4483,,0
+0.5,0.05,0.18,16,unsolvable,7698,4822,,0
+0.5,0.05,0.18,10,unsolvable,5829,3633,,0
+0.5,0.05,0.18,15,ok,5842,3644,3,39
+0.5,0.05,0.18,19,unsolvable,5880,3660,,0
+0.5,0.05,0.18,17,ok,6066,3670,1,40
+0.4,0.08,0.22,18,ok,2406,1340,0,11
+0.5,0.05,0.18,18,ok,4700,2714,0,13
+0.5,0.05,0.22,2,ok,2492,1368,0,11
+0.5,0.05,0.22,3,ok,2491,1363,0,13
+0.5,0.05,0.22,8,ok,2467,1359,0,4
+0.5,0.05,0.22,9,ok,3940,2358,0,20
+0.5,0.05,0.22,1,ok,3835,2247,0,19
+0.5,0.05,0.22,4,ok,2407,1347,0,4
+0.5,0.05,0.22,0,ok,2426,1354,0,4
+0.5,0.05,0.22,11,ok,4472,2784,0,24
+0.5,0.05,0.22,5,ok,2517,1377,0,4
+0.5,0.08,0.18,1,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.05,0.22,6,ok,3405,2087,0,21
+0.5,0.08,0.18,0,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.05,0.22,12,ok,2684,1528,0,4
+0.5,0.05,0.22,7,ok,3897,2343,0,24
+0.5,0.08,0.18,4,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.18,9,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.18,6,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.18,7,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.18,11,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.18,12,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.18,13,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.18,2,unsolvable,10614,6942,,0
+0.5,0.05,0.22,13,ok,4238,2422,0,29
+0.5,0.05,0.22,10,ok,2317,1333,0,4
+0.5,0.08,0.18,14,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.18,3,unsolvable,8852,5854,,0
+0.5,0.08,0.18,15,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.18,16,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.18,8,unsolvable,8047,4941,,0
+0.5,0.08,0.18,5,unsolvable,10909,6877,,0
+0.5,0.08,0.18,19,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.05,0.22,16,ok,2906,1688,0,15
+0.5,0.05,0.22,14,ok,6941,4509,0,39
+0.5,0.08,0.18,10,unsolvable,8534,5748,,0
+0.5,0.05,0.22,17,ok,2461,1357,0,12
+0.5,0.08,0.18,18,unsolvable,5496,3536,,0
+0.5,0.08,0.18,17,unsolvable,7782,4824,,0
+0.5,0.05,0.22,19,ok,3549,2033,0,22
+0.5,0.05,0.22,18,ok,2456,1358,0,10
+0.5,0.08,0.22,1,ok,5482,3442,0,43
+0.5,0.05,0.22,15,ok,3326,1952,0,15
+0.5,0.08,0.22,14,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.22,2,ok,3644,2240,0,19
+0.5,0.08,0.22,7,ok,5963,3687,0,41
+0.5,0.08,0.22,5,ok,2437,1359,0,4
+0.6,0.05,0.18,0,skipped: The block's start position overlaps a wall.,,,,
+0.5,0.08,0.22,0,ok,3898,2326,0,26
+0.6,0.05,0.18,2,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.05,0.18,3,skipped: The block's start position overlaps a wall.,,,,
+0.5,0.08,0.22,3,ok,3843,2279,0,22
+0.6,0.05,0.18,5,skipped: The block's goal position overlaps a wall.,,,,
+0.5,0.08,0.22,4,ok,3914,2336,0,29
+0.5,0.08,0.22,11,ok,6869,4565,0,41
+0.6,0.05,0.18,8,skipped: The block's start position overlaps a wall.,,,,
+0.5,0.08,0.22,8,ok,4866,2982,0,32
+0.5,0.08,0.22,9,ok,8490,5594,0,65
+0.6,0.05,0.18,1,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.22,6,ok,8383,5429,0,62
+0.6,0.05,0.18,6,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.05,0.18,9,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.05,0.18,15,skipped: The block's goal position overlaps a wall.,,,,
+0.6,0.05,0.18,7,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.05,0.18,17,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.05,0.18,18,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.05,0.18,11,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.05,0.18,12,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.22,10,ok,2878,1698,0,7
+0.6,0.05,0.22,2,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.05,0.22,3,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.05,0.18,13,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.05,0.22,5,skipped: The block's goal position overlaps a wall.,,,,
+0.6,0.05,0.18,16,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.22,12,ok,7021,4409,0,53
+0.6,0.05,0.22,8,skipped: The block's goal position overlaps a wall.,,,,
+0.6,0.05,0.18,19,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.05,0.18,14,skipped: The block alone cannot get from the start to the goal.,,,,
+0.5,0.08,0.22,13,ok,5677,3539,0,47
+0.6,0.05,0.18,4,unsolvable,6013,4119,,0
+0.5,0.08,0.22,16,ok,5498,3500,0,41
+0.6,0.05,0.18,10,unsolvable,8028,5252,,0
+0.6,0.05,0.22,15,skipped: The block's goal position overlaps a wall.,,,,
+0.5,0.08,0.22,15,ok,5288,3412,0,34
+0.6,0.05,0.22,17,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.05,0.22,18,skipped: The block's start position overlaps a wall.,,,,
+0.5,0.08,0.22,19,ok,5340,3322,0,35
+0.6,0.08,0.18,0,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.05,0.22,14,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.18,2,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.08,0.18,3,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.05,0.22,1,ok,8302,5208,1,61
+0.6,0.08,0.18,5,skipped: The block's goal position overlaps a wall.,,,,
+0.5,0.08,0.22,17,ok,4070,2352,0,21
+0.6,0.05,0.22,0,ok,4531,2689,0,31
+0.6,0.08,0.18,8,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.08,0.18,1,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.05,0.22,6,ok,9956,6328,3,100
+0.6,0.05,0.22,7,ok,6368,3910,1,57
+0.5,0.08,0.22,18,ok,2429,1349,0,4
+0.6,0.05,0.22,12,ok,8301,5183,1,78
+0.6,0.08,0.18,9,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.18,15,skipped: The block's goal position overlaps a wall.,,,,
+0.6,0.08,0.18,4,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.18,17,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.08,0.18,18,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.08,0.18,6,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.18,10,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.18,11,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.22,2,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.08,0.22,3,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.08,0.18,7,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.22,5,skipped: The block's goal position overlaps a wall.,,,,
+0.6,0.05,0.22,11,ok,7293,4869,5,64
+0.6,0.05,0.22,9,ok,10402,6608,4,95
+0.6,0.05,0.22,4,ok,6287,3921,0,45
+0.6,0.08,0.22,8,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.08,0.18,12,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.05,0.22,10,ok,5888,3670,0,41
+0.6,0.08,0.18,13,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.18,14,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.18,16,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.22,15,skipped: The block's goal position overlaps a wall.,,,,
+0.6,0.05,0.22,13,ok,6685,4051,3,51
+0.6,0.08,0.22,17,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.08,0.22,18,skipped: The block's start position overlaps a wall.,,,,
+0.6,0.08,0.22,1,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.18,19,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.22,4,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.22,0,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.22,9,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.22,7,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.22,6,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.22,11,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.22,12,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.05,0.22,19,ok,6509,3959,1,52
+0.6,0.08,0.22,14,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.22,16,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.22,13,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.08,0.22,19,skipped: The block alone cannot get from the start to the goal.,,,,
+0.6,0.05,0.22,16,ok,8062,4928,3,77
+0.6,0.08,0.22,10,ok,7576,4904,3,64

@@ -75,6 +75,12 @@ class RingParams:
     # ones between two bays).
     gates: tuple = ()
 
+    # Stretch the start and goal corridors (moving their dead ends outward
+    # along the corridor) until the block, lying against the dead end, ends
+    # POCKET_MARGIN short of the first bay's edge. Off by default, so the
+    # original experiment's mazes are unchanged.
+    pocket_fits_block: bool = False
+
     def corner_azimuths(self) -> np.ndarray:
         """Angles (radians) of the num_bays + 2 corners, from start to goal."""
         start = np.radians(self.start_azimuth_deg)
@@ -87,8 +93,17 @@ class RingParams:
         """(num_bays + 2, 2) array: start dead end, bay centers, goal dead end."""
         offsets = (np.zeros(self.num_bays + 2) if self.corner_radius_offsets is None
                    else np.asarray(self.corner_radius_offsets))
-        return np.array([(self.radius + dr) * unit_vector(a)
-                         for a, dr in zip(self.corner_azimuths(), offsets)])
+        corners = np.array([(self.radius + dr) * unit_vector(a)
+                            for a, dr in zip(self.corner_azimuths(), offsets)])
+        if self.pocket_fits_block:
+            p = self.env
+            for end, bay_corner, bay in [(0, 1, 0), (-1, -2, -1)]:
+                need = (p.block_gap_to_dead_end + p.block_length
+                        + self.bay_sizes[bay] / 2 + POCKET_MARGIN)
+                out = corners[end] - corners[bay_corner]
+                if np.linalg.norm(out) < need:
+                    corners[end] = corners[bay_corner] + out / np.linalg.norm(out) * need
+        return corners
 
 
 def make_ring_layout(ring: RingParams) -> MazeLayout:
@@ -202,6 +217,17 @@ BAY_SIZE_RANGE = (0.22, 0.32)        # m
 GATE_COUNT_CHOICES = (0, 1, 2)
 GATE_LENGTH_RANGE = (0.04, 0.10)     # m
 
+# For blocks long compared with the ring (see sample_scaled_ring_params).
+POCKET_MARGIN = 0.03                 # m between the block's end and the first bay
+# Calibrated for a 60 cm block in 22 cm corridors (probe_bay_tightness.py):
+# with 2-3 bays the turns are too sharp (about 70-90 degrees) for the block to
+# get round at all; with 4-5 bays a corner forces a regrasp when its bay is
+# below about 0.5 block lengths, so drawing each bay from this range mixes
+# corners that do and don't.
+BAY_TIGHTNESS_RANGE = (0.40, 0.55)   # bay side / block length; lower = tighter turn
+MIN_CORRIDOR_PER_BLOCK = 0.6         # bay center to bay center >= this * block length
+SCALED_NUM_BAYS_CHOICES = (4, 5)
+
 
 def sample_ring_params(seed, radius=None) -> RingParams:
     """A random ring maze. Pass `radius` to fix the ring's size."""
@@ -222,4 +248,42 @@ def sample_ring_params(seed, radius=None) -> RingParams:
     corridors = rng.choice(np.arange(1, ring.num_bays), size=num_gates, replace=False)
     ring.gates = tuple((int(c), float(rng.uniform(*GATE_LENGTH_RANGE)))
                        for c in sorted(corridors))
+    return ring
+
+
+def sample_scaled_ring_params(seed, env: EnvironmentParams, radius=None,
+                              tightness_range=BAY_TIGHTNESS_RANGE,
+                              min_corridor_per_block=MIN_CORRIDOR_PER_BLOCK) -> RingParams:
+    """A random ring maze sized to the block in `env`, for blocks too long
+    for sample_ring_params' fixed sizes:
+      - each bay's side is block_length * a tightness drawn from
+        `tightness_range` (how hard that corner is to turn; lower = tighter,
+        so some corners force a regrasp and others don't);
+      - only as many bays as leave every corridor between two bays at least
+        `min_corridor_per_block` block lengths long (bay center to bay center);
+      - the start and goal corridors are stretched so the block fits its pocket.
+    No gates or roofs (add them with dataclasses.replace)."""
+    rng = np.random.default_rng(seed)
+    ring = RingParams(env=env, pocket_fits_block=True, gates=(),
+                      start_roof_length=0.0, goal_roof_length=0.0)
+    ring.radius = rng.uniform(*RADIUS_RANGE) if radius is None else radius
+    ring.start_azimuth_deg = rng.uniform(*END_AZIMUTH_RANGE)
+    ring.goal_azimuth_deg = -rng.uniform(*END_AZIMUTH_RANGE)
+    sweep = np.radians(ring.start_azimuth_deg - ring.goal_azimuth_deg)
+
+    def shortest_corridor(num_bays):
+        # Corridors between bays span sweep / (num_bays + 1) of the ring;
+        # allow for the radius jitter shrinking the chord.
+        step = sweep / (num_bays + 1)
+        return 2 * (ring.radius - RADIUS_JITTER) * np.sin(step / 2)
+    choices = [n for n in SCALED_NUM_BAYS_CHOICES
+               if shortest_corridor(n) >= min_corridor_per_block * env.block_length]
+    if not choices:
+        raise ValueError("The ring is too small for corridors a block length long.")
+    ring.num_bays = int(rng.choice(choices))
+    ring.corner_radius_offsets = tuple(rng.uniform(-RADIUS_JITTER, RADIUS_JITTER,
+                                                   ring.num_bays + 2))
+    tightness = rng.uniform(*tightness_range, ring.num_bays)
+    ring.bay_sizes = tuple(np.maximum(tightness * env.block_length,
+                                      env.corridor_width + 0.02))
     return ring

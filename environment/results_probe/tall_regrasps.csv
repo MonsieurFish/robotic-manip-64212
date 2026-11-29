@@ -1,0 +1,241 @@
+corridor,wall,radius,seed,status,edges,cheap_regrasps,lazy_regrasps,baseline_works,rounds,units_checked,seconds,fail_no_ik,fail_block,fail_gripper,fail_link,fail_self,fail_free_move,fail_unknown,fail_by_unit
+0.22,0.15,0.5,6,ok,2326,0,0,True,1,14,0.8,0,0,0,0,0,0,0,
+0.22,0.15,0.5,1,ok,2501,0,0,True,1,10,0.7,0,0,0,0,0,0,0,
+0.22,0.15,0.5,9,ok,2412,0,0,True,1,8,0.8,0,0,0,0,0,0,0,
+0.22,0.15,0.5,12,ok,2442,0,0,True,1,8,0.8,0,0,0,0,0,0,0,
+0.22,0.15,0.5,2,ok,2452,0,0,True,1,12,0.8,0,0,0,0,0,0,0,
+0.22,0.15,0.5,8,ok,2473,0,0,True,1,10,0.8,0,0,0,0,0,0,0,
+0.22,0.15,0.5,7,ok,2410,0,0,True,1,12,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.5,3,ok,2512,0,0,True,1,14,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.5,11,ok,1184,0,0,False,17,95,4.1,16,0,0,0,0,0,0,carry:no_ik=6;vertex:no_ik=10
+0.22,0.15,0.5,0,ok,2612,0,0,True,1,22,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.5,13,ok,2647,0,0,True,1,12,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.5,15,ok,2470,0,0,True,1,8,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.5,10,ok,2608,0,0,True,1,14,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.5,5,ok,1893,0,0,False,2,19,1.4,0,0,0,0,0,0,1,carry:unknown=1
+0.22,0.15,0.5,4,ok,1399,0,0,True,1,12,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.5,16,ok,2341,0,0,False,7,46,1.9,6,0,0,0,0,0,0,carry:no_ik=6
+0.22,0.15,0.5,14,ok,2490,0,0,False,35,532,18.7,34,0,0,0,0,0,0,carry:no_ik=14;vertex:no_ik=20
+0.22,0.15,0.5,19,ok,2430,0,0,False,3,30,1.0,2,0,0,0,0,0,0,vertex:no_ik=2
+0.22,0.15,0.6,1,ok,2430,0,0,True,1,20,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.6,2,ok,2485,0,0,True,1,12,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.6,0,ok,2503,0,0,True,1,8,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.6,6,ok,2360,0,0,True,1,16,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.6,3,ok,2456,0,0,True,1,10,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.6,8,ok,2345,0,0,True,1,18,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.6,5,ok,2534,0,0,True,1,8,0.8,0,0,0,0,0,0,0,
+0.22,0.15,0.5,18,ok,1785,0,0,True,1,18,0.8,0,0,0,0,0,0,0,
+0.22,0.15,0.6,7,ok,2556,0,0,True,1,20,1.1,0,0,0,0,0,0,0,
+0.22,0.15,0.6,9,ok,2422,0,0,True,1,8,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.5,17,ok,2634,0,0,True,1,18,0.8,0,0,0,0,0,0,0,
+0.22,0.15,0.6,4,ok,1356,0,0,True,1,20,1.1,0,0,0,0,0,0,0,
+0.22,0.15,0.6,10,ok,2397,0,0,True,1,10,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.6,12,ok,2402,0,0,True,1,8,0.8,0,0,0,0,0,0,0,
+0.22,0.15,0.6,11,ok,1911,0,0,True,1,8,0.7,0,0,0,0,0,0,0,
+0.22,0.15,0.6,14,ok,2484,0,0,True,1,20,1.1,0,0,0,0,0,0,0,
+0.22,0.15,0.6,16,ok,2405,0,0,True,1,12,0.8,0,0,0,0,0,0,0,
+0.22,0.15,0.6,13,ok,2683,0,0,True,1,20,1.1,0,0,0,0,0,0,0,
+0.22,0.15,0.6,15,ok,2400,0,0,True,1,18,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.7,1,ok,2407,0,0,True,1,18,1.1,0,0,0,0,0,0,0,
+0.22,0.15,0.6,19,ok,1722,0,0,True,1,10,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.7,2,ok,2462,0,0,True,1,16,1.1,0,0,0,0,0,0,0,
+0.22,0.15,0.6,18,ok,1676,0,0,True,1,20,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.7,3,ok,2495,0,0,True,1,10,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.7,0,ok,2575,0,0,True,1,14,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.7,6,ok,2502,0,0,True,1,18,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.6,17,ok,2416,0,0,False,2,45,1.8,0,0,0,0,0,0,1,carry:unknown=1
+0.22,0.15,0.7,4,ok,1204,0,0,True,1,10,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.7,7,ok,2524,0,0,True,1,22,1.1,0,0,0,0,0,0,0,
+0.22,0.15,0.7,8,ok,2426,0,0,True,1,16,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.7,9,ok,2416,0,0,True,1,8,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.7,5,ok,1715,0,0,True,1,12,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.7,12,ok,2344,0,0,True,1,10,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.7,11,ok,1539,0,0,True,1,10,0.8,0,0,0,0,0,0,0,
+0.22,0.15,0.7,10,ok,2428,0,0,True,1,14,1.1,0,0,0,0,0,0,0,
+0.22,0.2,0.5,1,ok,2501,0,0,True,1,10,0.8,0,0,0,0,0,0,0,
+0.22,0.15,0.7,14,ok,2498,0,0,True,1,22,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.7,16,ok,2398,0,0,True,1,12,1.0,0,0,0,0,0,0,0,
+0.22,0.15,0.7,13,ok,2624,0,0,True,1,14,1.1,0,0,0,0,0,0,0,
+0.22,0.2,0.5,2,ok,2452,0,0,True,1,12,0.9,0,0,0,0,0,0,0,
+0.22,0.2,0.5,0,ok,2612,0,0,True,1,22,1.0,0,0,0,0,0,0,0,
+0.22,0.2,0.5,3,ok,2512,0,0,True,1,14,0.9,0,0,0,0,0,0,0,
+0.22,0.15,0.7,15,ok,2545,0,0,True,1,10,1.1,0,0,0,0,0,0,0,
+0.22,0.15,0.7,19,ok,2555,0,0,True,1,8,0.9,0,0,0,0,0,0,0,
+0.22,0.2,0.5,6,ok,2326,0,0,False,5,54,1.8,0,0,0,2,0,2,0,carry:free_move=2;vertex:link=2
+0.22,0.2,0.5,8,ok,2473,0,0,True,1,10,0.8,0,0,0,0,0,0,0,
+0.22,0.2,0.5,7,ok,2410,0,0,False,7,70,3.3,0,0,0,6,0,0,0,carry:link=4;vertex:link=2
+0.22,0.15,0.7,18,ok,1703,0,0,True,1,28,1.2,0,0,0,0,0,0,0,
+0.22,0.2,0.5,9,ok,2412,0,0,False,3,18,1.8,0,0,0,2,0,0,0,carry:link=2
+0.22,0.2,0.5,4,ok,1399,0,1,False,27,125,3.0,0,0,0,26,0,0,0,carry:link=6;vertex:link=20
+0.22,0.2,0.5,5,ok,1893,0,0,False,2,19,1.7,0,0,0,0,0,0,1,carry:unknown=1
+0.22,0.2,0.5,11,no arm plan,1184,0,,False,44,145,3.7,28,0,0,14,0,2,0,carry:free_move=2;carry:link=8;carry:no_ik=4;vertex:link=6;vertex:no_ik=24
+0.22,0.15,0.7,17,ok,2526,0,0,False,2,39,2.1,0,0,0,0,0,0,1,carry:unknown=1
+0.22,0.2,0.5,16,ok,2341,0,0,False,9,58,2.4,6,0,0,2,0,0,0,carry:link=2;carry:no_ik=6
+0.22,0.2,0.5,15,ok,2470,0,0,True,1,8,0.9,0,0,0,0,0,0,0,
+0.22,0.2,0.5,12,ok,2442,0,1,False,51,317,9.7,16,0,0,34,0,0,0,carry:link=26;carry:no_ik=4;release:no_ik=12;vertex:link=8
+0.22,0.2,0.5,10,ok,2608,0,1,False,41,247,5.9,0,0,0,40,0,0,0,carry:link=14;vertex:link=26
+0.22,0.2,0.5,13,ok,2647,0,0,False,9,166,6.6,0,0,0,8,0,0,0,carry:link=2;vertex:link=6
+0.22,0.2,0.6,1,ok,2430,0,0,True,1,20,0.9,0,0,0,0,0,0,0,
+0.22,0.2,0.5,19,no arm plan,2430,0,,False,58,251,6.7,52,0,0,6,0,0,0,carry:no_ik=4;vertex:link=6;vertex:no_ik=48
+0.22,0.2,0.5,14,no arm plan,2490,0,,False,78,568,16.0,42,0,0,36,0,0,0,carry:link=22;carry:no_ik=12;vertex:link=14;vertex:no_ik=30
+0.22,0.2,0.5,18,ok,1785,0,0,False,5,36,1.7,0,0,0,4,0,0,0,carry:link=4
+0.22,0.2,0.6,0,ok,2503,0,0,False,4,63,3.4,0,0,0,2,0,0,1,carry:link=2;carry:unknown=1
+0.22,0.2,0.6,2,ok,2485,0,0,True,1,12,1.0,0,0,0,0,0,0,0,
+0.22,0.2,0.6,3,ok,2456,0,0,True,1,10,1.0,0,0,0,0,0,0,0,
+0.22,0.2,0.6,6,ok,2360,0,0,False,3,36,1.7,0,0,0,2,0,0,0,carry:link=2
+0.22,0.2,0.5,17,ok,2634,0,0,False,9,66,2.3,0,0,0,6,0,0,2,carry:link=4;carry:unknown=2;vertex:link=2
+0.22,0.2,0.6,5,ok,2534,0,0,True,1,8,0.9,0,0,0,0,0,0,0,
+0.22,0.2,0.6,4,ok,1356,0,0,False,9,52,2.6,0,0,0,8,0,0,0,carry:link=6;vertex:link=2
+0.22,0.2,0.6,7,ok,2556,0,0,False,3,34,1.9,0,0,0,2,0,0,0,carry:link=2
+0.22,0.2,0.6,9,ok,2422,0,0,True,1,8,1.0,0,0,0,0,0,0,0,
+0.22,0.2,0.6,8,ok,2345,0,0,True,1,18,1.0,0,0,0,0,0,0,0,
+0.22,0.2,0.6,10,ok,2397,0,0,True,1,10,1.0,0,0,0,0,0,0,0,
+0.22,0.2,0.6,11,ok,1911,0,0,False,7,52,2.0,0,0,0,6,0,0,0,carry:link=6
+0.22,0.2,0.6,14,ok,2484,0,0,False,3,40,1.7,0,0,0,2,0,0,0,vertex:link=2
+0.22,0.2,0.6,16,ok,2405,0,0,True,1,12,0.9,0,0,0,0,0,0,0,
+0.22,0.2,0.6,12,ok,2402,0,0,False,37,234,7.0,0,0,0,34,0,2,0,carry:free_move=2;carry:link=30;vertex:link=4
+0.22,0.2,0.6,15,ok,2400,0,0,True,1,18,1.0,0,0,0,0,0,0,0,
+0.22,0.2,0.6,13,ok,2683,0,0,False,13,218,8.5,0,0,0,12,0,0,0,carry:link=6;vertex:link=6
+0.22,0.2,0.6,19,ok,1722,0,0,False,3,22,1.6,0,0,0,2,0,0,0,carry:link=2
+0.22,0.2,0.7,1,ok,2407,0,0,True,1,18,1.2,0,0,0,0,0,0,0,
+0.22,0.2,0.7,0,ok,2575,0,0,False,3,52,2.7,0,0,0,2,0,0,0,carry:link=2
+0.22,0.2,0.6,18,ok,1676,0,0,False,7,52,2.4,0,0,0,6,0,0,0,carry:link=4;vertex:link=2
+0.22,0.2,0.7,2,ok,2462,0,0,True,1,16,1.1,0,0,0,0,0,0,0,
+0.22,0.2,0.7,3,ok,2495,0,0,True,1,10,1.0,0,0,0,0,0,0,0,
+0.22,0.2,0.6,17,ok,2416,0,0,False,2,45,1.9,0,0,0,0,0,0,1,carry:unknown=1
+0.22,0.2,0.7,4,ok,1204,0,0,True,1,10,1.2,0,0,0,0,0,0,0,
+0.22,0.2,0.7,6,ok,2502,0,0,False,5,52,2.2,0,0,0,4,0,0,0,carry:link=2;vertex:link=2
+0.22,0.2,0.7,8,ok,2426,0,0,False,5,38,1.7,0,0,0,4,0,0,0,carry:link=2;vertex:link=2
+0.22,0.2,0.7,5,ok,1715,0,0,True,1,12,1.1,0,0,0,0,0,0,0,
+0.22,0.2,0.7,9,ok,2416,0,0,False,3,18,2.3,0,0,0,2,0,0,0,carry:link=2
+0.22,0.2,0.7,7,ok,2524,0,0,False,7,70,5.1,0,0,0,6,0,0,0,carry:link=6
+0.22,0.2,0.7,11,ok,1539,0,0,False,3,32,1.4,0,0,0,2,0,0,0,carry:link=2
+0.22,0.2,0.7,10,ok,2428,0,0,True,1,14,1.1,0,0,0,0,0,0,0,
+0.22,0.2,0.7,12,ok,2344,0,0,False,7,62,3.3,0,0,0,6,0,0,0,carry:link=6
+0.22,0.2,0.7,14,ok,2498,0,0,False,7,54,1.9,0,0,0,6,0,0,0,carry:link=2;vertex:link=4
+0.22,0.2,0.7,16,ok,2398,0,0,True,1,12,1.0,0,0,0,0,0,0,0,
+0.22,0.25,0.5,1,no arm plan,2501,0,,False,44,171,3.6,0,0,0,42,0,2,0,carry:free_move=2;carry:link=10;vertex:link=32
+0.22,0.2,0.7,13,ok,2624,0,0,False,3,42,2.9,0,0,0,2,0,0,0,carry:link=2
+0.22,0.2,0.7,15,ok,2545,0,0,True,1,10,1.1,0,0,0,0,0,0,0,
+0.22,0.25,0.5,0,no arm plan,2612,0,,False,52,267,5.4,4,0,0,48,0,0,0,carry:link=28;vertex:link=20;vertex:no_ik=4
+0.22,0.25,0.5,6,no arm plan,2326,0,,False,48,239,4.4,0,0,0,48,0,0,0,carry:link=22;vertex:link=26
+0.22,0.25,0.5,3,no arm plan,2512,0,,False,52,292,8.5,0,0,0,50,0,2,0,carry:free_move=2;carry:link=36;vertex:link=14
+0.22,0.2,0.7,19,ok,2555,0,0,False,17,200,8.1,0,0,0,13,0,2,1,carry:free_move=2;carry:link=7;carry:unknown=1;vertex:link=6
+0.22,0.2,0.7,18,ok,1703,0,0,False,7,46,1.9,0,0,0,6,0,0,0,carry:link=4;vertex:link=2
+0.22,0.25,0.5,8,no arm plan,2473,0,,False,50,198,3.1,0,0,0,50,0,0,0,carry:link=14;vertex:link=36
+0.22,0.25,0.5,2,no arm plan,2452,0,,False,106,529,13.7,0,0,0,106,0,0,0,carry:link=54;vertex:link=52
+0.22,0.25,0.5,4,no arm plan,1399,0,,False,42,137,2.5,0,0,0,42,0,0,0,carry:link=12;vertex:link=30
+0.22,0.25,0.5,7,no arm plan,2410,0,,False,44,244,6.1,0,0,0,44,0,0,0,carry:link=28;vertex:link=16
+0.22,0.2,0.7,17,ok,2526,0,0,False,2,39,2.1,0,0,0,0,0,0,1,carry:unknown=1
+0.22,0.25,0.5,11,no arm plan,1184,0,,False,48,134,2.9,22,0,0,24,0,2,0,carry:free_move=2;carry:link=10;vertex:link=14;vertex:no_ik=22
+0.22,0.25,0.5,9,no arm plan,2412,0,,False,62,431,11.2,0,0,0,60,0,2,0,carry:free_move=2;carry:link=34;vertex:link=26
+0.22,0.25,0.5,12,no arm plan,2442,0,,False,46,170,4.8,2,0,0,44,0,0,0,carry:link=14;carry:no_ik=2;vertex:link=30
+0.22,0.25,0.5,5,no arm plan,1893,0,,False,48,175,8.9,0,0,0,44,0,4,0,carry:free_move=4;carry:link=22;vertex:link=22
+0.22,0.25,0.5,10,no arm plan,2608,0,,False,84,350,6.6,0,0,0,84,0,0,0,carry:link=16;release:link=2;vertex:link=66
+0.22,0.25,0.5,14,no arm plan,2490,0,,False,50,280,4.8,0,0,0,48,0,2,0,carry:link=14;release:free_move=2;vertex:link=34
+0.22,0.25,0.5,13,no arm plan,2647,0,,False,50,289,7.6,0,0,0,50,0,0,0,carry:link=28;vertex:link=22
+0.22,0.25,0.5,19,no arm plan,2430,0,,False,42,185,4.3,24,0,0,18,0,0,0,carry:link=2;carry:no_ik=4;vertex:link=16;vertex:no_ik=20
+0.22,0.25,0.6,1,no arm plan,2430,0,,False,48,229,3.5,0,0,0,48,0,0,0,carry:link=8;vertex:link=40
+0.22,0.25,0.5,16,no arm plan,2341,0,,False,76,522,14.1,13,0,0,63,0,0,0,carry:link=43;carry:no_ik=11;vertex:link=20;vertex:no_ik=2
+0.22,0.25,0.6,2,no arm plan,2485,0,,False,50,245,6.6,0,0,0,48,0,2,0,carry:free_move=2;carry:link=24;vertex:link=24
+0.22,0.25,0.6,6,no arm plan,2360,0,,False,54,279,3.9,0,0,0,54,0,0,0,carry:link=24;vertex:link=30
+0.22,0.25,0.5,15,no arm plan,2470,0,,False,96,536,17.3,5,0,0,91,0,0,0,carry:link=67;carry:no_ik=5;vertex:link=24
+0.22,0.25,0.6,3,no arm plan,2456,0,,False,48,260,7.6,0,0,0,48,0,0,0,carry:link=28;vertex:link=20
+0.22,0.25,0.6,0,ok,2503,0,2,False,71,417,10.9,0,0,0,70,0,0,0,carry:link=30;vertex:link=40
+0.22,0.25,0.5,18,no arm plan,1785,0,,False,40,215,7.6,1,0,0,37,0,2,0,carry:free_move=2;carry:link=31;carry:no_ik=1;vertex:link=6
+0.22,0.25,0.6,8,no arm plan,2345,0,,False,56,212,4.5,0,0,0,54,0,2,0,carry:link=16;release:free_move=2;vertex:link=38
+0.22,0.25,0.6,5,no arm plan,2534,0,,False,65,283,5.7,0,0,0,64,0,0,1,carry:link=32;carry:unknown=1;vertex:link=32
+0.22,0.25,0.6,4,no arm plan,1356,0,,False,35,161,5.2,0,0,0,34,0,0,1,carry:link=19;carry:unknown=1;vertex:link=15
+0.22,0.25,0.5,17,no arm plan,2634,0,,False,38,199,5.6,0,0,0,38,0,0,0,carry:link=28;vertex:link=10
+0.22,0.25,0.6,9,no arm plan,2422,0,,False,68,493,11.8,1,0,0,64,0,2,1,carry:free_move=2;carry:link=38;carry:no_ik=1;carry:unknown=1;vertex:link=26
+0.22,0.25,0.6,7,no arm plan,2556,0,,False,92,557,15.7,0,0,0,92,0,0,0,carry:link=58;vertex:link=34
+0.22,0.25,0.6,12,no arm plan,2402,0,,False,64,199,4.8,0,0,0,62,0,2,0,carry:link=22;release:free_move=2;vertex:link=40
+0.22,0.25,0.6,10,no arm plan,2397,0,,False,50,244,6.1,0,0,0,50,0,0,0,carry:link=34;vertex:link=16
+0.22,0.25,0.6,11,no arm plan,1911,0,,False,56,167,3.6,0,0,0,56,0,0,0,carry:link=22;vertex:link=34
+0.22,0.25,0.6,14,no arm plan,2484,0,,False,56,228,3.5,0,0,0,56,0,0,0,carry:link=4;vertex:link=52
+0.22,0.25,0.6,13,no arm plan,2683,0,,False,48,274,7.1,0,0,0,48,0,0,0,carry:link=28;vertex:link=20
+0.22,0.25,0.6,15,no arm plan,2400,0,,False,52,275,8.5,0,0,0,52,0,0,0,carry:link=32;vertex:link=20
+0.22,0.25,0.7,1,no arm plan,2407,0,,False,56,229,4.3,6,0,0,50,0,0,0,carry:link=8;release:link=2;vertex:link=40;vertex:no_ik=6
+0.22,0.25,0.6,16,ok,2405,0,3,False,80,539,14.3,0,0,0,79,0,0,0,carry:link=45;vertex:link=34
+0.22,0.25,0.7,3,no arm plan,2495,0,,False,42,231,6.5,0,0,0,40,2,0,0,carry:link=22;release:self=2;vertex:link=18
+0.22,0.25,0.6,18,ok,1676,0,1,False,35,240,7.3,0,0,0,34,0,0,0,carry:link=22;vertex:link=12
+0.22,0.25,0.6,19,no arm plan,1722,0,,False,78,461,12.6,2,0,0,70,0,4,2,carry:free_move=2;carry:link=30;carry:no_ik=2;carry:unknown=2;release:free_move=2;vertex:link=40
+0.22,0.25,0.7,6,no arm plan,2502,0,,False,52,231,3.8,0,0,0,52,0,0,0,carry:link=20;vertex:link=32
+0.22,0.25,0.6,17,no arm plan,2416,0,,False,36,189,5.9,0,0,0,34,0,0,2,carry:link=26;release:unknown=2;vertex:link=8
+0.22,0.25,0.7,2,no arm plan,2462,0,,False,94,522,14.3,0,0,0,94,0,0,0,carry:link=50;vertex:link=44
+0.22,0.25,0.7,8,no arm plan,2426,0,,False,54,211,3.9,0,0,0,52,0,2,0,carry:link=6;release:free_move=2;vertex:link=46
+0.22,0.25,0.7,4,no arm plan,1204,0,,False,36,221,7.4,0,0,0,36,0,0,0,carry:link=32;vertex:link=4
+0.22,0.25,0.7,9,no arm plan,2416,0,,False,64,449,11.5,0,0,0,64,0,0,0,carry:link=44;vertex:link=20
+0.22,0.25,0.7,0,no arm plan,2575,0,,False,100,657,19.7,0,0,0,100,0,0,0,carry:link=48;vertex:link=52
+0.22,0.25,0.7,5,no arm plan,1715,0,,False,38,202,7.2,0,0,0,38,0,0,0,carry:link=22;vertex:link=16
+0.22,0.25,0.7,7,no arm plan,2524,0,,False,98,538,15.0,0,0,0,96,0,2,0,carry:link=48;release:free_move=2;vertex:link=48
+0.22,0.25,0.7,11,no arm plan,1539,0,,False,54,147,3.0,0,0,0,50,0,4,0,carry:free_move=4;carry:link=12;release:link=2;vertex:link=36
+0.22,0.25,0.7,10,no arm plan,2428,0,,False,48,243,6.8,8,0,0,38,0,0,2,carry:link=26;release:unknown=2;vertex:link=12;vertex:no_ik=8
+0.22,0.25,0.7,12,no arm plan,2344,0,,False,106,468,11.3,0,0,0,106,0,0,0,carry:link=64;vertex:link=42
+0.22,0.25,0.7,14,no arm plan,2498,0,,False,52,196,3.4,0,0,0,52,0,0,0,carry:link=12;vertex:link=40
+0.22,0.3,0.5,1,no arm plan,2501,0,,False,40,146,2.8,0,0,0,40,0,0,0,carry:link=6;vertex:link=34
+0.22,0.3,0.5,0,no arm plan,2612,0,,False,50,243,4.0,4,0,0,46,0,0,0,carry:link=20;vertex:link=26;vertex:no_ik=4
+0.22,0.3,0.5,2,no arm plan,2452,0,,False,52,244,4.5,0,0,0,52,0,0,0,carry:link=20;vertex:link=32
+0.22,0.3,0.5,3,no arm plan,2512,0,,False,52,265,5.9,0,0,0,52,0,0,0,carry:link=30;release:link=2;vertex:link=20
+0.22,0.25,0.7,16,ok,2398,0,3,False,97,597,13.3,0,0,0,96,0,0,0,carry:link=44;vertex:link=52
+0.22,0.3,0.5,6,no arm plan,2326,0,,False,46,207,2.9,0,0,0,46,0,0,0,carry:link=8;vertex:link=38
+0.22,0.25,0.7,13,no arm plan,2624,0,,False,96,619,16.7,0,0,0,96,0,0,0,carry:link=60;vertex:link=36
+0.22,0.25,0.7,18,no arm plan,1703,0,,False,56,219,6.7,0,0,0,56,0,0,0,carry:link=26;vertex:link=30
+0.22,0.25,0.7,15,no arm plan,2545,0,,False,106,506,14.0,0,0,0,106,0,0,0,carry:link=46;vertex:link=60
+0.22,0.25,0.7,19,no arm plan,2555,0,,False,72,493,11.6,0,0,0,72,0,0,0,carry:link=28;vertex:link=44
+0.22,0.3,0.5,4,no arm plan,1399,0,,False,38,116,1.9,0,0,0,38,0,0,0,carry:link=12;vertex:link=26
+0.22,0.3,0.5,7,no arm plan,2410,0,,False,46,238,5.1,0,0,0,46,0,0,0,carry:link=22;release:link=2;vertex:link=22
+0.22,0.3,0.5,8,no arm plan,2473,0,,False,48,188,3.0,0,0,0,48,0,0,0,carry:link=8;vertex:link=40
+0.22,0.3,0.5,9,no arm plan,2412,0,,False,46,237,4.9,0,0,0,46,0,0,0,carry:link=16;vertex:link=30
+0.22,0.25,0.7,17,no arm plan,2526,0,,False,32,173,5.1,0,0,0,32,0,0,0,carry:link=22;vertex:link=10
+0.22,0.3,0.5,5,no arm plan,1893,0,,False,48,171,6.2,0,0,0,48,0,0,0,carry:link=22;vertex:link=26
+0.22,0.3,0.5,11,no arm plan,1184,0,,False,56,140,2.3,22,0,0,34,0,0,0,carry:link=10;vertex:link=24;vertex:no_ik=22
+0.22,0.3,0.5,12,no arm plan,2442,0,,False,48,146,2.3,0,0,0,48,0,0,0,carry:link=8;vertex:link=40
+0.22,0.3,0.5,10,no arm plan,2608,0,,False,82,319,5.8,0,0,0,82,0,0,0,carry:link=16;vertex:link=66
+0.22,0.3,0.5,14,no arm plan,2490,0,,False,68,235,3.5,2,0,0,66,0,0,0,carry:link=4;release:link=4;vertex:link=58;vertex:no_ik=2
+0.22,0.3,0.5,16,no arm plan,2341,0,,False,48,218,5.7,4,0,0,44,0,0,0,carry:link=16;carry:no_ik=2;release:link=2;vertex:link=26;vertex:no_ik=2
+0.22,0.3,0.5,15,no arm plan,2470,0,,False,38,133,2.5,0,0,0,38,0,0,0,carry:link=4;vertex:link=34
+0.22,0.3,0.5,13,no arm plan,2647,0,,False,44,242,5.1,0,0,0,44,0,0,0,carry:link=14;vertex:link=30
+0.22,0.3,0.5,19,no arm plan,2430,0,,False,60,171,2.9,4,0,0,56,0,0,0,carry:link=4;vertex:link=52;vertex:no_ik=4
+0.22,0.3,0.6,1,no arm plan,2430,0,,False,58,204,2.7,0,0,0,58,0,0,0,carry:link=6;vertex:link=52
+0.22,0.3,0.6,2,no arm plan,2485,0,,False,48,214,3.8,0,0,0,48,0,0,0,carry:link=16;vertex:link=32
+0.22,0.3,0.6,6,no arm plan,2360,0,,False,54,235,3.0,0,0,0,54,0,0,0,carry:link=8;release:link=2;vertex:link=44
+0.22,0.3,0.6,0,no arm plan,2503,0,,False,58,258,4.7,0,0,0,58,0,0,0,carry:link=18;vertex:link=40
+0.22,0.3,0.6,3,no arm plan,2456,0,,False,50,227,5.0,0,0,0,50,0,0,0,carry:link=26;release:link=2;vertex:link=22
+0.22,0.3,0.5,18,no arm plan,1785,0,,False,34,163,3.1,0,0,0,34,0,0,0,carry:link=8;vertex:link=26
+0.22,0.3,0.6,7,no arm plan,2556,0,,False,52,218,3.6,0,0,0,52,0,0,0,carry:link=12;release:link=2;vertex:link=38
+0.22,0.3,0.6,8,no arm plan,2345,0,,False,58,179,2.7,0,0,0,56,0,2,0,carry:link=10;release:free_move=2;release:link=2;vertex:link=44
+0.22,0.3,0.6,5,no arm plan,2534,0,,False,69,253,4.2,0,0,0,68,0,0,1,carry:link=20;carry:unknown=1;vertex:link=48
+0.22,0.3,0.5,17,no arm plan,2634,0,,False,38,187,3.6,0,0,0,38,0,0,0,carry:link=16;vertex:link=22
+0.22,0.3,0.6,4,no arm plan,1356,0,,False,35,139,2.7,0,0,0,35,0,0,0,carry:link=12;release:link=2;vertex:link=21
+0.22,0.3,0.6,9,no arm plan,2422,0,,False,50,233,4.4,1,0,0,48,0,0,1,carry:link=8;carry:no_ik=1;carry:unknown=1;vertex:link=40
+0.22,0.3,0.6,12,no arm plan,2402,0,,False,56,140,2.0,0,0,0,54,0,2,0,carry:link=8;release:free_move=2;release:link=2;vertex:link=44
+0.22,0.3,0.6,10,no arm plan,2397,0,,False,52,229,4.6,0,0,0,52,0,0,0,carry:link=24;vertex:link=28
+0.22,0.3,0.6,11,no arm plan,1911,0,,False,52,124,1.5,0,0,0,52,0,0,0,release:link=2;vertex:link=50
+0.22,0.3,0.6,14,no arm plan,2484,0,,False,68,224,3.4,0,0,0,68,0,0,0,carry:link=8;release:link=2;vertex:link=58
+0.22,0.3,0.6,16,no arm plan,2405,0,,False,56,209,3.1,0,0,0,56,0,0,0,carry:link=4;release:link=2;vertex:link=50
+0.22,0.3,0.6,13,no arm plan,2683,0,,False,48,220,4.5,0,0,0,48,0,0,0,carry:link=4;release:link=2;vertex:link=42
+0.22,0.3,0.6,15,no arm plan,2400,0,,False,58,166,2.7,0,0,0,58,0,0,0,carry:link=2;release:link=2;vertex:link=54
+0.22,0.3,0.7,1,no arm plan,2407,0,,False,26,26,0.3,0,0,0,26,0,0,0,vertex:link=26
+0.22,0.3,0.7,2,no arm plan,2462,0,,False,26,26,0.3,0,0,0,26,0,0,0,vertex:link=26
+0.22,0.3,0.6,19,no arm plan,1722,0,,False,59,187,3.7,0,0,0,58,0,0,1,carry:link=4;carry:unknown=1;release:link=2;vertex:link=52
+0.22,0.3,0.7,3,no arm plan,2495,0,,False,26,26,0.3,0,0,0,26,0,0,0,vertex:link=26
+0.22,0.3,0.7,0,no arm plan,2575,0,,False,72,271,4.4,0,0,0,72,0,0,0,carry:link=14;release:link=2;vertex:link=56
+0.22,0.3,0.7,4,no arm plan,1204,0,,False,26,26,0.3,0,0,0,26,0,0,0,vertex:link=26
+0.22,0.3,0.7,6,no arm plan,2502,0,,False,38,58,0.7,0,0,0,38,0,0,0,release:link=4;vertex:link=34
+0.22,0.3,0.6,18,no arm plan,1676,0,,False,38,173,2.5,0,0,0,38,0,0,0,carry:link=2;release:link=2;vertex:link=34
+0.22,0.3,0.6,17,no arm plan,2416,0,,False,34,152,2.9,0,0,0,32,0,0,2,carry:link=2;release:link=2;release:unknown=2;vertex:link=28
+0.22,0.3,0.7,8,no arm plan,2426,0,,False,26,26,0.3,0,0,0,26,0,0,0,vertex:link=26
+0.22,0.3,0.7,7,no arm plan,2524,0,,False,26,26,0.3,0,0,0,26,0,0,0,vertex:link=26
+0.22,0.3,0.7,5,no arm plan,1715,0,,False,26,26,0.3,0,0,0,26,0,0,0,vertex:link=26
+0.22,0.3,0.7,9,no arm plan,2416,0,,False,72,190,2.7,0,0,0,72,0,0,0,release:link=4;vertex:link=68
+0.22,0.3,0.7,11,no arm plan,1539,0,,False,26,28,0.2,0,0,0,26,0,0,0,release:link=2;vertex:link=24
+0.22,0.3,0.7,12,no arm plan,2344,0,,False,26,26,0.3,0,0,0,26,0,0,0,vertex:link=26
+0.22,0.3,0.7,10,no arm plan,2428,0,,False,26,26,0.3,0,0,0,26,0,0,0,vertex:link=26
+0.22,0.3,0.7,16,no arm plan,2398,0,,False,40,58,0.6,0,0,0,40,0,0,0,release:link=2;vertex:link=38
+0.22,0.3,0.7,14,no arm plan,2498,0,,False,80,154,1.6,0,0,0,80,0,0,0,carry:link=4;release:link=2;vertex:link=74
+0.22,0.3,0.7,13,no arm plan,2624,0,,False,26,26,0.3,0,0,0,26,0,0,0,vertex:link=26
+0.22,0.3,0.7,15,no arm plan,2545,0,,False,26,26,0.2,0,0,0,26,0,0,0,vertex:link=26
+0.22,0.3,0.7,19,no arm plan,2555,0,,False,26,26,0.2,0,0,0,26,0,0,0,vertex:link=26
+0.22,0.3,0.7,18,no arm plan,1703,0,,False,26,26,0.2,0,0,0,26,0,0,0,vertex:link=26
+0.22,0.3,0.7,17,no arm plan,2526,0,,False,26,26,0.2,0,0,0,26,0,0,0,vertex:link=26

@@ -6,6 +6,11 @@ __pycache__/
 results/regrasp_examples/*
 !results/regrasp_examples/maze_005.pkl
 figures/baseline_demo*.html
+figures/tall_walls_demo*.html
+figures/long_block_demo*.html
+figures/tote_concept*.html
+# SLURM logs from the probes
+results_probe/*.out
 
 # LaTeX build files
 paper/*.aux
