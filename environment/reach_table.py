@@ -36,12 +36,16 @@ HEIGHTS = {"carry": (CARRY_LIFT, 0.0),        # (block lift, extra gripper raise
 P_MIN, P_MAX = 0.001, 0.999
 
 
-def compute_reach_table():
+def compute_reach_table(env=None, path=TABLE_FILE):
+    """env: the EnvironmentParams the table is for (default: RingParams()'s)."""
     # Imported here so that loading a saved table doesn't need Drake set up.
+    from dataclasses import replace
+
     from arm_checker import ArmChecker
     from ring_layout import RingParams, make_ring_layout
 
-    layout = make_ring_layout(RingParams())   # any layout: only the IK plant is used
+    ring = RingParams() if env is None else replace(RingParams(), env=env)
+    layout = make_ring_layout(ring)   # any layout: only the IK plant is used
     checker = ArmChecker(layout)
     params = layout.params
     X_BG = X_BlockGripper(0.0, params)
@@ -60,9 +64,9 @@ def compute_reach_table():
         tables[f"{name}_success"] = success
         tables[f"{name}_p"] = smooth(success)
         print(f"{name}: IK succeeded in {success.mean():.0%} of cells")
-    os.makedirs("results", exist_ok=True)
-    np.savez(TABLE_FILE, distances=DISTANCES, relative_yaws=RELATIVE_YAWS, **tables)
-    print(f"Saved {TABLE_FILE}")
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    np.savez(path, distances=DISTANCES, relative_yaws=RELATIVE_YAWS, **tables)
+    print(f"Saved {path}")
 
 
 def smooth(success):

@@ -117,6 +117,27 @@ class GroundTruth:
             for key in units:
                 self.edges_needing.setdefault(key, []).append(edge_id)
 
+    @classmethod
+    def from_saved(cls, example, graph):
+        """Rebuild from a run_regrasp_experiment example pickle and the
+        (rebuilt) cheap graph it came from, without the arm."""
+        from types import SimpleNamespace
+
+        from arm_checker import ArmChecker, UnitResult
+        units = {key: UnitResult(bool(ok), int(n), seconds=float(s))
+                 for key, ok, n, s in zip(example["unit_keys"], example["unit_ok"],
+                                          example["unit_ik_solves"], example["unit_seconds"])}
+        stand_in = SimpleNamespace(graph=graph, results=units)
+        edge_results = []
+        for edge_id in range(len(graph.edges)):
+            failed = next((k for k in ArmChecker.units_of_edge(stand_in, edge_id)
+                           if not units[k].ok), None)
+            edge_results.append((failed is None, failed))
+        truth = cls(SimpleNamespace(units_of_edge=lambda i: ArmChecker.units_of_edge(stand_in, i),
+                                    results=units), edge_results)
+        assert np.array_equal(truth.edge_ok, example["edge_ok"]), "saved truth doesn't match the graph"
+        return truth
+
     def edges_known_to_fail(self, failing_edges):
         """Every edge that must fail, given that these checked edges failed:
         each failed at a unit, and every edge needing that unit fails too."""

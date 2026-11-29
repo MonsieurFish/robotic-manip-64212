@@ -62,11 +62,19 @@ def run_maze(seed):
     except ValueError as problem:
         maze["status"] = f"skipped: {problem}"
         return maze, [], [], None
+    return evaluate_maze(maze, layout, graph, seed, started)
+
+
+def evaluate_maze(maze, layout, graph, seed, started=None, reach=None):
+    """Ground truth + every method on one built maze (the part of run_maze
+    after the maze and its cheap graph exist). Returns the same as run_maze.
+    reach: the ReachTable to predict with (default: results/reach_table.npz)."""
+    started = time.perf_counter() if started is None else started
     maze["status"] = "ok"
     maze.update(graph.stats)
 
     # --- Prediction (cheap) and ground truth (every edge checked) ---
-    predicted = predict_edge_success(graph, ReachTable())
+    predicted = predict_edge_success(graph, reach or ReachTable())
     checker = ArmChecker(layout, graph)
     check_started = time.perf_counter()
     truth = GroundTruth(checker, checker.check_every_edge())
@@ -160,14 +168,24 @@ def run_maze(seed):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--quick", action="store_true", help="3 mazes, to test the pipeline")
+    parser.add_argument("--results", default=RESULTS,
+                        help="output folder (default: results; the reach table is still read from results/)")
+    parser.add_argument("--workers", type=int, default=WORKERS)
     args = parser.parse_args()
     seeds = [0, 1, 4] if args.quick else list(range(NUM_SEEDS))
-    suffix = "_quick" if args.quick else ""
-    os.makedirs(EXAMPLES, exist_ok=True)
+    run_jobs(run_maze, seeds, args.results, args.workers, quick=args.quick)
 
-    maze_file = os.path.join(RESULTS, f"regrasp_mazes{suffix}.csv")
-    method_file = os.path.join(RESULTS, f"regrasp_methods{suffix}.csv")
-    edge_file = os.path.join(RESULTS, f"regrasp_edges{suffix}.csv.gz")
+
+def run_jobs(worker, jobs, results, workers, quick=False, save_quick_examples=False):
+    """Run `worker` (returns what run_maze does) on every job in a pool and
+    write the mazes / methods / edges files and example pickles to `results`."""
+    examples = os.path.join(results, "regrasp_examples")
+    suffix = "_quick" if quick else ""
+    os.makedirs(examples, exist_ok=True)
+
+    maze_file = os.path.join(results, f"regrasp_mazes{suffix}.csv")
+    method_file = os.path.join(results, f"regrasp_methods{suffix}.csv")
+    edge_file = os.path.join(results, f"regrasp_edges{suffix}.csv.gz")
     for path in (maze_file, method_file, edge_file):
         if os.path.exists(path):
             os.remove(path)
@@ -184,16 +202,17 @@ def main():
 
     started = time.perf_counter()
     maze_rows = []
-    with multiprocessing.Pool(WORKERS, maxtasksperchild=1) as pool:
+    with multiprocessing.Pool(workers, maxtasksperchild=1) as pool:
         for done, (maze, method_rows, edge_rows, example) in enumerate(
-                pool.imap_unordered(run_maze, seeds), start=1):
+                pool.imap_unordered(worker, jobs), start=1):
             maze_rows.append(maze)
             append(method_file, method_rows)
             append(edge_file, edge_rows, opener=gzip.open)
-            if example is not None and not args.quick:
-                with open(os.path.join(EXAMPLES, f"maze_{maze['seed']:03d}.pkl"), "wb") as f:
+            if example is not None and (save_quick_examples or not quick):
+                name = maze.get("name", f"maze_{maze['seed']:03d}")
+                with open(os.path.join(examples, f"{name}.pkl"), "wb") as f:
                     pickle.dump(example, f)
-            print(f"[{done}/{len(seeds)}] seed {maze['seed']}: {maze['status']}"
+            print(f"[{done}/{len(jobs)}] seed {maze['seed']}: {maze['status']}"
                   f"{'' if maze['status'] != 'ok' else ', %d edges, %.0f s' % (maze['edges'], maze['total_seconds'])}"
                   f"  ({time.perf_counter() - started:.0f} s elapsed)", flush=True)
 

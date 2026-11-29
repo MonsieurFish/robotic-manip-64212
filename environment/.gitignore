@@ -26,3 +26,9 @@ paper/*.fdb_latexmk
 Progress_*.pdf
 Project Proposal.pdf
 next_steps_plan.md
+# Per-wall experiment: big, rebuilt by run_per_wall.sbatch
+results_perwall/regrasp_examples/
+results_perwall/features*/
+results_perwall/wall_table*.npz
+results_perwall/*_quick*
+results_perwall/*.out
