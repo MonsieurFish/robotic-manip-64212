@@ -37,8 +37,8 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from environment_params import EnvironmentParams
-from maze_layout import (MazeLayout, Rect, make_walls_around, merge_open_areas,
-                         unit_vector)
+from maze_layout import (MazeLayout, Rect, make_walls_around, make_walls_with_heights,
+                         merge_open_areas, unit_vector)
 
 
 @dataclass
@@ -80,6 +80,12 @@ class RingParams:
     # POCKET_MARGIN short of the first bay's edge. Off by default, so the
     # original experiment's mazes are unchanged.
     pocket_fits_block: bool = False
+
+    # Open areas ("corridor_3", "bay_1", ...) whose walls are `tall_wall_height`
+    # instead of env.wall_height. Empty: every wall is env.wall_height, built
+    # exactly as before.
+    tall_areas: tuple = ()
+    tall_wall_height: float = 0.25
 
     def corner_azimuths(self) -> np.ndarray:
         """Angles (radians) of the num_bays + 2 corners, from start to goal."""
@@ -139,7 +145,16 @@ def make_ring_layout(ring: RingParams) -> MazeLayout:
     open_space = merge_open_areas(open_areas.values())
     if len(open_space.interiors) > 0:
         raise ValueError("The corridors overlap each other (the ring closed on itself).")
-    walls = make_walls_around(open_space, p.wall_thickness)
+    if ring.tall_areas:
+        unknown = set(ring.tall_areas) - set(open_areas)
+        if unknown:
+            raise ValueError(f"tall_areas names no open area: {sorted(unknown)}")
+        bays_first = sorted(open_areas, key=lambda n: (not n.startswith("bay"), n))
+        walls, wall_heights = make_walls_with_heights(
+            open_space, p.wall_thickness, open_areas,
+            {n: ring.tall_wall_height for n in ring.tall_areas}, p.wall_height, bays_first)
+    else:
+        walls, wall_heights = make_walls_around(open_space, p.wall_thickness), None
 
     # --- Block start and goal: lying lengthwise in each dead end ---
     block_start = block_at_dead_end(corners[0], corners[1], p)
@@ -176,6 +191,7 @@ def make_ring_layout(ring: RingParams) -> MazeLayout:
         block_start=block_start,
         block_goal=block_goal,
         route_points=[block_start.center, *corners[1:-1], block_goal.center],
+        wall_heights=wall_heights,
     )
 
 
@@ -253,7 +269,8 @@ def sample_ring_params(seed, radius=None) -> RingParams:
 
 def sample_scaled_ring_params(seed, env: EnvironmentParams, radius=None,
                               tightness_range=BAY_TIGHTNESS_RANGE,
-                              min_corridor_per_block=MIN_CORRIDOR_PER_BLOCK) -> RingParams:
+                              min_corridor_per_block=MIN_CORRIDOR_PER_BLOCK,
+                              tall_fraction=0.0, tall_wall_height=0.25) -> RingParams:
     """A random ring maze sized to the block in `env`, for blocks too long
     for sample_ring_params' fixed sizes:
       - each bay's side is block_length * a tightness drawn from
@@ -261,7 +278,10 @@ def sample_scaled_ring_params(seed, env: EnvironmentParams, radius=None,
         so some corners force a regrasp and others don't);
       - only as many bays as leave every corridor between two bays at least
         `min_corridor_per_block` block lengths long (bay center to bay center);
-      - the start and goal corridors are stretched so the block fits its pocket.
+      - the start and goal corridors are stretched so the block fits its pocket;
+      - each corridor and bay independently gets tall walls
+        (`tall_wall_height`) with probability `tall_fraction`; the rest keep
+        env.wall_height.
     No gates or roofs (add them with dataclasses.replace)."""
     rng = np.random.default_rng(seed)
     ring = RingParams(env=env, pocket_fits_block=True, gates=(),
@@ -286,4 +306,11 @@ def sample_scaled_ring_params(seed, env: EnvironmentParams, radius=None,
     tightness = rng.uniform(*tightness_range, ring.num_bays)
     ring.bay_sizes = tuple(np.maximum(tightness * env.block_length,
                                       env.corridor_width + 0.02))
+    # Drawn last, from its own stream, so the maze shape for a seed is the
+    # same at every tall_fraction (only which walls are tall changes).
+    areas = ([f"corridor_{c}" for c in range(ring.num_bays + 1)]
+             + [f"bay_{k}" for k in range(ring.num_bays)])
+    draws = np.random.default_rng([seed, 1]).random(len(areas))
+    ring.tall_areas = tuple(a for a, d in zip(areas, draws) if d < tall_fraction)
+    ring.tall_wall_height = tall_wall_height
     return ring

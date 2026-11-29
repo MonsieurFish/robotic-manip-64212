@@ -109,14 +109,19 @@ def _reattach(inner, arm, X_BG):
 
 
 def run_one(job):
-    wall, radius, seed, length, scaled = job
+    wall, radius, seed, length, scaled, tall_fraction, tall_wall = job
     env = replace(EnvironmentParams(), corridor_width=CORRIDOR, wall_height=wall,
                   block_length=length)
-    demo.set_hover_above_walls(env)
-    row = {"corridor": CORRIDOR, "block_length": length, "scaled": scaled, "wall": wall, "radius": radius, "seed": seed}
+    row = {"corridor": CORRIDOR, "block_length": length, "scaled": scaled, "wall": wall,
+           "tall_fraction": tall_fraction, "tall_wall": tall_wall,
+           "radius": radius, "seed": seed}
     try:
         if scaled:
-            ring = sample_scaled_ring_params(seed, env, radius=radius)
+            ring = sample_scaled_ring_params(seed, env, radius=radius,
+                                             tall_fraction=tall_fraction or 0.0,
+                                             tall_wall_height=tall_wall)
+            row["tall_areas"] = len(ring.tall_areas)
+            row["areas"] = 2 * ring.num_bays + 1
         else:
             ring = replace(sample_ring_params(seed, radius=radius), env=env, gates=(),
                            start_roof_length=0.0, goal_roof_length=0.0)
@@ -124,6 +129,7 @@ def run_one(job):
         graph = build_cheap_graph(layout)
     except ValueError as problem:
         return {**row, "status": f"skipped: {problem}"}
+    demo.set_hover_above_walls(env, layout.tallest_wall())
     cheap = dijkstra(graph)
     if not cheap.success:
         return {**row, "status": "cheap graph unsolvable"}
@@ -169,8 +175,13 @@ def main():
     parser.add_argument("--seeds", type=int, default=len(SEEDS))
     parser.add_argument("--scaled", action="store_true",
                         help="use ring_layout.sample_scaled_ring_params")
+    parser.add_argument("--tall-fractions", type=float, nargs="+", default=[None],
+                        help="with --scaled: chance each corridor/bay gets tall walls "
+                             "(--walls is then the low height)")
+    parser.add_argument("--tall-wall", type=float, default=0.25)
     args = parser.parse_args()
-    jobs = [(w, r, s, l, args.scaled) for l in args.lengths for w in args.walls for r in RADII
+    jobs = [(w, r, s, l, args.scaled, f, args.tall_wall) for l in args.lengths
+            for w in args.walls for f in args.tall_fractions for r in RADII
             for s in range(args.seeds)]
     with multiprocessing.Pool(args.workers) as pool:
         rows = []

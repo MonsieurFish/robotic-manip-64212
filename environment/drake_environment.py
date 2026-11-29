@@ -35,6 +35,8 @@ from pydrake.all import (
     SpatialInertia,
 )
 
+from shapely.geometry import Polygon
+
 from maze_layout import MazeLayout, Rect
 
 
@@ -43,6 +45,7 @@ from maze_layout import MazeLayout, Rect
 FLOOR_COLOR = np.array([0.85, 0.85, 0.85, 1.0])
 OPEN_AREA_COLOR = np.array([0.80, 0.88, 0.96, 1.0])    # light blue floor paint
 WALL_COLOR = np.array([0.45, 0.50, 0.60, 1.0])
+TALL_WALL_COLOR = np.array([0.30, 0.34, 0.44, 1.0])   # walls above params.wall_height
 ROOF_COLOR = np.array([0.95, 0.60, 0.20, 0.5])         # see-through orange
 BLOCK_COLOR = np.array([0.35, 0.65, 0.30, 1.0])        # green
 GOAL_MARKER_COLOR = np.array([0.35, 0.65, 0.30, 0.3])  # see-through green
@@ -114,13 +117,16 @@ def add_environment_to_plant(plant: MultibodyPlant, layout: MazeLayout,
 
     # --- Walls: triangular prisms standing on the floor ---
     for name, footprint in layout.walls.items():
-        add_fixed_prism(plant, name, footprint, height=p.wall_height, color=WALL_COLOR)
+        height = layout.wall_height(name)
+        add_fixed_prism(plant, name, footprint, height=height,
+                        color=TALL_WALL_COLOR if height > p.wall_height else WALL_COLOR)
 
     # --- Roofs: resting on top of the walls ---
     for name, rect in layout.roofs.items():
         add_fixed_box(plant, name,
                       size=(rect.length, rect.width, p.roof_thickness),
-                      pose=pose_of_rect(rect, z_center=p.wall_height + p.roof_thickness / 2),
+                      pose=pose_of_rect(rect, z_center=roof_height(layout, rect)
+                                        + p.roof_thickness / 2),
                       color=ROOF_COLOR)
 
     # --- The block: a free body, lying flat on the floor ---
@@ -152,6 +158,16 @@ def add_environment_to_plant(plant: MultibodyPlant, layout: MazeLayout,
 # ======================================================================
 # Small helpers
 # ======================================================================
+
+def roof_height(layout: MazeLayout, rect: Rect) -> float:
+    """Height a roof rests at: the tallest wall under it."""
+    if layout.wall_heights is None:
+        return layout.params.wall_height
+    roof = rect.as_polygon()
+    under = [layout.wall_height(name) for name, corners in layout.walls.items()
+             if roof.intersects(Polygon(corners))]
+    return max(under, default=layout.params.wall_height)
+
 
 def pose_of_rect(rect: Rect, z_center: float) -> RigidTransform:
     """3D pose for a box whose footprint is `rect` and whose center is at

@@ -59,7 +59,8 @@ from arm_planner import CARRY_LIFT, gripper_pose      # noqa: E402
 from cheap_graph import build_cheap_graph             # noqa: E402
 from drake_environment import add_environment_to_plant  # noqa: E402
 from environment_params import EnvironmentParams     # noqa: E402
-from ring_layout import make_ring_layout, sample_ring_params  # noqa: E402
+from ring_layout import (make_ring_layout, sample_ring_params,  # noqa: E402
+                         sample_scaled_ring_params)
 from search_methods import dijkstra                   # noqa: E402
 
 WALL_CLEARANCE = 0.03     # fingertips this far above the wall tops at hover
@@ -67,11 +68,13 @@ JOINT_SPEED = 0.8         # rad/s for playback timing
 FPS = 30
 
 
-def set_hover_above_walls(params):
-    """Make arm_checker's hover (and the rise to it) clear the wall tops."""
+def set_hover_above_walls(params, top=None):
+    """Make arm_checker's hover (and the rise to it) clear the wall tops
+    (`top`: the tallest wall, if not params.wall_height)."""
     fingertip_z = (params.block_height / 2 + robot.gripper_height_above_block_center(params)
                    - FINGERTIP_DEPTH)
-    hover = max(0.10, params.wall_height + WALL_CLEARANCE - fingertip_z)
+    top = params.wall_height if top is None else top
+    hover = max(0.10, top + WALL_CLEARANCE - fingertip_z)
     arm_checker.HOVER_HEIGHT = hover
     arm_checker.RELEASE_RAISE_STEPS = tuple(np.arange(0.025, hover, 0.025)) + (hover,)
     return hover
@@ -231,6 +234,10 @@ def main():
     parser.add_argument("--seeds", type=int, nargs="+", default=list(range(20)))
     parser.add_argument("--min-regrasps", type=int, default=1)
     parser.add_argument("--out", default=os.path.join("figures", "tall_walls_demo.html"))
+    parser.add_argument("--tall-fraction", type=float, default=None,
+                        help="block-scaled ring with this chance of tall walls per "
+                             "corridor/bay (--wall is then the low height)")
+    parser.add_argument("--tall-wall", type=float, default=0.25)
     args = parser.parse_args()
 
     env = replace(EnvironmentParams(), corridor_width=args.corridor, wall_height=args.wall,
@@ -238,14 +245,24 @@ def main():
     hover = set_hover_above_walls(env)
     print(f"block {args.block_length} m, corridor {args.corridor} m, walls {args.wall} m, hover {hover:.3f} m above the grasp")
     for seed in args.seeds:
-        ring = replace(sample_ring_params(seed, radius=args.radius), env=env, gates=(),
-                       start_roof_length=0.0, goal_roof_length=0.0)
         try:
+            if args.tall_fraction is None:
+                ring = replace(sample_ring_params(seed, radius=args.radius), env=env, gates=(),
+                               start_roof_length=0.0, goal_roof_length=0.0)
+            else:
+                ring = sample_scaled_ring_params(seed, env, radius=args.radius,
+                                                 tall_fraction=args.tall_fraction,
+                                                 tall_wall_height=args.tall_wall)
+                print(f"seed {seed}: tall walls around {list(ring.tall_areas)}")
             layout = make_ring_layout(ring)
             graph = build_cheap_graph(layout)
         except ValueError as problem:
             print(f"seed {seed}: skipped ({problem})")
             continue
+        set_hover_above_walls(env, layout.tallest_wall())
+        cheap = dijkstra(graph)
+        print(f"seed {seed}: cheap-graph plan: {cheap.regrasp_count} regrasps, "
+              f"{len(cheap.edges)} edges")
         print(f"seed {seed}: {len(graph.edges)} edges; lazy planning...", flush=True)
         checker = ArmChecker(layout, graph)
         started = time.perf_counter()

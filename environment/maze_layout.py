@@ -80,6 +80,19 @@ class MazeLayout:
     # start -> bay center -> goal (the two-segment maze); ring mazes set it.
     route_points: list | None = None
 
+    # Height of each wall (name -> m). None: every wall is params.wall_height.
+    wall_heights: dict | None = None
+
+    def wall_height(self, name: str) -> float:
+        if self.wall_heights is None:
+            return self.params.wall_height
+        return self.wall_heights[name]
+
+    def tallest_wall(self) -> float:
+        if self.wall_heights is None:
+            return self.params.wall_height
+        return max(self.wall_heights.values())
+
 
 # ======================================================================
 # The two-segment corridor from the proposal
@@ -221,3 +234,49 @@ def make_walls_around(open_space: Polygon, thickness: float) -> dict:
         corners = np.array(triangle.exterior.coords)[:3]  # last point repeats the first
         walls[f"wall_{len(walls):02d}"] = corners
     return walls
+
+
+def make_walls_with_heights(open_space: Polygon, thickness: float, open_areas: dict,
+                            area_heights: dict, default_height: float,
+                            claim_order: list) -> tuple:
+    """Like make_walls_around, but the walls around each open area get that
+    area's height (`area_heights`, name -> m; areas not listed get
+    `default_height`).
+
+    Each area claims the part of the wall ring within `thickness` of it, in
+    `claim_order` (bays first, so that where a corridor runs into a bay the
+    bay's walls win); any leftover bits (the tips of sharp outside corners)
+    go to the nearest area. Each height's piece is then cut into triangles
+    as in make_walls_around.
+
+    Returns (walls: name -> (3, 2) corners, heights: name -> m).
+    """
+    grown = open_space.buffer(thickness, join_style="mitre")
+    remaining = grown.difference(open_space)
+    zones = {}
+
+    def add(height, piece):
+        zones[height] = piece if height not in zones else zones[height].union(piece)
+
+    for name in claim_order:
+        reach = open_areas[name].as_polygon().buffer(thickness, join_style="mitre")
+        add(area_heights.get(name, default_height), remaining.intersection(reach))
+        remaining = remaining.difference(reach)
+    for leftover in shapely.get_parts(remaining):
+        if leftover.area < 1e-9:
+            continue
+        nearest = min(claim_order, key=lambda n: open_areas[n].as_polygon().distance(leftover))
+        add(area_heights.get(nearest, default_height), leftover)
+
+    walls, heights = {}, {}
+    for height, zone in sorted(zones.items()):
+        for part in shapely.get_parts(zone):
+            if not isinstance(part, Polygon) or part.area < 1e-9:
+                continue   # points and lines left where two claims meet
+            for triangle in shapely.constrained_delaunay_triangles(part).geoms:
+                if triangle.area < 1e-9:
+                    continue
+                name = f"wall_{len(walls):02d}"
+                walls[name] = np.array(triangle.exterior.coords)[:3]
+                heights[name] = height
+    return walls, heights
