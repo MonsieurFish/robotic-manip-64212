@@ -81,7 +81,7 @@
 \newtheorem{definition}{Definition}
 \newtheorem{example}{Example}
 
-\title{Planning Regrasps on a Cheap but Wrong Graph:\\Check the Arm, or Weigh the Risk?}
+\title{Manipulation in Confined Spaces: Planning on 2D Regrasp Graphs with Selective Kinematic Checks}
 \author{\IEEEauthorblockN{Jinjou Wang, Hailey Lin, Raymond Jiang}
 \IEEEauthorblockA{MIT 6.4212 Robotic Manipulation, Fall 2026\\
 Massachusetts Institute of Technology, Cambridge, MA, USA%
@@ -92,7 +92,7 @@ Massachusetts Institute of Technology, Cambridge, MA, USA%
 
 % =====================================================================
 \begin{abstract}
-A robot carrying a long block through narrow corridors often cannot reach the goal with the grasp it started with; it must set the block down and take it again. We plan such motions on a \emph{regrasp graph} whose vertices are grasps at concrete block poses and whose edges are carries and regrasps. The graph is cheap to build from 2D footprints of the block and gripper, but it ignores the 7-DoF arm, so some of its edges are impossible for the real robot. On 101 random ring mazes around a KUKA iiwa, we check every edge of every graph with inverse kinematics (IK) and collision checks to get ground truth, and compare three ways to plan: plain Dijkstra on the cheap graph (no checks); Dijkstra after checking a chosen subset of edges; and Dijkstra with edge costs raised by a reach table's predicted risk (no checks). Only 3.1\% of the cheap graph's edges fail on the arm, three quarters of them because the arm cannot reach a spot, yet plain Dijkstra's plan fails in 19\% of the 94 solvable mazes. Checking the riskiest quarter of the edges first cuts that to 5\%, at a third of the cost of checking everything; checking random edges barely helps. Risk-weighted Dijkstra cuts it to 3\% with no checks at all and almost no extra regrasps, but only for a middle range of the risk weight: weighting risk more heavily makes plans fail more often again. Lazy Dijkstra, which checks only the edges of its current best plan and re-plans when one fails, never failed, at 1.4--1.6\% of the cost of checking everything.
+[Hailey - TODO]
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -103,28 +103,29 @@ regrasp planning, manipulation planning, lazy search, inverse kinematics
 \section{Introduction}
 \label{sec:intro}
 \statusdone{Scope fixed Nov 27. Numbers from the Nov 27 run (results/regrasp\_numbers.txt).}
+[Jinjou - TODO]
+A robot carrying a long part through a confined workspace often cannot finish the task with the grasp it started with. A pipe pushed through holes in floor joists, a board carried around a tight corner, or a part stowed under a shelf all require the robot to put the object down and pick it up again somewhere else along its length.
 
-A robot carrying a long part through a confined workspace often cannot finish with the grasp it started with. A pipe pushed through holes in floor joists, a board carried around a tight corner, or a part stowed under a shelf all require the robot to put the object down and pick it up again somewhere else along its length.
+A natural representation of this problem is a regrasp graph~\cite{tournassoud1987regrasping,simeon2004manipulation,levit2025regrasp}, where vertices are ways of holding the object, and edges represent a carry without letting go or a regrasp at a pose where it can be set down. Such a graph can be built cheaply from 2D geometry alone, by checking where the object and the gripper's footprint fit~\cite{lozanoperez1983cspace}. Regrasp maps built this way have been searched with Dijkstra's algorithm, but only for a point agent in the plane~\cite{levit2025regrasp}. For a 7-DoF arm the cheap graph is \emph{wrong} in a specific way: it says nothing about whether the arm can reach a pose, follow a motion without large joint jumps, or keep its links clear of the walls. These kinematic failures prevent direction motion planning on 2D regrasp maps from transferring to 3D tasks with real robot constraints. 
 
-A natural representation is a regrasp graph~\cite{tournassoud1987regrasping,simeon2004manipulation,levit2025regrasp}: vertices are ways of holding the object, and edges either carry it without letting go or regrasp it at a pose where it can be set down. Such a graph can be built cheaply from 2D geometry alone, by checking where the object and the gripper's footprint fit~\cite{lozanoperez1983cspace}. Regrasp maps built this way have been searched with Dijkstra's algorithm, but only for a point agent in the plane~\cite{levit2025regrasp}. For a 7-DoF arm the cheap graph is \emph{wrong} in a specific way: it says nothing about whether the arm can reach a pose, follow a motion without large joint jumps, or keep its links clear of the walls. In our earlier single-grasp experiments (Sec.~\ref{sec:prelim}), the arm, not the maze, caused most failures.
-
-Once the graph is trusted, searching it is easy: Dijkstra finds the best plan and no other algorithm can do better. The question this paper asks is what to do when the graph is cheap but partly wrong:
+In this project, we investigate how to complete motion planning on a 2D regrasp map that fails to account for robotic kinematic constraints. We investigate how search of the 2D map can be modified to produce collision-free manipulation with the following baseline and alternates:
 \begin{itemize}
-  \item \textbf{Baseline:} trust it. Plain Dijkstra on the cheap graph, no arm checks.
-  \item \textbf{Alternate 1, check first:} check some edges with the arm, delete those that fail, then Dijkstra. Which edges to check is the design choice.
-  \item \textbf{Alternate 2, weigh the risk:} no checks, but Dijkstra with each edge's cost raised by its predicted risk of failing, from a reach table computed once for the arm.
+  \item \textbf{Baseline:} Ignore arm kinematic checks and complete plain Dijkstra on the cheap graph.
+  \item \textbf{Alternate 1, Geometric Predictor:} Create a geometric predictor of whether kinematics will fail using geometric heuristics and an offline kinematics sweep. 
+  \item \textbf{Alternate 2, Lazy Dijkstra:} Complete kinematic checks only on a chosen path and replan when checks fail.
 \end{itemize}
-We measure how often each method's plan fails on the arm, how many regrasps it uses, and how much arm checking it pays for. Our contributions are:
+We measure how often each method's plan fails on the arm, how many regrasps it uses, and how many kinematic checks must be completed. Our contributions are:
 \begin{itemize}
-  \item A cheap regrasp graph for ring-shaped corridor mazes, following our progress report's construction, stored in a shared graph interface (Sec.~\ref{sec:graph}), and an arm checker that gives every edge a pass or fail (Sec.~\ref{sec:checker}).
-  \item A measurement of how wrong the cheap graph is, and why. 3.1\% of its edges fail on the arm, 74\% of those because the arm cannot reach a spot, and a reach table computed once predicts those reach failures almost perfectly (Sec.~\ref{sec:res-wrong}).
-  \item A comparison of the three methods on 94 solvable mazes (Sec.~\ref{sec:res-main}). Plain Dijkstra fails 19\% of the time. Checking the riskiest edges first gets this to 5\%; random checks barely help. Risk-weighting gets it to 3\% with no checks, if the weight is moderate. Lazy Dijkstra reaches 0\% for 1.4--1.6\% of the cost of checking everything.
+  \item A task of manipulating a long block through a ring-shaped corridor maze designed to force regrasps, with a cheap regrasp map construction procedure.
+  \item A reference of how wrong the cheap graph is, using kinematic checks on every edge of the regrasp map.
+  \item A comparison of the three methods on X solvable mazes (Sec.~\ref{sec:res-main}). Plain Dijkstra fails X\% of the time. The geometric predictor... Lazy Dijkstra...
 \end{itemize}
 
 % =====================================================================
 \section{Related Work}
 \label{sec:related}
 \statusdone{Literature pass Nov 26.}
+[Raymond - TODO]
 
 \paragraph{Regrasping and manipulation graphs.}
 Tournassoud et al.~\cite{tournassoud1987regrasping} chained stable placements and grasps to reorient a part. Sim\'eon et al.~\cite{simeon2004manipulation} formalized manipulation planning as search over a graph of transit paths (the robot moves alone) and transfer paths (the robot carries the object); multi-modal planning~\cite{hauser2010multimodal} and task and motion planning~\cite{garrett2021tamp} generalize this to many modes. Levit and Toussaint~\cite{levit2025regrasp} build \emph{regrasp maps} whose nodes are (area, grasp) pairs and search them with Dijkstra's algorithm using $-\log$ feasibility edge weights, as guidance for an optimization-based planner; their experiments use a 2-DoF point agent. Our risk-weighted Dijkstra uses the same $-\log$ trick, with feasibility predicted for a 7-DoF arm.
@@ -135,17 +136,6 @@ Lazy PRM~\cite{bohlin2000lazyprm} defers collision checks until a candidate path
 \paragraph{Graphs of convex sets.}
 Graphs of convex sets combine discrete choice with trajectory optimization~\cite{marcucci2023gcs,chia2024gcsstar}, and Liu et al.~\cite{liu2026reachable} plan contact-rich planar manipulation on a graph of convex reachable sets, with regrasps as transitions. Our pieces are not convex and we do not optimize trajectories inside them.
 
-% =====================================================================
-\section{Preliminary Results}
-\label{sec:prelim}
-\statusdone{Single-grasp baseline Nov 13 (Jinjou); ring maze graph Nov 26 (progress report).}
-
-\paragraph{Single-grasp baseline.}
-On 200 random two-corridor mazes, carrying the block with one random grasp succeeded in 66\% of mazes and the best single grasp in 92\% (Fig.~\ref{fig:baseline}). Of the 17 mazes no single grasp solves, 15 have a pocket closer than 0.40\,m to the base, where the iiwa cannot reach straight down. Single-corner mazes rarely force a regrasp, because bays of 30\,cm or more let the block turn fully. These two findings motivated the ring mazes below and the focus on arm failures.
-
-\paragraph{Ring maze regrasp graph.}
-The progress report built a regrasp graph for a ring of corridors around the base (Fig.~\ref{fig:ring}): 82 vertices and 540 edges, with a fewest-regrasp plan of five regrasps and 1080 tied plans. Ties arise because a vertex is a whole connected set of poses, which cannot express how far the block is carried; our graph (Sec.~\ref{sec:graph}) instead uses concrete regrasp spots.
-
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{fig2_success_rates.png}
@@ -153,54 +143,99 @@ The progress report built a regrasp graph for a ring of corridors around the bas
 \label{fig:baseline}
 \end{figure*}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{ring_noflip_progress_doc.png}
-\caption{\texttt{ring\_noflip} from the progress report. Left: the maze; red blocks are the regrasp poses of the fewest-regrasp plan; the green annulus is the arm's reach. Right: the regrasp graph (vertices by azimuth and grasp offset), colored by regrasps needed to reach them; red: one of 1080 tied five-regrasp plans.}
-\label{fig:ring}
-\end{figure*}
 
 % =====================================================================
 \section{Problem Setup}
 \label{sec:setup}
 
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{environment/figures/fig11_construction.png}
+\caption{Building the 2D regrasp map on one maze (radius 0.6\,m, tall fraction 0.5). (a) The maze from above: 15\,cm walls light, 25\,cm walls dark. Dots are the block positions of regrasp spots. The colored line is the block's path under the map's cheapest plan, colored by the grasp offset in use; at each of its three regrasps the block's outline and the footprint of the palm for the new grasp are drawn. (b) The map. Each bar is one piece: a connected set of poses for one grasp offset, placed by where it lies around the robot. Bars break where that grasp cannot get through a bay (shaded bands). Grey ticks are regrasp spots joining two pieces. No single bar reaches from start to goal, so the plan (black) must change grasp three times. This plan comes from the map alone and has not been checked against the arm.}
+\label{fig:construction}
+\end{figure*}
+%****know wtf is going on in this 
+
+
 \subsection{Ring mazes}
 \label{sec:mazes}
-\statusdone{\texttt{ring\_layout.py}, Nov 27.}
+\statusdone{\texttt{ring\_layout.py} (\texttt{sample\_scaled\_ring\_params}), tall-wall setup. Nov 30.}
 
-A $30\times5\times5$\,cm block lies in a roofed dead end (the start pocket) of a corridor 10\,cm wide with 8\,cm walls. Corridors run as straight chords between square bays placed around the iiwa's base, the long way round, to a roofed goal pocket on the other side (Fig.~\ref{fig:example}). Optional \emph{gates} are short roofs over the middle of a corridor: the block slides under a gate but the gripper's palm, which hovers at roof height, cannot, so each gate forces a regrasp. The block is carried flat, lifted at most 2\,cm, so its state is a planar pose $(x,y,\theta)$. A grasp is a top-down pinch at offset $g$ along the block. The ring's radius is the knob for how often the arm cannot reach.
+A $60\times5\times5$\,cm block lies at the dead end of a corridor 22\,cm wide (the start pocket). Corridors run as straight chords between square bays placed around the iiwa's base, the long way round, to a goal pocket on the other side (Fig.~\ref{fig:construction}a). The ring has a radius of 0.5, 0.6, or 0.7\,m, varied by $\pm 4$\,cm at each corner, with four or five bays. The walls are 15\,cm tall, and each corridor and each bay independently gets 25\,cm walls with probability $f$, the \emph{tall fraction} (0.25 or 0.5). The block is carried flat just above the floor, so its state is a planar pose $(x,y,\theta)$. A grasp is a top-down pinch at offset $g$ from the block's center along its length. While it holds the block, the bottom of the gripper's palm is 8.5\,cm above the floor, below the top of every wall. The palm (14.6\,cm across) therefore travels inside the corridor, between the walls, and beside a 25\,cm wall the wrist is below the wall top as well. Nothing in these mazes forces a regrasp by covering the block; the corners do. Each bay is 24--33\,cm on a side (0.40--0.55 block lengths), so the block cannot turn around anywhere. It can only swing through each corner. The block is this long on purpose: in corridors wide enough for the palm, a block of 50\,cm or less turns freely and its map never needs a regrasp. Swinging a 60\,cm block through a bay half its length moves the hand sideways, and whether the palm stays between the walls depends on where along the block the hand is. A grasp that passes one corner may not pass the next, and then the block must be set down and taken again at a different offset.
 
-\subsection{The cheap graph}
+\subsection{2D Regrasp Map}
 \label{sec:graph}
-\statusdone{\texttt{cheap\_graph.py} and \texttt{regrasp\_map.py}, Nov 27.}
+\statusdone{\texttt{cheap\_graph.py}, \texttt{regrasp\_map.py}, \texttt{block\_path\_planner.py}. Nov 30.}
 
-``Cheap'' means built from 2D footprints of the block and the gripper only, never the arm. Following the progress report:
+The regrasp map is built from 2D footprints only: the block is a rectangle, and the gripper is three rectangles fixed to it (two fingers beside the block and the palm above it). The arm is not considered in the making of this map, which is what makes this "cheap", but also wrong. Poses are discretized on a grid of 5\,mm in $x$ and $y$ and $2.5^\circ$ in heading. The map is built in four steps (Fig.~\ref{fig:construction}):
 \begin{enumerate}
-  \item Flood-fill from the start pose: every pose the block alone can slide to.
-  \item For each grasp, keep the poses where the fingers fit in the corridor and the palm is not under a roof.
-  \item Split each grasp's poses into connected \emph{pieces}: sets the block can be carried through without letting go.
-  \item Where two pieces with different grasps share a pose, and both grasps have room there to open the fingers, the block can be regrasped.
+    \item \emph{Where can the block go?} Flood-fill from the start pose over all grid poses where the block's footprint lies inside the open floor.
+    \item \emph{Where can each grasp hold it?} For each grasp offset $g\in\{0,2,\ldots,12\}$\,cm, keep the poses where the fingers and palm fit between the walls.
+    \item \emph{How far can each grasp carry it?} Split each grasp's poses into connected \emph{pieces}: inside a piece the block can be carried without letting go, but between pieces it cannot.
+    \item \emph{Where can the grasp change?} Where two pieces with different grasps share a pose, and both grasps have room there to open the fingers, the block can be set down and regrasped.
 \end{enumerate}
-To make carry lengths meaningful, a vertex is a grasp at a concrete place: (piece, regrasp spot, wrist orientation). For each overlapping pair of pieces we keep up to three well-spread \emph{regrasp spots}. The wrist orientation is the gripper turned 0 or $180^\circ$ about the vertical; both hold the block the same way but are different arm poses. Edges follow the graph interface in Raymond's planner code: \emph{regrasp} edges join two vertices at one spot (different grasps, or the same grasp with the wrist turned over), and \emph{move} edges carry the block between spots of one piece along a grid path. Picking the block up at the start and setting it down at the goal are also move edges. Plain Dijkstra's cost is 1 per regrasp plus 0.1 per meter carried, so it minimizes regrasps first and carrying second.
+Because the block looks the same when turned end for end, a grasp at $-g$ is the grasp at $+g$ with the block's heading turned by $180^\circ$; searching all $360^\circ$ of heading therefore covers the 13 offsets from $-12$ to $+12$\,cm with seven values of $g$.
+%****review for raymond
 
-\subsection{The arm check (ground truth)}
+A piece is too coarse to plan on; crossing it may be a short carry or a long one, depending on where the block enters and leaves. A vertex is therefore a grasp at a concrete place, (piece, regrasp spot, wrist orientation). For each pair of overlapping pieces we keep up to three \emph{regrasp spots}, chosen to be spread out and at least 3\,cm apart. The wrist orientation is the gripper turned by 0 or $180^\circ$ about the vertical: both hold the block the same way, but they are different arm configurations, and the arm may manage only one. There are two kinds of edges: a \emph{regrasp} edge joins two vertices at the same spot (two different grasps, or one grasp with the wrist turned over). A \emph{move} edge carries the block between two spots of the same piece, along a shortest grid path inside the piece; each vertex is joined this way to its two nearest neighbors in its piece, plus a spanning tree so the piece stays connected. Picking the block up at the start and setting it down at the goal are move edges from a start node and into a goal node.
+%****review for raymond, why keep up to three regrasp spots?
+
+Every planner in Sec.~\ref{sec:methods} searches this graph with Dijkstra's algorithm. A regrasp costs 1. A carry costs 0.1 per meter, where its length is the distance the block's center moves plus half the block's length times the angle it turns through. So the search minimizes the number of regrasps first and the amount of carrying second.
+%**** review for raymond, this makes sense, but justify it, maybe on the magnitude level
+
+The map does not depend on wall height: a wall of 15\,cm and a wall of 25\,cm block the same footprints. Tall walls change only what the arm can do, which the map cannot see. Over the 82 maze shapes in our experiment, a map has 46 pieces, 886 regrasp spots, 1,691 vertices, and 6,811 edges on average (2,287 to 9,458 edges) and takes 13\,s to build on one core. Its cheapest plan uses 1.2 regrasps on average, and none in 44\% of the shapes.
+%**** review for raymond: verify these with hailey's experiments
+
+\subsection{Ground Truth Kinematic Checks}
 \label{sec:checker}
-\statusdone{\texttt{arm\_checker.py}, Nov 27, built from \texttt{arm\_planner.py}.}
 
-The arm check asks whether the iiwa with its Schunk WSG gripper can do one edge, using Drake~\cite{drake} IK and its collision checker (arm, gripper and held block against floor, walls and roofs). Each vertex stores one IK configuration: the arm holding the block at that spot with that grasp and wrist. Every check starts and ends at stored configurations, so whether an edge passes does not depend on how the arm arrived. An edge is made of check units, run in order and stopped at the first failure:
+We complete ground-truth Drake~\cite{drake} IK and collision checks for the regrasp map using an iiwa with its Schunk WSG gripper. This is used to evaluate our geometric predictors that modify the search process of our regrasp map. The check can be decomposed into the following four components:\\
+\begin{enumerate}
+\item{\textbf{Vertex check}}: Since a vertex is a grasp at a particular block pose, vertex checks use IK with the end-effector pose indicated at the vertex. To make IK independent of the arm's previous pose, we initialize these checks from three arm poses rotated to face the target pose where the arm has varying distances from its base. Once IK checks have been completed, we run a collision checker for the first pose that passes the IK check. This pose is then stored at the vertex, and the arm must have that pose at that vertex in every path through the vertex.
+
+\item{\textbf{Release Check}}: To complete a regrasp, the robot must lower the block, release it, and rise to a pregrasp pose without collisions. Similarly, it must approach, grasp, and lift the block at a new grasp. Since regrasps occur between nodes, we complete this check by starting with the fixed arm pose determined above and by completing a fixed lower, release, and raise trajectory, and verifying using IK and Drake's collision checker. This trajectory is then reversed for obtaining a new grasp.
+
+\item{\textbf{Transit Check}}: We check whether an arm can move between two grasps. This transit first attempts a straight-line interpolation between the a "hover pose", which is a pose $10$ cm above the starting and ending joint angles specified by the vertex IK. If that leads to a collision, it tries an alternate path where the arm is lifted $15$ cm above the "hover pose" and linearly interpolates between the two lifted poses.
+
+\item{\textbf{Carry Check}}: This represents a carry of the block without any regrasp. This is completed by taking the stored path from the regrasp map from one vertex to another and creating finer waypoints by interpolating such that poses are within $2$ cm and $4$ degrees of yaw between each other. Then, IK is completed for each waypoints from the previous waypoint, along with collision checks. The trajectory also fails if between waypoints, any joint angle changes by more than $3^\circ$ to prevent unsmooth motion. Finally, since the finer waypoints may not lead to the exact final pose specified by the end vertex, the arm uses its additional degree of freedom to attempt to reach the end specified pose.
+\end{enumerate}
+\\
+For carry edges, the vertex, release, and transit checks are used, while for a carry edge, only the carry check is used. These checks are cached once they are computed to be reused across different edges.
+\subsection{Metrics}
+\label{sec:metrics}
+\statusdone{Nov 30. All three are columns of the saved results (\texttt{search\_methods.py}: \texttt{GroundTruth.score}, \texttt{cost\_of\_checking}).}
+
+Every method returns a plan, or reports that it found none. A method can be wrong in two ways: it can give the robot a plan the arm cannot carry out, or it can spend a long time checking before the robot moves at all. We measure both, and how good the returned plan is.
 \begin{itemize}
-  \item \textbf{Vertex:} IK for the stored configuration (three fixed starting guesses), plus a collision check.
-  \item \textbf{Release:} lower the block, open the fingers 3\,mm past the block, rise 10\,cm. Run backwards, this is ``approach, grasp, lift.''
-  \item \textbf{Transit:} a joint-space straight line between hover configurations; if it collides, go up 15\,cm and over.
-  \item \textbf{Carry:} IK every 2\,cm and $4^\circ$ along the block's path, each solve seeded with the last, no joint jump above 0.3\,rad, no collisions, and arrive at the next vertex's stored configuration, swinging the elbow with the hand held still if needed.
+    \item \textbf{Plan failure rate:} A plan \emph{fails} if any of its edges fails the ground-truth check of Sec.~\ref{sec:checker}; returning no plan also counts as a failure. The rate is taken over \emph{solvable} mazes: those where some plan survives after every edge has been checked.
+    \item \textbf{Checking cost:} The kinematic checking a method pays for before it returns a plan. A check stops at the first step that fails, and a step shared by several checked edges is paid for once. We report it three ways: the share of the map's edges checked, the share of the IK solves needed to check every edge (which does not depend on the machine), and seconds on one core. Building the 2D map (13\,s) and running Dijkstra are the same for every method and are left out.
+    \item \textbf{Regrasps:} The number of regrasps in the returned plan, averaged over the plans that work. The search minimizes regrasps, so this shows how far a method's plans are from the best plan the arm can do. Methods work on different sets of mazes, so two averages are comparable only when the methods fail about equally often: a method that fails on the hard mazes is averaged over the easy ones.
 \end{itemize}
-A pick is (vertex, release, transit from home); a place is (vertex, release); a regrasp is (both vertices, both releases, transit between them); a carry is (both vertices, carry). A plan \emph{works} if every edge in it passes.
+Failure rate and checking cost pull against each other: a method that checks nothing pays nothing and fails most often, and one that checks every edge never fails and pays the most. What separates the methods is how much failure each removes for the checking it pays.
 
-\subsection{The reach table (the risk predictor)}
-\label{sec:reach}
-\statusdone{\texttt{reach\_table.py}, Nov 27.}
+% TEAM (delete before submitting): notes on these metrics.
+%  (a) Numbers already available from results_perwall/regrasp_methods.csv
+%      (149 solvable mazes, v = 0.10 m/s, t_r = 10 s; means over plans that work):
+%         method                 fail %   think s   regrasps   carry m   do s   finish s
+%         plain Dijkstra          77.2      0.0       1.06      4.24      53       53
+%         lazy (riskiest first)    0.0      4.9       2.03      4.21      62       67
+%         check everything         0.0    168.0       2.03      4.21      62      230
+%      Carry length is ~4.2 m for every method (it is set by the ring), so doing
+%      time differs between methods only through regrasps.
+%  (b) "Means over plans that work" compares different sets of mazes: plain
+%      Dijkstra's 23% that work are the easy ones (1.06 regrasps vs 2.03).
+%      Say so wherever doing time is compared across methods.
+%  (c) The wall-predictor rows (results_perwall/alternate1.csv) have regrasps and
+%      check_seconds but no carry length. To get doing time for them, add this
+%      line to the row dict in evaluate_alternate1.py (score_maze -> add) and re-run it:
+%         "carry_m": round(sum(graph.edges[i].length for i in plan.edge_ids), 3) if plan.success else "",
+%      Until then, use carry = 4.2 m for those rows (it barely varies).
+%  (d) v and t_r are assumptions. With v = 0.05-0.20 m/s and t_r = 5-20 s the
+%      reference plan's doing time ranges 31-125 s; the ordering of methods by
+%      time to finish does not change, because it is driven by thinking time.
 
-The iiwa's first joint turns the whole arm about the vertical axis, so whether it can hold a top-down grasp depends, inside that joint's limits, only on the hand's distance from the base and its yaw relative to the line from the base. We solved IK once on a grid of distance (0.20--0.90\,m, 2.5\,cm steps) $\times$ relative yaw (10$^\circ$ steps), at the carrying height and the hover height. IK succeeds for every yaw between 0.40 and 0.775\,m and for none outside that range, so the table is effectively a ring of reach. A cell's probability $p$ is the success rate of it and its eight neighbors, clipped to $[0.001, 0.999]$. An edge's predicted success is $p$ at both hand heights for picks and places, the product over both grasps for regrasps, and the lowest $p$ along the path for carries. The table knows nothing about walls, wrist limits during a carry, or which arm configuration a carry ends in.
+
 
 % (Floats are defined about a page before the text that cites them, so they land next to it.)
 \begin{figure*}[t]
@@ -217,40 +252,46 @@ The iiwa's first joint turns the whole arm about the vertical axis, so whether i
 \label{fig:example}
 \end{figure*}
 
+
+
 % =====================================================================
 \section{Methods}
 \label{sec:methods}
 \statusdone{\texttt{search\_methods.py}, Nov 27. Dijkstra and the plan record are Raymond's, extended.}
 
-All methods run the same Dijkstra on the same cheap graph. They differ only in which edges are checked first and in the edge costs.
-\begin{itemize}
-  \item \textbf{Baseline:} plain Dijkstra, no checks.
-  \item \textbf{Alternate 1, check first:} check a set of edges, delete those that fail, run plain Dijkstra on what is left. Three rules for which edges:
-    \begin{itemize}
-      \item \emph{riskiest first}, the edges with the lowest predicted success;
-      \item \emph{random}, a control for whether the prediction helps;
-      \item \emph{regrasp steps only}, every pick, place and regrasp edge and no carries.
-    \end{itemize}
-    The first two use budgets of 2, 5, 10, 25 and 50\% of the graph's edges.
-  \item \textbf{Alternate 2, risk-weighted Dijkstra:} each edge's cost becomes $c + \lambda(-\ln p)$. Summing $-\ln p$ along a path is $-\ln$ of the product of the edges' $p$, the predicted chance the whole plan works, so $\lambda$ trades regrasps against predicted risk. We sweep $\lambda \in \{0.1, 0.25, 0.5, 1, 2, 4, 8\}$ regrasps per unit of $-\ln p$. No checks.
-  \item \textbf{Lazy Dijkstra (reference point):} plan, check that plan's edges one at a time, delete the first that fails, re-plan, until a plan passes.
-  \item \textbf{Check everything (reference):} the best plan the arm can actually do. Mazes where it finds none cannot be solved with this graph.
-\end{itemize}
+\subsection{Kinematic Risk Predictors}
+\label{sec:reach}
 
-\begin{choicebox}
-\textbf{Choices made for this experiment, and why.}
-\begin{itemize}
-  \item \emph{Grid:} 5\,mm and $2.5^\circ$ cells (the progress report used 3\,mm and $2^\circ$), to build and check 120 graphs in about half an hour.
-  \item \emph{Grasps:} offsets 0, 2, \ldots, 12\,cm with the full $360^\circ$ of heading. Because the block is symmetric end to end, a grasp at $-g$ is the same arm pose as $+g$ with the block turned around, so these cover the progress report's 13 grasps ($-12$ to $+12$\,cm).
-  \item \emph{Room to open the fingers} is part of the cheap graph, and the fingers open only 3\,mm past the block to let go. In a first try that opened the fingers as wide as the corridor allows and did not test for room, half of all regrasp edges in a test maze failed the moment the fingers touched a corridor wall. That is a gripper-footprint fact a 2D graph can include, so leaving it out would have made the comparison mostly about an easy omission. (A second try kept the wide opening and added the test; then no regrasp fit inside any corridor, and most mazes with gates had no plan at all.)
-  \item \emph{Spots and carries:} up to three spots per overlapping pair of pieces, at least 3\,cm apart; pieces under 30 cells dropped (as in the progress report); each vertex is joined by carries to its two nearest vertices in its piece, plus a spanning tree so the piece stays connected.
-  \item \emph{Stored configurations:} each vertex keeps one IK solution, so that edge checks are independent. A long carry often ends with the elbow swung differently from the stored solution (the iiwa has one joint more than a top-down grasp needs). The check then tries to swing the elbow back while the hand stays still, in 0.1\,rad steps of IK; only if that fails does the carry fail. In a first run without this step, such mismatches caused most plan failures, which would have been an artifact of our bookkeeping rather than a limit of the arm.
-  \item \emph{Check cost} is counted the way a real run would pay it: an edge's units stop at its first failure, and a unit shared by several checked edges is paid once. It is reported as IK solves and as a share of the IK solves needed to check every edge.
-  \item \emph{Free inference:} when a check finds a failing unit (for example, a spot the arm cannot reach), every edge that needs that unit is deleted too, at no extra cost. Without this, checking a regrasp spot would not stop a plan from carrying the block through it.
-  \item \emph{Ground truth is computed once} per maze and every method is scored against it, so the methods see exactly the same arm. Each maze's full check results are saved, so methods can be re-scored without re-checking.
-  \item \emph{Failure} (on solvable mazes) means either no plan was found or the plan contains an edge that fails the arm check. All checks are kinematic; no plan was run in physics.
-\end{itemize}
-\end{choicebox}
+\subsubsection{Reach predictor}
+[Jinjou - TODO]
+
+The iiwa's first joint turns the whole arm about the vertical axis, so whether it can hold a top-down grasp depends, inside that joint's limits, only on the hand's distance from the base and its yaw relative to the line from the base. We solved IK once on a grid of distance (0.20--0.90\,m, 2.5\,cm steps) $\times$ relative yaw (10$^\circ$ steps), at the carrying height and the hover height. IK succeeds for every yaw between 0.40 and 0.775\,m and for none outside that range, so the table is effectively a ring of reach. A cell's probability $p$ is the success rate of it and its eight neighbors, clipped to $[0.001, 0.999]$. An edge's predicted success is $p$ at both hand heights for picks and places, the product over both grasps for regrasps, and the lowest $p$ along the path for carries. The table knows nothing about walls, wrist limits during a carry, or which arm configuration a carry ends in.
+All methods run the same Dijkstra on the same cheap graph. They differ only in which edges are checked first and in the edge costs.\\
+
+\subsubsection{Geometric Predictor}
+
+The geometric predictor combines geometric signals from both the reach predictor and a wall predictor, which leverages knowledge of the height of maze walls. The wall predictor begins with a wall table, which uses IK to precompute a point cloud for the arm geometry for a grid of poses of the robot arm. This table is indexed by (distance from base)  ×  (hand yaw relative to radial line)  ×  (level), where level is $4$ discrete heights from the floor. For each index, we use IK to find $3$ robot poses that achieve the desired properties. We then store the point clouds of these three poses for downstream collision checks.\\
+
+The wall predictor is then a simple logistic regression that predicts the probability a given arm pose will fail IK or collide with a wall. It is trained using the following features:\\
+\begin{enumerate}
+\item{\texttt{link\_clearance}}: the smallest signed distance from the iiwa links to a wall, using the wall table's point cloud.
+\item{\texttt{body\_clearance}}: the same as above, but for the gripper body.
+\item{\texttt{clear\_fraction}}: for the three IK shapes found, the fraction where no point is inside a wall.
+\item{\texttt{no\_ik}}: for some pose on an edge, there is no IK solution in the table.
+\item{\texttt{reach\_risk}}: the reach table's $p(success)$, ignoring walls.
+\item{\texttt{tall\_distance}}: the distance from the gripper to the nearest tall wall.\\
+\end{enumerate}
+
+During inference, we take the arm pose and snap it to the closest arm pose found in the wall table. This allows us to extract the features needed in the predictor.
+
+\subsection{Planners}
+\subsubsection{Baseline} plain Dijkstra, no checks.\\
+
+\subsubsection{Alternate 1, Check First} This planning approach checks a fixed fraction of the graph and deletes nodes according to three different methods. The first method uses the wall predictor to identify the riskiest edges in the graph. It deletes edges above a risk threshold and graph search is completed again. The second method randomly deletes edges to see if the wall predictor helps. The third only checks regrasp edges, based on the intuition that failures occur during regrasps since the arm must grab the block at a new fixed pose, which may lead to arm collisions that did not happen during a continuous carry motion. These methods prevent a full check of the graph and probe whether checking a fixed fraction of the graph can resolve baseline failures.
+
+The first two use budgets of 2, 5, 10, 25 and 50\% of the graph's edges.
+\subsubsection{Alternate 2, risk-weighted Dijkstra} [Jinjou TODO] each edge's cost becomes $c + \lambda(-\ln p)$. Summing $-\ln p$ along a path is $-\ln$ of the product of the edges' $p$, the predicted chance the whole plan works, so $\lambda$ trades regrasps against predicted risk. We sweep $\lambda \in \{0.1, 0.25, 0.5, 1, 2, 4, 8\}$ regrasps per unit of $-\ln p$. No checks.
+\subsubsection{Lazy Dijkstra} This approach observes that despite the large size of the graph, the chosen path is comparatively short. Therefore, it allows Dijkstra to first find a path, complete full IK and collision checks on that path, delete the first edge in the path that fail these checks, then replan. For this approach, we also investigate whether the geometric predictor can reduce the number of checks by prioritizing checks on riskier edges first.
 
 % (Floats are defined about a page before the text that cites them, so they land next to it.)
 \begin{figure*}[t]
@@ -299,7 +340,7 @@ Check everything (reference) & -- & 0.0 & -- & 2.50 & 100 & 100 & 91.0 \\
 \section{Experiments}
 \label{sec:experiments}
 \statusdone{\texttt{run\_regrasp\_experiment.py} and \texttt{make\_regrasp\_figures.py}, Nov 27.}
-
+[Hailey - TODO]
 We drew 120 random rings: radius uniform in 0.45--0.80\,m with $\pm4$\,cm per corner, 3--5 bays of 22--32\,cm, pocket ends at $\pm125$--$150^\circ$, roofs of 0--22\,cm over each pocket, and 0--2 gates of 4--10\,cm. Draws whose corridors overlap (3) or where the block alone cannot get through a bay (16) were skipped, leaving 101 mazes: 27 without gates, 37 with one and 37 with two. For every maze we built the cheap graph, checked every edge with the arm, and ran every method. Graphs had 2,113 vertices and 7,113 edges on average (2,078 to 12,854). Building one took 5.5\,s; checking every edge took 89\,s and 36,563 IK solves on one core (2.5 core-hours for all mazes). The cheap graph had a plan in 100 of the 101 mazes (in one, a 22\,cm goal roof leaves no room for any of our grasps); the arm could carry out some plan in 94, and failure rates below are over those 94. Intervals are 95\% bootstrap intervals over mazes.
 
 % =====================================================================
@@ -309,7 +350,7 @@ We drew 120 random rings: radius uniform in 0.45--0.80\,m with $\pm4$\,cm per co
 \subsection{How wrong is the cheap graph?}
 \label{sec:res-wrong}
 \statusdone{Nov 27 run.}
-
+[Raymond - TODO]
 Of 718,381 edges across all graphs, 3.1\% fail on the arm: 3.6\% of regrasp edges, 2.5\% of carries, 0.7\% of picks and 0.5\% of places (Fig.~\ref{fig:wrong}). Every maze had at least one failing edge. How wrong the graph is depends on the ring's size. In rings of radius 0.45--0.50\,m, 18.7\% of edges fail, because the corridors pass inside the arm's inner reach limit. Between 0.55 and 0.70\,m it is under 1\%. At 0.75--0.80\,m it is 6.6\%, because bays and corners stick out past the outer limit.
 
 Most failures are reach failures. In 74\% of failing edges the arm cannot reach a spot at all, and in another 6\% IK fails partway through a carry or while rising after letting go. The rest are collisions of the arm or block with the maze (16\%) and motions the arm cannot follow (4\%: a joint jump, or an elbow position it cannot swing back from). The reach table predicts the reach failures almost perfectly: of the edges it calls in reach ($p>0.99$), 99.4\% pass; of those it calls out of reach ($p<0.01$), none do; edges near the edge of reach pass 76\% of the time. It cannot see the collisions or the motion failures.
@@ -322,17 +363,13 @@ Most failures are reach failures. In 74\% of failing edges the arm cannot reach 
 
 Table~\ref{tab:main} and Fig.~\ref{fig:main} give the main result.
 
-\paragraph{Baseline.} Plain Dijkstra's plan fails on the arm in 19.1\% of mazes (18 of 94). Fourteen of the 18 are reach failures. The reach table would have flagged most of them: the median failing plan has a predicted success of 0.07, and 78\% are below 0.5. Fig.~\ref{fig:example} shows one: the cheapest plan carries the block through a bay that lies beyond the arm's outer reach.
+\paragraph{Baseline.} [Jinjou - TODO] Plain Dijkstra's plan fails on the arm in 19.1\% of mazes (18 of 94). Fourteen of the 18 are reach failures. The reach table would have flagged most of them: the median failing plan has a predicted success of 0.07, and 78\% are below 0.5. Fig.~\ref{fig:example} shows one: the cheapest plan carries the block through a bay that lies beyond the arm's outer reach.
 
-\paragraph{Alternate 1, check first.} Checking the riskiest edges first works; checking edges at random does not. Checking the riskiest 10\% of edges cuts failures to 9.6\%, and the riskiest 25\% to 5.3\%, at 32\% of the IK cost of checking everything; checking 50\% gains nothing more. Random checks leave the failure rate unchanged up to 10\% of edges and reach only 12.8\% after checking half of them (70\% of the full cost). Checking only the regrasp steps (every pick, place and regrasp, half the full cost) leaves 14.9\% failing. All of those failures are in carries: the regrasp spots are fine, but the stretches between them pass where the arm cannot follow.
+\paragraph{Alternate 1, check first.} [Hailey - TODO] Checking the riskiest edges first works; checking edges at random does not. Checking the riskiest 10\% of edges cuts failures to 9.6\%, and the riskiest 25\% to 5.3\%, at 32\% of the IK cost of checking everything; checking 50\% gains nothing more. Random checks leave the failure rate unchanged up to 10\% of edges and reach only 12.8\% after checking half of them (70\% of the full cost). Checking only the regrasp steps (every pick, place and regrasp, half the full cost) leaves 14.9\% failing. All of those failures are in carries: the regrasp spots are fine, but the stretches between them pass where the arm cannot follow.
 
-\paragraph{Alternate 2, risk-weighted Dijkstra.} Weighting edges by predicted risk lowers failures with no checks at all, down to 3.2\% (3 of 94) at $\lambda=1$, with 0.04 extra regrasps per working plan compared with the best plan. It fixes 16 of the baseline's 18 failures and introduces one new one. All three of its failures had predicted success of 0.66 or more: a collision while carrying, a collision while rising after a release, and one IK failure mid-carry, none of which the table models.
+\paragraph{Alternate 2, risk-weighted Dijkstra.} [Jinjou - TODO] Weighting edges by predicted risk lowers failures with no checks at all, down to 3.2\% (3 of 94) at $\lambda=1$, with 0.04 extra regrasps per working plan compared with the best plan. It fixes 16 of the baseline's 18 failures and introduces one new one. All three of its failures had predicted success of 0.66 or more: a collision while carrying, a collision while rising after a release, and one IK failure mid-carry, none of which the table models.
 
-\paragraph{Lazy Dijkstra.} Lazy Dijkstra only ever returns a plan whose every edge has been checked, so it never fails. It finds the same plans as checking everything (2.50 regrasps on average). It checked a median of 63 edges per maze (at most 209) and spent 571 IK solves, 1.6\% of the cost of checking everything: about 1.5\,s per maze instead of 91\,s. Checking each candidate plan's riskiest edges first lowers this to 494 IK solves (1.4\%, 1.3\,s).
-
-
-
-
+\paragraph{Lazy Dijkstra.} [Hailey - TODO] Lazy Dijkstra only ever returns a plan whose every edge has been checked, so it never fails. It finds the same plans as checking everything (2.50 regrasps on average). It checked a median of 63 edges per maze (at most 209) and spent 571 IK solves, 1.6\% of the cost of checking everything: about 1.5\,s per maze instead of 91\,s. Checking each candidate plan's riskiest edges first lowers this to 494 IK solves (1.4\%, 1.3\,s).
 
 
 
@@ -362,33 +399,19 @@ By ring size (Fig.~\ref{fig:radius}), plain Dijkstra fails in all three rings sm
 
 % =====================================================================
 \section{Discussion and Limitations}
+\paragraph{Discussion}
 \label{sec:discussion}
-\statuspartial{First pass, Nov 27. Team should review.}
+[Hailey - TODO]
 
-\paragraph{A graph that is 97\% right still gives wrong plans.} A plan is a long chain of edges (median 59, mostly short carries between neighboring spots), so one bad edge anywhere sinks it. The cheapest chain also tends to go exactly where the graph is wrong: tight inside corners near the base, and bays that stick out past the arm's reach. So a 3\% edge failure rate turns into a 19\% plan failure rate.
 
-\paragraph{Most of the wrongness is predictable.} Three quarters of failing edges are reach failures, and a scene-independent reach table, computed once in about 10\,s, predicts them almost perfectly. Folding that prediction into the edge costs fixes most failures without a single arm check. The same table could be used when building the graph, by dropping spots the arm cannot reach; we expect a similar result but did not run it.
-
-\paragraph{What is left needs real checks, and lazy checking is cheap.} Collisions and motions the arm cannot follow are not in the table. Checking the plan you are about to use, and re-planning when a check fails, catches all of them for about 1.5\% of the cost of checking everything. Spending a check budget on random edges, or only on regrasp steps, is a poor use of it. The natural next method combines the two: risk-weighted costs, so the first plan is likely to work, plus lazy checking to catch what the table misses. We have not run it.
-
-\paragraph{Back to ``greedy vs.\ global''.} Once the graph is trusted, Dijkstra is optimal and fast; the interesting choice is how to make the graph trustworthy cheaply. That is where the methods differ by an order of magnitude.
-
-\paragraph{Limitations.}
-\begin{itemize}
-  \item \emph{Kinematic only.} The ground truth is our own IK and collision check; no plan was run with contact and friction.
-  \item \emph{Choices in the checker shape the ground truth:} one stored configuration per vertex (with an elbow swing to reach it), straight-line transits with an up-and-over fallback, and waypoints every 2\,cm. A different checker would give somewhat different failure rates.
-  \item \emph{$\lambda=1$ was not chosen in advance.} We report the whole sweep, but picking the best $\lambda$ from the same mazes is optimistic; it should be tested on new mazes.
-  \item \emph{Small numbers.} The baseline fails in 18 mazes, so the intervals are wide; differences of a few points between methods are not reliable.
-  \item \emph{One task family}, one block and top-down grasps only. The ring sampler also skipped 16 of 120 draws whose bays were too tight for the block, which biases the mazes toward roomier ones.
-  \item \emph{For this arm, the reach table is close to a yes/no ring} (any wrist yaw works from 0.40 to 0.775\,m), so ``risk'' here is mostly ``distance from the base.'' An arm with yaw-dependent reach would test the predictor harder.
-\end{itemize}
+\paragraph{Limitations}
+\label{sec:limitations}
+[Jinjou - TODO]
 
 % =====================================================================
 \section{Conclusion}
 \label{sec:conclusion}
-\statuspartial{First pass, Nov 27.}
-
-A regrasp graph built from 2D footprints is cheap, but it ignores the arm, and that is enough to make one plan in five fail on a real iiwa. Most of the error is predictable from a reach table computed once, so weighting edges by predicted risk removes most failures for free. The rest needs real checks, and checking lazily, only along the plan about to be used, removes all failures at about 1.5\% of the cost of checking everything. Planning on a cheap graph is fine, as long as the plan you execute has been checked.
+[Raymond - TODO]
 
 \tbd{Physics: run one working plan (and one plain-Dijkstra plan that fails) in Drake with contact, for the video. Test $\lambda$ on new mazes. Try risk-weighted costs combined with lazy checking.}
 
@@ -404,7 +427,7 @@ A regrasp graph built from 2D footprints is cheap, but it ignores the arm, and t
 
 \section{Parameters}
 \label{app:params}
-\statusdone{From the code as of Nov 27.}
+\statusdone{From the code as of Nov 30.}
 
 \begin{table}[h]
 \centering
@@ -416,19 +439,24 @@ A regrasp graph built from 2D footprints is cheap, but it ignores the arm, and t
 Quantity & Value & Source \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Scene and robot}} \\
-Block & $30\times5\times5$\,cm, 0.3\,kg & \texttt{environment\_params} \\
-Corridor width / wall height & 10\,cm / 8\,cm & \texttt{environment\_params} \\
-Wall / roof thickness & 2\,cm / 1\,cm & \texttt{environment\_params} \\
-Max block lift / carry lift & 2\,cm / 3\,mm & \texttt{environment\_params}, \texttt{robot} \\
+Block & $60\times5\times5$\,cm, 0.3\,kg & \texttt{wall\_table} (\texttt{per\_wall\_env}) \\
+Corridor width & 22\,cm & \texttt{wall\_table} (\texttt{per\_wall\_env}) \\
+Wall height & 15\,cm; 25\,cm on tall corridors and bays & \texttt{wall\_table}, \texttt{run\_per\_wall\_experiment} \\
+Wall thickness & 2\,cm & \texttt{environment\_params} \\
+Carry lift & 3\,mm & \texttt{robot} \\
 Palm (across $\times$ along block); finger width along block & $14.6\times5$\,cm; 2\,cm & \texttt{robot} \\
 Robot & iiwa 7 + Schunk WSG 50, base at the origin & \texttt{robot} \\
 \multicolumn{3}{@{}l}{\emph{Ring mazes}} \\
-Radius; per-corner jitter & U(0.45, 0.80)\,m; $\pm$4\,cm & \texttt{ring\_layout} \\
-Bays; bay size & 3, 4 or 5; U(22, 32)\,cm & \texttt{ring\_layout} \\
-Pocket ends; roofs & $\pm$U(125, 150)$^\circ$; U(0, 22)\,cm each & \texttt{ring\_layout} \\
-Gates & 0, 1 or 2 per maze; U(4, 10)\,cm long & \texttt{ring\_layout} \\
-\multicolumn{3}{@{}l}{\emph{Cheap graph}} \\
+Radius; per-corner jitter & 0.5, 0.6, 0.7\,m; $\pm$4\,cm & \texttt{run\_per\_wall\_experiment}, \texttt{ring\_layout} \\
+Bays; bay side & 4 or 5; U(0.40, 0.55) block lengths (24--33\,cm) & \texttt{ring\_layout} \\
+Shortest corridor between bays & 0.6 block lengths (36\,cm), center to center & \texttt{ring\_layout} \\
+Pocket ends & $\pm$U(125, 150)$^\circ$ & \texttt{ring\_layout} \\
+Tall fraction $f$ & 0.25, 0.5 (each corridor and bay independently) & \texttt{run\_per\_wall\_experiment} \\
+Roofs, gates & none & \texttt{ring\_layout} \\
+Seeds per (radius, $f$) & 30 & \texttt{run\_per\_wall\_experiment} \\
+\multicolumn{3}{@{}l}{\emph{2D regrasp map}} \\
 Pose grid & 5\,mm, $2.5^\circ$; 3\,mm safety margin & \texttt{block\_path\_planner} \\
+Footprints tested & block, two fingers, palm & \texttt{block\_path\_planner}, \texttt{demo\_tall\_walls} \\
 Grasps & 0, 2, \ldots, 12\,cm, full $360^\circ$ heading & \texttt{cheap\_graph} \\
 Smallest piece / overlap kept & 30 / 5 cells & \texttt{cheap\_graph} \\
 Regrasp spots per overlapping pair & up to 3, at least 3\,cm apart & \texttt{cheap\_graph} \\
@@ -453,24 +481,24 @@ Risk weights $\lambda$ (Alternate 2) & 0.1, 0.25, 0.5, 1, 2, 4, 8 & \texttt{sear
 
 % ---------------------------------------------------------------------
 %  Appendix B: parked material from the earlier scope (draft only)
+
+% \ifdraft
+% \section{Parked: When Is a Greedy Rule Optimal? (draft only)}
+% \label{app:greedy}
+% \textit{From the Nov 26 scope (greedy vs.\ global search). Not part of the current scope; kept so it is not lost. Unchecked proof sketch.}
+
+% The proposal's greedy rule keeps the current grasp as far along the route as it goes, then switches to the grasp whose region reaches farthest. Let $s$ be a continuous progress coordinate along the route with $s(p_s)=0$ and $s(p_g)=1$; each connected region $v$ covers an interval $I(v)$ of progress.
+
+% \begin{proposition}
+% Suppose any two regions whose progress intervals overlap share a placeable pose where both grasps are feasible. Then the rule ``start in the start region with the largest $\sup I$; stop if the current region contains $p_g$; else move to an adjacent region containing $p_g$ if one exists; else move to the adjacent region with the largest $\sup I$'' finds a plan with the fewest regrasps whenever one exists.
+% \end{proposition}
+% \begin{proof}[Proof sketch]
+% The regions reachable with at most $k$ regrasps cover exactly $[0,\rho_k]$, and the greedy region after $k$ regrasps reaches $\rho_k$. A region is reachable with $k+1$ regrasps if and only if its interval meets $[0,\rho_k]$; any such region extending past $\rho_k$ contains $\rho_k$ and so is adjacent to the greedy region. A goal region contains $s=1$, so it becomes reachable exactly when it becomes adjacent to the greedy region.
+% \end{proof}
+% The condition fails at bays (regions overlap in progress only at different headings), at restricted regrasp pads, and at forks. Example: start $S=[0,0.40]$, $A=[0.20,0.70]$, $C=[0.30,0.55]$, $D=[0.60,0.90]$, goal $G=[0.50,1]$, with $A$ and $G$ sharing no pose. Greedy takes $S\to A\to D\to G$ (3 regrasps); $S\to C\to G$ takes 2.
+
+% The greedy planner on Raymond's branch also has a bug: when no goal is reachable by moves alone, it scores each candidate regrasp by \texttt{min(d\_after)}, which is always 0, so it prefers dead ends (on a 5-node test it fails where \texttt{global\_plan} finds a 1-regrasp plan).
 % ---------------------------------------------------------------------
-\ifdraft
-\section{Parked: When Is a Greedy Rule Optimal? (draft only)}
-\label{app:greedy}
-\textit{From the Nov 26 scope (greedy vs.\ global search). Not part of the current scope; kept so it is not lost. Unchecked proof sketch.}
-
-The proposal's greedy rule keeps the current grasp as far along the route as it goes, then switches to the grasp whose region reaches farthest. Let $s$ be a continuous progress coordinate along the route with $s(p_s)=0$ and $s(p_g)=1$; each connected region $v$ covers an interval $I(v)$ of progress.
-
-\begin{proposition}
-Suppose any two regions whose progress intervals overlap share a placeable pose where both grasps are feasible. Then the rule ``start in the start region with the largest $\sup I$; stop if the current region contains $p_g$; else move to an adjacent region containing $p_g$ if one exists; else move to the adjacent region with the largest $\sup I$'' finds a plan with the fewest regrasps whenever one exists.
-\end{proposition}
-\begin{proof}[Proof sketch]
-The regions reachable with at most $k$ regrasps cover exactly $[0,\rho_k]$, and the greedy region after $k$ regrasps reaches $\rho_k$. A region is reachable with $k+1$ regrasps if and only if its interval meets $[0,\rho_k]$; any such region extending past $\rho_k$ contains $\rho_k$ and so is adjacent to the greedy region. A goal region contains $s=1$, so it becomes reachable exactly when it becomes adjacent to the greedy region.
-\end{proof}
-The condition fails at bays (regions overlap in progress only at different headings), at restricted regrasp pads, and at forks. Example: start $S=[0,0.40]$, $A=[0.20,0.70]$, $C=[0.30,0.55]$, $D=[0.60,0.90]$, goal $G=[0.50,1]$, with $A$ and $G$ sharing no pose. Greedy takes $S\to A\to D\to G$ (3 regrasps); $S\to C\to G$ takes 2.
-
-The greedy planner on Raymond's branch also has a bug: when no goal is reachable by moves alone, it scores each candidate regrasp by \texttt{min(d\_after)}, which is always 0, so it prefers dead ends (on a 5-node test it fails where \texttt{global\_plan} finds a 1-regrasp plan).
-
 % ---------------------------------------------------------------------
 %  Appendix C: project tracker (draft only)
 % ---------------------------------------------------------------------
