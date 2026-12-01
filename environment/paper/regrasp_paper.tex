@@ -136,12 +136,6 @@ Lazy PRM~\cite{bohlin2000lazyprm} defers collision checks until a candidate path
 \paragraph{Graphs of convex sets.}
 Graphs of convex sets combine discrete choice with trajectory optimization~\cite{marcucci2023gcs,chia2024gcsstar}, and Liu et al.~\cite{liu2026reachable} plan contact-rich planar manipulation on a graph of convex reachable sets, with regrasps as transitions. Our pieces are not convex and we do not optimize trajectories inside them.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{fig2_success_rates.png}
-\caption{Single-grasp baseline on 200 random two-corridor mazes. Left: success of a random grasp and of the best single grasp, for all mazes and for the 145 with both pockets at least 0.40\,m from the base (lines: 95\% intervals). Right: outcome of the random grasp.}
-\label{fig:baseline}
-\end{figure*}
 
 
 % =====================================================================
@@ -240,14 +234,14 @@ Failure rate and checking cost pull against each other: a method that checks not
 % (Floats are defined about a page before the text that cites them, so they land next to it.)
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig7_perwall_how_wrong.png}
+\includegraphics[width=\textwidth]{fig7_perwall_how_wrong.pdf}
 \caption{How wrong the 2D regrasp map is, over all 164 mazes. (a) Share of each kind of edge that fails the ground-truth check, by tall fraction; picks never fail. (b) Why the 60{,}806 failing edges fail: most fail at a grasp pose itself, where the arm or the block hits a wall. Reach (no IK solution) explains 13\%. (c) How often plain Dijkstra's plan fails on the arm, over the 149 solvable mazes, by ring radius and tall fraction (95\% bootstrap intervals over mazes).}
 \label{fig:wrong}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{fig6_perwall_example.png}
+\includegraphics[width=\textwidth]{fig6_perwall_example.pdf}
 \caption{One held-out maze (tall fraction 0.5, radius 0.5\,m, seed 24). Lines: the block's path while carried. Outlines: where the block is set down to regrasp. Dots: hand positions. (a) Plain Dijkstra's plan uses one regrasp and fails: the arm or the block hits a wall while carrying the block into the goal pocket ($\times$). (b) The best plan after checking every edge regrasps twice and works.}
 \label{fig:example}
 \end{figure*}
@@ -296,7 +290,7 @@ The first two use budgets of 2, 5, 10, 25 and 50\% of the graph's edges.
 % (Floats are defined about a page before the text that cites them, so they land next to it.)
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{fig8_perwall_checking.png}
+\includegraphics[width=\columnwidth]{fig8_perwall_checking.pdf}
 \caption{Check first versus lazy Dijkstra on the 52 held-out mazes. Each check-first curve is one ranking of which edges to check, over budgets of 2, 5, 10, 25 and 50\% of the edges; the horizontal axis is the IK solves paid, as a share of those needed to check every edge (log scale). The oracle ranks edges by their ground truth. Lazy Dijkstra never fails, at 3.4\% (path order) and 2.1\% (geometric order) of the full check.}
 \label{fig:main}
 \end{figure}
@@ -345,7 +339,7 @@ We run each planner on the $149$ solvable mazes and record how many successful p
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{fig10_perwall_predictor.png}
+\includegraphics[width=0.72\textwidth]{fig10_perwall_predictor.pdf}
 \caption{The predictors on the 350{,}688 edges of the held-out mazes (6.6\% fail). (a) ROC curves for flagging failing edges, ranking each predictor's riskiest edges first. (b) Calibration: predicted chance an edge passes against the share that do, in bins of at least 100 edges. The nearby-wall heuristic is a distance, not a probability, so it has no calibration curve.}
 \label{fig:predictor}
 \end{figure*}
@@ -388,7 +382,7 @@ Table~\ref{tab:main} and Fig.~\ref{fig:main} give the main result.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig9_perwall_risk_weight.png}
+\includegraphics[width=\textwidth]{fig9_perwall_risk_weight.pdf}
 \caption{Lazy Dijkstra with risk-weighted edge costs, checking each plan's riskiest edge first, as the risk weight $\lambda$ grows. Solid: the 52 held-out original mazes. Dashed: the 144 hard mazes, scored with the predictor fitted on the original mazes. (a) Share of mazes where the first plan passes every check, which is also the success rate of risk-weighted Dijkstra with no checks. (b) Plans tried before one passes. (c) The returned plan's cost relative to the best plan. Lazy Dijkstra finds a working plan in every maze at every $\lambda$.}
 \label{fig:lambda}
 \end{figure*}
