@@ -38,7 +38,7 @@
 \usepackage{cite}
 \usepackage[hidelinks]{hyperref}
 
-\graphicspath{{figures/}{../figures/}}
+\graphicspath{{figures/}{../figures/}{environment/figures/}{environment/paper/figures/}}
 % Let LaTeX put more and bigger floats on a page (this paper is figure-heavy).
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\dbltopfraction}{0.9}
@@ -240,15 +240,15 @@ Failure rate and checking cost pull against each other: a method that checks not
 % (Floats are defined about a page before the text that cites them, so they land next to it.)
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig7_how_wrong.png}
-\caption{How wrong the cheap graph is. Left: share of each maze's regrasp and carry edges that fail on the arm, by ring radius. Middle: why edges fail. Right: share of edges that pass, by what the reach table predicted.}
+\includegraphics[width=\textwidth]{fig7_perwall_how_wrong.png}
+\caption{How wrong the 2D regrasp map is, over all 164 mazes. (a) Share of each kind of edge that fails the ground-truth check, by tall fraction; picks never fail. (b) Why the 60{,}806 failing edges fail: most fail at a grasp pose itself, where the arm or the block hits a wall. Reach (no IK solution) explains 13\%. (c) How often plain Dijkstra's plan fails on the arm, over the 149 solvable mazes, by ring radius and tall fraction (95\% bootstrap intervals over mazes).}
 \label{fig:wrong}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{fig6_ring_example.png}
-\caption{One maze (seed 5). Left: plain Dijkstra's plan carries the block into a bay past the arm's outer reach and fails there. Right: the best plan after checking every edge regrasps at different spots and works. Both use four regrasps.}
+\includegraphics[width=0.85\textwidth]{fig6_perwall_example.png}
+\caption{One held-out maze (tall fraction 0.5, radius 0.5\,m, seed 24). Lines: the block's path while carried. Outlines: where the block is set down to regrasp. Dots: hand positions. (a) Plain Dijkstra's plan uses one regrasp and fails: the arm or the block hits a wall while carrying the block into the goal pocket ($\times$). (b) The best plan after checking every edge regrasps twice and works.}
 \label{fig:example}
 \end{figure*}
 
@@ -294,12 +294,12 @@ The first two use budgets of 2, 5, 10, 25 and 50\% of the graph's edges.
 \subsubsection{Lazy Dijkstra} This approach observes that despite the large size of the graph, the chosen path is comparatively short. Therefore, it allows Dijkstra to first find a path, complete full IK and collision checks on that path, delete the first edge in the path that fail these checks, then replan. For this approach, we also investigate whether the geometric predictor can reduce the number of checks by prioritizing checks on riskier edges first.
 
 % (Floats are defined about a page before the text that cites them, so they land next to it.)
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{fig8_failure_vs_checking.png}
-\caption{Main result: how often each method's plan fails on the arm (no plan found, or a plan with an edge the arm cannot do), over the 94 solvable mazes. Left: methods with no arm checks, with 95\% intervals; numbers above the bars are extra regrasps compared with the best plan. Right: methods that check, against how much checking they paid, as a share of the IK solves needed to check every edge (log scale).}
+\includegraphics[width=\columnwidth]{fig8_perwall_checking.png}
+\caption{Check first versus lazy Dijkstra on the 52 held-out mazes. Each check-first curve is one ranking of which edges to check, over budgets of 2, 5, 10, 25 and 50\% of the edges; the horizontal axis is the IK solves paid, as a share of those needed to check every edge (log scale). The oracle ranks edges by their ground truth. Lazy Dijkstra never fails, at 3.4\% (path order) and 2.1\% (geometric order) of the full check.}
 \label{fig:main}
-\end{figure*}
+\end{figure}
 
 \begin{table*}[t]
 \centering
@@ -343,6 +343,13 @@ We run each planner on the $149$ solvable mazes and record how many successful p
 \subsection{Predictor Quality}
 \label{sec:res-predictor}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig10_perwall_predictor.png}
+\caption{The predictors on the 350{,}688 edges of the held-out mazes (6.6\% fail). (a) ROC curves for flagging failing edges, ranking each predictor's riskiest edges first. (b) Calibration: predicted chance an edge passes against the share that do, in bins of at least 100 edges. The nearby-wall heuristic is a distance, not a probability, so it has no calibration curve.}
+\label{fig:predictor}
+\end{figure*}
+
 \begin{table}[t]
 \centering
 \caption{How well each predictor ranks failing edges above passing ones, on held-out mazes (seeds 20--29): area under the ROC curve, with 95\% bootstrap intervals over mazes. Full grasps: the same mazes with every grasp offset in the map.}
@@ -381,8 +388,8 @@ Table~\ref{tab:main} and Fig.~\ref{fig:main} give the main result.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{fig9_risk_weight.png}
-\caption{Risk-weighted Dijkstra as the risk weight $\lambda$ grows. Left: failure rate (95\% band). Right: regrasps per plan. Dashed: plain Dijkstra.}
+\includegraphics[width=\textwidth]{fig9_perwall_risk_weight.png}
+\caption{Lazy Dijkstra with risk-weighted edge costs, checking each plan's riskiest edge first, as the risk weight $\lambda$ grows. Solid: the 52 held-out original mazes. Dashed: the 144 hard mazes, scored with the predictor fitted on the original mazes. (a) Share of mazes where the first plan passes every check, which is also the success rate of risk-weighted Dijkstra with no checks. (b) Plans tried before one passes. (c) The returned plan's cost relative to the best plan. Lazy Dijkstra finds a working plan in every maze at every $\lambda$.}
 \label{fig:lambda}
 \end{figure*}
 
@@ -419,12 +426,7 @@ Reach table & 1 & 19.2 & 12.25 & 3.29 & 1.011 & & 1.4 & 29.11 & 6.05 & 1.003 \\
 \end{table*}
 
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig10_by_radius.png}
-\caption{Failure rate by ring radius, for four methods. Few mazes fall below 0.50\,m.}
-\label{fig:radius}
-\end{figure}
+
 
 % =====================================================================
 \section{Discussion and Limitations}
