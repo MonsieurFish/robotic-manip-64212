@@ -8,7 +8,7 @@ PDF (used by the paper) and a 300 dpi PNG:
   fig6_perwall_example         one held-out maze: plain Dijkstra's plan hits a wall; the checked plan works
   fig7_perwall_how_wrong       how often map edges fail on the arm, why, and how often plain Dijkstra fails
   fig8_perwall_checking        check first vs lazy: failure rate against checking paid (held-out mazes)
-  fig9_perwall_risk_weight     lazy Dijkstra with risk-weighted costs as lambda grows, original vs hard mazes
+  fig9_perwall_risk_weight     risk-weighted lazy Dijkstra: checking paid vs extra regrasps, per lambda
   fig10_perwall_predictor      ROC and calibration of the predictors on held-out edges
 
 Figures are drawn at their printed size (IEEE column 3.5 in, page 7.16 in), in
@@ -31,6 +31,7 @@ from matplotlib.patches import Polygon as PolygonPatch
 from make_regrasp_figures import REACH_INNER, REACH_OUTER, bootstrap
 from maze_layout import Rect
 from reach_table import hand_of
+from robot import PALM_ACROSS, PALM_ALONG_BLOCK
 
 PERWALL = "results_perwall"
 HARD = "results_perwall_hard"
@@ -85,7 +86,7 @@ def held_out(df):
 # Figure 6: one held-out maze
 # ======================================================================
 
-def draw_maze(ax, layout):
+def draw_maze(ax, layout, reach_circles=True):
     for rect in layout.open_areas.values():
         ax.add_patch(PolygonPatch(rect.corners(), facecolor=FLOOR, edgecolor="none"))
     heights = layout.wall_heights or {}
@@ -97,9 +98,10 @@ def draw_maze(ax, layout):
     ax.add_patch(PolygonPatch(layout.block_start.corners(), facecolor=BLOCK, edgecolor="none", zorder=3))
     ax.add_patch(PolygonPatch(layout.block_goal.corners(), facecolor="none", edgecolor=BLOCK,
                               linestyle=(0, (2.5, 1.5)), linewidth=0.9, zorder=3))
-    for radius in (REACH_INNER, REACH_OUTER):
-        ax.add_patch(Circle((0, 0), radius, facecolor="none", edgecolor=MUTED,
-                            linestyle=(0, (2, 2)), linewidth=0.6))
+    if reach_circles:
+        for radius in (REACH_INNER, REACH_OUTER):
+            ax.add_patch(Circle((0, 0), radius, facecolor="none", edgecolor=MUTED,
+                                linestyle=(0, (2, 2)), linewidth=0.6))
     ax.add_patch(Circle((0, 0), 0.08, facecolor="#5a5a5a", edgecolor="none"))
     ax.set_aspect("equal")
     ax.set_xticks([])
@@ -108,33 +110,51 @@ def draw_maze(ax, layout):
         side.set_visible(False)
 
 
-def draw_plan(ax, example, plan_ids, params, color, failing_edge=None):
-    """Block-center path while carried, block outlines where it is set down to
-    regrasp, hand positions as dots, and a cross at the first failing step."""
+def draw_plan(ax, example, plan_ids, params, grasp_colors, failing_ids=(), failing_vertex=None):
+    """Block-center path colored by the grasp in use, block outlines (with the
+    hand for each grasp) where the block is set down to regrasp, the edges that
+    fail drawn over in red, and the palm footprint plus a cross at the grasp
+    pose where the arm hits the maze."""
     poses, grasps, flips = example["vertex_pose"], example["vertex_grasp"], example["vertex_flip"]
+    labeled = set()
     for edge_id in plan_ids:
         kind = example["edge_kind"][edge_id]
         u, v = example["edge_u"][edge_id], example["edge_v"][edge_id]
         if kind == "carry":
             path = example["paths"][edge_id]
-            ax.plot(path[:, 0], path[:, 1], color=color, linewidth=1.4, solid_capstyle="round",
-                    solid_joinstyle="round", zorder=4)
-            spot, node = path[len(path) // 2], u
-        else:
-            node = v if kind in ("pick", "regrasp") else u
-            spot = poses[node]
-            if kind == "regrasp":
-                block = Rect(spot[:2], params.block_length, params.block_width, spot[2])
-                ax.add_patch(PolygonPatch(block.corners(), facecolor="white", edgecolor=color,
-                                          linewidth=0.9, alpha=0.9, zorder=5))
-                for end in (u, v):
-                    hand, _ = hand_of(poses[end], grasps[end], flips[end])
-                    ax.plot(*hand[0], "o", color=color, markersize=3, zorder=6,
-                            markeredgecolor="white", markeredgewidth=0.5)
-        if edge_id == failing_edge:
-            hand, _ = hand_of(spot, grasps[node], flips[node])
-            ax.plot(*hand[0], "X", color=CRITICAL, markersize=8, zorder=8,
-                    markeredgecolor="white", markeredgewidth=0.8)
+            g = round(float(grasps[u]), 2)
+            ax.plot(path[:, 0], path[:, 1], color=grasp_colors[g], linewidth=1.6,
+                    solid_capstyle="round", solid_joinstyle="round", zorder=4)
+            if edge_id in failing_ids:
+                ax.plot(path[:, 0], path[:, 1], color=CRITICAL, linewidth=1.1,
+                        linestyle=(0, (1.5, 1.2)), zorder=4.5)
+        elif kind == "regrasp":
+            spot = poses[v]
+            block = Rect(spot[:2], params.block_length, params.block_width, spot[2])
+            ax.add_patch(PolygonPatch(block.corners(), facecolor="white", edgecolor=INK_2,
+                                      linewidth=0.7, alpha=0.95, zorder=5))
+            for end in (u, v):
+                g = round(float(grasps[end]), 2)
+                hand, _ = hand_of(poses[end], grasps[end], flips[end])
+                ax.plot(*hand[0], "o", color=grasp_colors[g], markersize=4, zorder=6,
+                        markeredgecolor="white", markeredgewidth=0.6)
+    if failing_vertex is not None:
+        pose = poses[failing_vertex]
+        block = Rect(pose[:2], params.block_length, params.block_width, pose[2])
+        ax.add_patch(PolygonPatch(block.corners(), facecolor="none", edgecolor=CRITICAL,
+                                  linewidth=0.7, linestyle=(0, (2, 1.2)), zorder=6))
+        hand, yaw = hand_of(pose, grasps[failing_vertex], flips[failing_vertex])
+        palm = Rect(hand[0], PALM_ALONG_BLOCK, PALM_ACROSS, pose[2])
+        ax.add_patch(PolygonPatch(palm.corners(), facecolor=CRITICAL, alpha=0.25,
+                                  edgecolor=CRITICAL, linewidth=0.7, zorder=6))
+        ax.plot(*hand[0], "X", color=CRITICAL, markersize=8, zorder=8,
+                markeredgecolor="white", markeredgewidth=0.8)
+        return hand[0]
+
+
+# Found by re-checking the failing grasp pose with Drake's collision checker
+# (CalcRobotClearance): which arm body is in collision, and how deep.
+EXAMPLE_COLLISION = "wrist (iiwa link 6) cuts 12 mm\ninto a 25 cm wall"
 
 
 def figure_6_example(methods):
@@ -154,39 +174,64 @@ def figure_6_example(methods):
     maze = rows[(rows.seed == seed) & (rows.radius == radius) & (rows.tall_fraction == fraction)]
     maze = maze.set_index("method")
 
-    corners = np.vstack([np.asarray(c) for c in layout.walls.values()])
-    reach = REACH_OUTER + 0.02
-    lo = np.minimum(corners.min(axis=0), -reach) - 0.02
-    hi = np.maximum(corners.max(axis=0), reach) + 0.02
+    plans = {m: list(example["plans"][m]) for m in ("baseline", "reference")}
+    offsets = []                      # grasp offsets in the order the plans use them
+    for ids in plans.values():
+        for i in ids:
+            if example["edge_kind"][i] == "carry":
+                g = round(float(example["vertex_grasp"][example["edge_u"][i]]), 2)
+                if g not in offsets:
+                    offsets.append(g)
+    grasp_colors = dict(zip(offsets, [GEOMETRIC, REACH, NEARBY, RANDOM]))
 
-    fig, axes = plt.subplots(1, 2, figsize=(PAGE, 3.35))
-    for ax, (method, color) in zip(axes, [("baseline", GEOMETRIC), ("reference", NEARBY)]):
-        draw_maze(ax, layout)
-        plan_ids = example["plans"][method]
-        failing = next((i for i in plan_ids if not example["edge_ok"][i]), None)
-        draw_plan(ax, example, plan_ids, layout.params, color, failing)
+    corners = np.vstack([np.asarray(c) for c in layout.walls.values()])
+    lo, hi = corners.min(axis=0) - 0.03, corners.max(axis=0) + 0.03
+
+    fig, axes = plt.subplots(1, 2, figsize=(PAGE, 3.1))
+    for ax, method in zip(axes, ("baseline", "reference")):
+        draw_maze(ax, layout, reach_circles=False)
+        ids = plans[method]
+        failing = [i for i in ids if not example["edge_ok"][i]]
+        bad_vertex = None
+        for i in failing:              # the first grasp pose that is itself in collision
+            for key, ok in zip([example["unit_keys"][u] for u in example["edge_units"][i]],
+                               [example["unit_ok"][u] for u in example["edge_units"][i]]):
+                if key[0] == "vertex" and not ok and bad_vertex is None:
+                    bad_vertex = key[1]
+        where = draw_plan(ax, example, ids, layout.params, grasp_colors, failing, bad_vertex)
         ax.set_xlim(lo[0], hi[0])
         ax.set_ylim(lo[1], hi[1])
+        used = []
+        for i in ids:
+            if example["edge_kind"][i] == "carry":
+                g = round(float(example["vertex_grasp"][example["edge_u"][i]]), 2)
+                if not used or used[-1] != g:
+                    used.append(g)
+        sequence = r" $\rightarrow$ ".join(f"{100 * g:.0f}" for g in used)
         n = int(maze.loc[method].regrasps)
-        s = "s" if n != 1 else ""
         if method == "baseline":
-            ax.set_title(f"(a) Plain Dijkstra: {n} regrasp{s}, fails on the arm")
+            ax.set_title(f"(a) Plain Dijkstra: grasp {sequence} cm, {n} regrasp. Fails.")
+            ax.annotate(EXAMPLE_COLLISION, where, xytext=(-0.43, 0.15),
+                        fontsize=7, color=CRITICAL, ha="left", va="center",
+                        arrowprops=dict(arrowstyle="-", color=CRITICAL, linewidth=0.6,
+                                        shrinkA=0, shrinkB=4))
         else:
-            ax.set_title(f"(b) Best plan after checking every edge: {n} regrasp{s}, works")
-    key = [Line2D([], [], color=LOW_WALL, linewidth=4, label="15 cm wall"),
-           Line2D([], [], color=TALL_WALL, linewidth=4, label="25 cm wall"),
-           Line2D([], [], color=BLOCK, linewidth=4, label="block at start"),
-           Line2D([], [], color=BLOCK, linewidth=0.9, linestyle=(0, (2.5, 1.5)), label="goal"),
-           Line2D([], [], color=MUTED, linewidth=0.6, linestyle=(0, (2, 2)), label="reach limits"),
-           Line2D([], [], marker="X", color=CRITICAL, linestyle="none", markersize=6,
-                  markeredgecolor="white", label="first failing step")]
-    fig.legend(handles=key, loc="lower center", ncol=6, bbox_to_anchor=(0.5, -0.01),
-               columnspacing=1.4)
-    fig.tight_layout(rect=(0, 0.06, 1, 1), w_pad=0.5)
+            ax.set_title(f"(b) Best checked plan: grasp {sequence} cm, {n} regrasps. Works.")
+    key = [Line2D([], [], color=grasp_colors[g], linewidth=2, label=f"{100 * g:.0f} cm grasp")
+           for g in offsets]
+    key += [Line2D([], [], color=CRITICAL, linewidth=0.8, linestyle=(0, (2, 1.2)),
+                   label="edges that fail"),
+            Line2D([], [], marker="X", color=CRITICAL, linestyle="none", markersize=6,
+                   markeredgecolor="white", label="colliding grasp pose"),
+            Line2D([], [], color=LOW_WALL, linewidth=4, label="15 cm wall"),
+            Line2D([], [], color=TALL_WALL, linewidth=4, label="25 cm wall"),
+            Line2D([], [], color=BLOCK, linewidth=4, label="start"),
+            Line2D([], [], color=BLOCK, linewidth=0.9, linestyle=(0, (2.5, 1.5)), label="goal")]
+    fig.legend(handles=key, loc="lower center", ncol=len(key), bbox_to_anchor=(0.5, -0.01),
+               columnspacing=1.1, handlelength=1.6)
+    fig.tight_layout(rect=(0, 0.07, 1, 1), w_pad=0.5)
     save(fig, "fig6_perwall_example")
-    return dict(fraction=fraction, radius=radius, seed=seed,
-                base_regrasps=int(maze.loc["baseline"].regrasps),
-                ref_regrasps=int(maze.loc["reference"].regrasps))
+    return dict(fraction=fraction, radius=radius, seed=seed, grasps=offsets)
 
 
 # ======================================================================
@@ -326,32 +371,37 @@ def figure_8_checking(alt):
 # ======================================================================
 
 def figure_9_risk_weight(lazy_orig, lazy_hard):
-    fig, axes = plt.subplots(1, 3, figsize=(PAGE, 2.2))
-    sets = [(lazy_orig, "-", "white", "original"), (lazy_hard, (0, (3, 1.5)), None, "hard")]
-    measures = [("first_plan_works", 100, "first plan works (%)", "(a) First plan passes every check"),
-                ("plans", 1, "plans tried", "(b) Plans tried before one works"),
-                ("cost_ratio", 1, "cost / best plan's cost", "(c) Cost of the returned plan")]
-    for ax, (col, scale, ylabel, title) in zip(axes, measures):
-        for df, style, face, name in sets:
-            df = df[df.solvable.astype(bool) & (df.order == "riskiest first")].copy()
-            df["cost_ratio"] = df.plan_cost / df.best_cost
-            df["first_plan_works"] = df.first_plan_works.astype(float)
-            for predictor, color, label in [("wall", GEOMETRIC, "geometric"), ("reach", REACH, "reach table")]:
-                g = df[df.predictor == predictor].groupby("lambda")[col].mean() * scale
-                ax.plot(g.index, g.values, linestyle=style, marker="o", color=color, markersize=3.2,
-                        markerfacecolor=face or color, markeredgecolor=color, markeredgewidth=0.8,
-                        label=f"{label}, {name} mazes")
-        ax.set_xscale("symlog", linthresh=0.05, linscale=0.4)
-        ax.set_xticks([0, 0.1, 0.5, 1, 2, 4, 8], ["0", "0.1", "0.5", "1", "2", "4", "8"])
-        ax.minorticks_off()
-        ax.set_xlabel(r"risk weight $\lambda$")
-        ax.set_ylabel(ylabel)
+    """The trade-off risk weighting makes inside lazy Dijkstra: checking paid
+    against extra regrasps in the returned plan, one point per lambda."""
+    fig, axes = plt.subplots(1, 2, figsize=(PAGE, 2.6))
+    labels_at = {0.0, 0.5, 1.0, 2.0, 4.0, 8.0}
+    for ax, (df, title) in zip(axes, [(lazy_orig, "(a) Original mazes (52 held out)"),
+                                      (lazy_hard, "(b) Hard mazes (144, predictor not refitted)")]):
+        df = df[df.solvable.astype(bool) & (df.order == "riskiest first")].copy()
+        df["extra"] = df.regrasps - df.best_regrasps
+        for predictor, color, marker, name in [("reach", REACH, "s", "reach table"),
+                                               ("wall", GEOMETRIC, "o", "geometric")]:
+            g = df[df.predictor == predictor].groupby("lambda").agg(
+                ik=("fraction_of_full_check_ik", "mean"), extra=("extra", "mean"),
+                first=("first_plan_works", "mean"))
+            ax.plot(100 * g.ik, g.extra, "-", marker=marker, color=color, markersize=4,
+                    markeredgecolor="white", markeredgewidth=0.5, label=name, zorder=3)
+            if predictor == "reach":
+                ax.annotate(r"reach table, all $\lambda$", (100 * g.ik.min(), g.extra.max()),
+                            xytext=(-4, 6), textcoords="offset points", fontsize=6.5,
+                            color=INK_2, ha="right")
+            if predictor == "wall":
+                for lam, r in g.iterrows():
+                    if lam in labels_at:
+                        ax.annotate(rf"$\lambda$={lam:g}", (100 * r.ik, r.extra), xytext=(4, 2),
+                                    textcoords="offset points", fontsize=6.5, color=INK_2)
+        ax.set_xlabel("checking paid (% of the IK solves for a full check)")
+        ax.set_ylabel("extra regrasps vs. best plan")
         ax.set_title(title)
-        tidy(ax)
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.02),
-               columnspacing=1.6, handlelength=2.6)
-    fig.tight_layout(rect=(0, 0.1, 1, 1), w_pad=1.2)
+        ax.set_ylim(bottom=-0.1)
+        tidy(ax, "both")
+    axes[0].legend(loc="upper right")
+    fig.tight_layout(w_pad=2)
     save(fig, "fig9_perwall_risk_weight")
 
 

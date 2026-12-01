@@ -242,7 +242,7 @@ Failure rate and checking cost pull against each other: a method that checks not
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig6_perwall_example.pdf}
-\caption{One held-out maze (tall fraction 0.5, radius 0.5\,m, seed 24). Lines: the block's path while carried. Outlines: where the block is set down to regrasp. Dots: hand positions. (a) Plain Dijkstra's plan uses one regrasp and fails: the arm or the block hits a wall while carrying the block into the goal pocket ($\times$). (b) The best plan after checking every edge regrasps twice and works.}
+\caption{One held-out maze (tall fraction 0.5, radius 0.5\,m, seed 24). The block's path while carried is colored by the grasp in use (offset of the hand from the block's center); outlines mark where the block is set down to regrasp, with a dot for the hand of each grasp. (a) Plain Dijkstra's plan regrasps once, from a 12 to a 10\,cm grasp, and carries the block into the goal pocket with the 10\,cm grasp. Its last three edges fail (red dashes). At the pocket's entrance the grasp pose itself is in collision ($\times$, palm footprint shaded): re-checking it with Drake's collision checker shows the wrist (iiwa link 6, about 30\,cm above the floor) 12\,mm inside the top of a 25\,cm wall. (b) The best plan after checking every edge regrasps a second time, to a 4\,cm grasp, before entering the pocket; at its grasp poses in the pocket the wrist clears the walls by about 26\,mm.}
 \label{fig:example}
 \end{figure*}
 
@@ -383,7 +383,7 @@ Table~\ref{tab:main} and Fig.~\ref{fig:main} give the main result.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig9_perwall_risk_weight.pdf}
-\caption{Lazy Dijkstra with risk-weighted edge costs, checking each plan's riskiest edge first, as the risk weight $\lambda$ grows. Solid: the 52 held-out original mazes. Dashed: the 144 hard mazes, scored with the predictor fitted on the original mazes. (a) Share of mazes where the first plan passes every check, which is also the success rate of risk-weighted Dijkstra with no checks. (b) Plans tried before one passes. (c) The returned plan's cost relative to the best plan. Lazy Dijkstra finds a working plan in every maze at every $\lambda$.}
+\caption{What risk weighting trades inside lazy Dijkstra. Each point is one risk weight $\lambda$, with each plan's riskiest edge checked first: the checking paid before a plan passes (share of the IK solves needed to check every edge) against the regrasps the returned plan uses beyond the best plan's. Lower left is better. (a) The 52 held-out original mazes. (b) The 144 hard mazes, scored with the predictor fitted on the original mazes. With geometric costs, $\lambda \le 1$ lowers checking for at most a few tenths of a regrasp; larger $\lambda$ saves little more checking and adds regrasps. Reach-table costs change almost nothing at any $\lambda$. Lazy Dijkstra finds a working plan in every maze at every $\lambda$.}
 \label{fig:lambda}
 \end{figure*}
 
