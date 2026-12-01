@@ -383,7 +383,7 @@ Table~\ref{tab:main} and Fig.~\ref{fig:main} give the main result.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig9_perwall_risk_weight.pdf}
-\caption{What risk weighting trades inside lazy Dijkstra. Each point is one risk weight $\lambda$, with each plan's riskiest edge checked first: the checking paid before a plan passes (share of the IK solves needed to check every edge) against the regrasps the returned plan uses beyond the best plan's. Lower left is better. (a) The 52 held-out original mazes. (b) The 144 hard mazes, scored with the predictor fitted on the original mazes. With geometric costs, $\lambda \le 1$ lowers checking for at most a few tenths of a regrasp; larger $\lambda$ saves little more checking and adds regrasps. Reach-table costs change almost nothing at any $\lambda$. Lazy Dijkstra finds a working plan in every maze at every $\lambda$.}
+\caption{What risk weighting trades inside lazy Dijkstra, with edge costs weighted by the geometric predictor. Each point is one risk weight $\lambda$, with each plan's riskiest edge checked first: the checking paid before a plan passes (share of the IK solves needed to check every edge) against the regrasps the returned plan uses beyond the best plan's. Lower left is better. (a) The 52 held-out original mazes. (b) The 144 hard mazes, scored with the predictor fitted on the original mazes. $\lambda \le 1$ lowers checking for at most a few tenths of a regrasp; larger $\lambda$ saves little more checking and adds regrasps. Lazy Dijkstra finds a working plan in every maze at every $\lambda$.}
 \label{fig:lambda}
 \end{figure*}
 

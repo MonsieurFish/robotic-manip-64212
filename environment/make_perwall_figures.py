@@ -379,17 +379,12 @@ def figure_9_risk_weight(lazy_orig, lazy_hard):
                                       (lazy_hard, "(b) Hard mazes (144, predictor not refitted)")]):
         df = df[df.solvable.astype(bool) & (df.order == "riskiest first")].copy()
         df["extra"] = df.regrasps - df.best_regrasps
-        for predictor, color, marker, name in [("reach", REACH, "s", "reach table"),
-                                               ("wall", GEOMETRIC, "o", "geometric")]:
+        for predictor, color, marker, name in [("wall", GEOMETRIC, "o", "geometric")]:
             g = df[df.predictor == predictor].groupby("lambda").agg(
                 ik=("fraction_of_full_check_ik", "mean"), extra=("extra", "mean"),
                 first=("first_plan_works", "mean"))
             ax.plot(100 * g.ik, g.extra, "-", marker=marker, color=color, markersize=4,
                     markeredgecolor="white", markeredgewidth=0.5, label=name, zorder=3)
-            if predictor == "reach":
-                ax.annotate(r"reach table, all $\lambda$", (100 * g.ik.min(), g.extra.max()),
-                            xytext=(-4, 6), textcoords="offset points", fontsize=6.5,
-                            color=INK_2, ha="right")
             if predictor == "wall":
                 for lam, r in g.iterrows():
                     if lam in labels_at:
@@ -400,7 +395,6 @@ def figure_9_risk_weight(lazy_orig, lazy_hard):
         ax.set_title(title)
         ax.set_ylim(bottom=-0.1)
         tidy(ax, "both")
-    axes[0].legend(loc="upper right")
     fig.tight_layout(w_pad=2)
     save(fig, "fig9_perwall_risk_weight")
 
