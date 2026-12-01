@@ -287,7 +287,7 @@ During inference, we take the arm pose and snap it to the closest arm pose found
 \subsection{Planners}
 \subsubsection{Baseline} plain Dijkstra, no checks.\\
 
-\subsubsection{Alternate 1, Check First} This planning approach checks a fixed fraction of the graph and deletes nodes according to three different methods. The first method uses the wall predictor to identify the riskiest edges in the graph. It deletes edges above a risk threshold and graph search is completed again. The second method randomly deletes edges to see if the wall predictor helps. The third only checks regrasp edges, based on the intuition that failures occur during regrasps since the arm must grab the block at a new fixed pose, which may lead to arm collisions that did not happen during a continuous carry motion. These methods prevent a full check of the graph and probe whether checking a fixed fraction of the graph can resolve baseline failures.
+\subsubsection{Alternate 1, Check First} This planning approach checks a fixed fraction of the graph and deletes nodes according to three different methods. The first method uses the wall predictor to identify the riskiest edges in the graph. It checks edges above a risk threshold, deleting those that fail, and graph search is completed again. The second method randomly deletes edges to see if the wall predictor helps. The third only checks regrasp edges, based on the intuition that failures occur during regrasps since the arm must grab the block at a new fixed pose, which may lead to arm collisions that did not happen during a continuous carry motion. These methods prevent a full check of the graph and probe whether checking a fixed fraction of the graph can resolve baseline failures.
 
 The first two use budgets of 2, 5, 10, 25 and 50\% of the graph's edges.
 \subsubsection{Alternate 2, risk-weighted Dijkstra} [Jinjou TODO] each edge's cost becomes $c + \lambda(-\ln p)$. Summing $-\ln p$ along a path is $-\ln$ of the product of the edges' $p$, the predicted chance the whole plan works, so $\lambda$ trades regrasps against predicted risk. We sweep $\lambda \in \{0.1, 0.25, 0.5, 1, 2, 4, 8\}$ regrasps per unit of $-\ln p$. No checks.
@@ -340,8 +340,9 @@ Check everything (reference) & -- & 0.0 & -- & 2.50 & 100 & 100 & 91.0 \\
 \section{Experiments}
 \label{sec:experiments}
 \statusdone{\texttt{run\_regrasp\_experiment.py} and \texttt{make\_regrasp\_figures.py}, Nov 27.}
-[Hailey - TODO]
-We drew 120 random rings: radius uniform in 0.45--0.80\,m with $\pm4$\,cm per corner, 3--5 bays of 22--32\,cm, pocket ends at $\pm125$--$150^\circ$, roofs of 0--22\,cm over each pocket, and 0--2 gates of 4--10\,cm. Draws whose corridors overlap (3) or where the block alone cannot get through a bay (16) were skipped, leaving 101 mazes: 27 without gates, 37 with one and 37 with two. For every maze we built the cheap graph, checked every edge with the arm, and ran every method. Graphs had 2,113 vertices and 7,113 edges on average (2,078 to 12,854). Building one took 5.5\,s; checking every edge took 89\,s and 36,563 IK solves on one core (2.5 core-hours for all mazes). The cheap graph had a plan in 100 of the 101 mazes (in one, a 22\,cm goal roof leaves no room for any of our grasps); the arm could carry out some plan in 94, and failure rates below are over those 94. Intervals are 95\% bootstrap intervals over mazes.
+We sample mazes by drawing $180$ combinations of mazes with tall fraction in $\{0.25, 0.50\}$ and ring radius in $\{0.5, 0.6, 0.7\}$, across $30$ different seeds $0-29$. Sixteen mazes are invalid due to the ring self-intersecting or a geometry where it is impossible for a block to pass. This leaves $164$ valid mazes, which we construct 2D regrasp maps on and run the ground-truth check on every edge ($168$ seconds per maze on one core, or $7.7$ core hours in total). Following the ground-truth check, $149$ were solvable, which we use as the set of mazes for our planning methods.\\
+
+We run each planner on the $149$ solvable mazes and record how many successful paths each planner finds, as well as what fraction of the ground truth check is completed to achieve that successful path. For the geometric predictor, we use a training set of $108$ mazes with seeds $0-19$, and evaluate on the remaining $56$ held out mazes, with seeds $20-29$. Because the split is by seed, this ensures that every test maze is a shape the predictor was not trained on.  
 
 % =====================================================================
 \section{Results}
@@ -351,25 +352,23 @@ We drew 120 random rings: radius uniform in 0.45--0.80\,m with $\pm4$\,cm per co
 \label{sec:res-wrong}
 \statusdone{Nov 27 run.}
 [Raymond - TODO]
-Of 718,381 edges across all graphs, 3.1\% fail on the arm: 3.6\% of regrasp edges, 2.5\% of carries, 0.7\% of picks and 0.5\% of places (Fig.~\ref{fig:wrong}). Every maze had at least one failing edge. How wrong the graph is depends on the ring's size. In rings of radius 0.45--0.50\,m, 18.7\% of edges fail, because the corridors pass inside the arm's inner reach limit. Between 0.55 and 0.70\,m it is under 1\%. At 0.75--0.80\,m it is 6.6\%, because bays and corners stick out past the outer limit.
-
-Most failures are reach failures. In 74\% of failing edges the arm cannot reach a spot at all, and in another 6\% IK fails partway through a carry or while rising after letting go. The rest are collisions of the arm or block with the maze (16\%) and motions the arm cannot follow (4\%: a joint jump, or an elbow position it cannot swing back from). The reach table predicts the reach failures almost perfectly: of the edges it calls in reach ($p>0.99$), 99.4\% pass; of those it calls out of reach ($p<0.01$), none do; edges near the edge of reach pass 76\% of the time. It cannot see the collisions or the motion failures.
 
 
+\subsection{Predictor Quality}
 
 \subsection{Does checking or risk-weighting help?}
 \label{sec:res-main}
-\statusdone{Nov 27 run.}
+
 
 Table~\ref{tab:main} and Fig.~\ref{fig:main} give the main result.
 
-\paragraph{Baseline.} [Jinjou - TODO] Plain Dijkstra's plan fails on the arm in 19.1\% of mazes (18 of 94). Fourteen of the 18 are reach failures. The reach table would have flagged most of them: the median failing plan has a predicted success of 0.07, and 78\% are below 0.5. Fig.~\ref{fig:example} shows one: the cheapest plan carries the block through a bay that lies beyond the arm's outer reach.
+\paragraph{Baseline.} [Jinjou - TODO]
 
-\paragraph{Alternate 1, check first.} [Hailey - TODO] Checking the riskiest edges first works; checking edges at random does not. Checking the riskiest 10\% of edges cuts failures to 9.6\%, and the riskiest 25\% to 5.3\%, at 32\% of the IK cost of checking everything; checking 50\% gains nothing more. Random checks leave the failure rate unchanged up to 10\% of edges and reach only 12.8\% after checking half of them (70\% of the full cost). Checking only the regrasp steps (every pick, place and regrasp, half the full cost) leaves 14.9\% failing. All of those failures are in carries: the regrasp spots are fine, but the stretches between them pass where the arm cannot follow.
+\paragraph{Alternate 1, check first.} 
 
-\paragraph{Alternate 2, risk-weighted Dijkstra.} [Jinjou - TODO] Weighting edges by predicted risk lowers failures with no checks at all, down to 3.2\% (3 of 94) at $\lambda=1$, with 0.04 extra regrasps per working plan compared with the best plan. It fixes 16 of the baseline's 18 failures and introduces one new one. All three of its failures had predicted success of 0.66 or more: a collision while carrying, a collision while rising after a release, and one IK failure mid-carry, none of which the table models.
+\paragraph{Alternate 2, risk-weighted Dijkstra.} [Jinjou - TODO]
 
-\paragraph{Lazy Dijkstra.} [Hailey - TODO] Lazy Dijkstra only ever returns a plan whose every edge has been checked, so it never fails. It finds the same plans as checking everything (2.50 regrasps on average). It checked a median of 63 edges per maze (at most 209) and spent 571 IK solves, 1.6\% of the cost of checking everything: about 1.5\,s per maze instead of 91\,s. Checking each candidate plan's riskiest edges first lowers this to 494 IK solves (1.4\%, 1.3\,s).
+\paragraph{Lazy Dijkstra.} [Hailey - TODO]
 
 
 
@@ -382,12 +381,11 @@ Table~\ref{tab:main} and Fig.~\ref{fig:main} give the main result.
 
 \subsection{The cost of being careful}
 \label{sec:res-cost}
-\statusdone{Nov 27 run.}
 
-Risk-weighting has a sweet spot (Fig.~\ref{fig:lambda}). As $\lambda$ grows from 0.1 to 8, plans use more regrasps (2.44 to 2.86 on average), and failures fall from 13.8\% to 3.2\% at $\lambda=1$, then rise again to 8.5\% at $\lambda=4$ and 8. Five mazes that work at $\lambda=1$ fail at $\lambda=8$. At large $\lambda$ the planner avoids every edge near the edge of reach, though three quarters of those would pass, and pays with extra regrasps and detours. Those new steps fail for reasons the table cannot see: five of the eight failures at $\lambda=8$ had a predicted success above 0.9.
 
-By ring size (Fig.~\ref{fig:radius}), plain Dijkstra fails in all three rings smaller than 0.50\,m and in 37\% of rings of 0.75--0.80\,m. It never fails between 0.50 and 0.60\,m. Risk-weighting and lazy checking hold failures down at both ends.
 
+\subsection{Harder Mazes}
+\label{sec:harder-mazes}
 
 
 \begin{figure}[t]
