@@ -355,20 +355,20 @@ The map also underestimates the number of regrasps needed. Its cheapest plans us
 
 \begin{table}[t]
 \centering
-\caption{How well each predictor ranks failing edges above passing ones, on held-out mazes (seeds 20--29): area under the ROC curve, with 95\% bootstrap intervals over mazes. Full grasps: the same mazes with every grasp offset in the map.}
+\caption{How well each predictor ranks failing edges above passing ones, on held-out mazes (seeds 20--29): area under the ROC curve, with 95\% bootstrap intervals over mazes.}
 \label{tab:auc}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lcc@{}}
+\begin{tabular}{@{}lc@{}}
 \toprule
- & Per-wall mazes & Full grasps \\
+ & AUC \\
 \midrule
-Held-out edges & 350{,}688 & 1{,}450{,}886 \\
-Edges that fail (\%) & 6.6 & 14.0 \\
+Held-out edges & 350{,}688 \\
+Edges that fail (\%) & 6.6 \\
 \midrule
-Reach table & 0.57 [0.54, 0.61] & 0.63 [0.61, 0.67] \\
-Nearby-wall heuristic & 0.78 [0.74, 0.82] & 0.78 [0.75, 0.81] \\
-Geometric predictor & \textbf{0.94} [0.94, 0.95] & \textbf{0.93} [0.92, 0.93] \\
+Reach table & 0.57 [0.54, 0.61] \\
+Nearby-wall heuristic & 0.78 [0.74, 0.82] \\
+Geometric predictor & \textbf{0.94} [0.94, 0.95] \\
 \bottomrule
 \end{tabular}
 \end{table}
