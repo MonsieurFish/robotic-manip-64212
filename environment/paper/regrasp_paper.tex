@@ -92,7 +92,7 @@ Massachusetts Institute of Technology, Cambridge, MA, USA%
 
 % =====================================================================
 \begin{abstract}
-[Hailey - TODO]
+Carrying a long object through narrow corridors often requires regrasping, and a regrasp map built from 2D footprints of the object and gripper is a cheap way to plan such motions. We study whether this map remains useful when a 7-DoF arm must execute its plans among walls of varying height. On 164 ring mazes around a KUKA iiwa, only 5.4\% of the map's edges fail ground-truth inverse kinematics and collision checks. Yet the shortest plan fails on the arm in 77\% of the solvable mazes, because a plan works only if every one of its edges does. Most failures are the arm or block colliding with a tall wall at a grasp pose, a constraint the 2D map cannot see; reach accounts for only 13\%, and checking only regrasp edges does no better than checking edges at random. A geometric predictor that places precomputed arm shapes against the walls ranks failing edges far better than a reach table (AUC 0.94 vs.\ 0.57), but it cannot replace checks: weighting edge costs by predicted risk still leaves 48\% of plans failing, and checking the riskiest quarter of edges before planning leaves 8\% failing at a third of the cost of a full check. Lazy Dijkstra, which checks only edges on candidate plans, returns no infeasible plans, using 3.4\% of a full check, or 2.1\% when the predictor orders the checks. It finds a working plan in all 144 harder mazes. A cheap 2D map is thus a sound basis for arm-level regrasp planning, provided its plans are checked lazily.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -417,7 +417,7 @@ Reach table & 1 & 19.2 & 12.25 & 3.29 & 1.011 & & 1.4 & 29.11 & 6.05 & 1.003 \\
 \section{Discussion and Limitations}
 \paragraph{Discussion}
 \label{sec:discussion}
-Our experits and results reveal the following findings:
+Our experiments and results reveal the following findings:
 
 \emph{A mostly correct map does not give mostly correct plans.} Only 5\% of the 2D map's edges fail, yet plain Dijkstra's plan fails in 77\% of the
 solvable mazes. We first suspected that the high rate of failures was due to Dijkstra choosing riskier paths in order to minimize regrasps. However, edges on its plans fail at the same rate as edges overall (4.9\% vs.\ 5.0\%). Instead, the length of regrasp plans to complete a maze, at an average of 57 edges, caused the large fraction of failures. With so many edges chained in a single plan, and with failing edges clustered near bends in the maze, the probability of a failing plan compounded.
