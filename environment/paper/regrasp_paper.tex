@@ -287,7 +287,7 @@ The first two use budgets of 2, 5, 10, 25 and 50\% of the graph's edges.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig8_perwall_checking.pdf}
-\caption{Check first versus lazy Dijkstra on the 52 held-out mazes. Each check-first curve is one ranking of which edges to check, over budgets of 2, 5, 10, 25 and 50\% of the edges; the horizontal axis is the IK solves paid, as a share of those needed to check every edge (log scale). The oracle ranks edges by their ground truth. Lazy Dijkstra never fails, at 3.4\% (path order) and 2.1\% (geometric order) of the full check.}
+\caption{Check first versus lazy Dijkstra on the 52 held-out mazes. Each check-first curve is one ranking of which edges to check, over budgets of 2, 5, 10, 25 and 50\% of the edges; the horizontal axis is the IK solves paid, as a share of those needed to check every edge (log scale). The oracle ranks edges by their ground truth. Checking only the regrasp edges (diamond) costs 64\% of the full check and still fails in 65\% of mazes, no better than checking random edges: carries fail as often as regrasps. Lazy Dijkstra never fails, at 3.4\% (path order) and 2.1\% (geometric order) of the full check.}
 \label{fig:main}
 \end{figure}
 

@@ -327,7 +327,7 @@ def figure_7_how_wrong(mazes, edges, methods):
 # Figure 8: check first vs lazy, held-out mazes
 # ======================================================================
 
-def figure_8_checking(alt):
+def figure_8_checking(alt, methods):
     test = alt[alt.solvable.astype(bool)]
     fig, ax = plt.subplots(figsize=(COLUMN, 2.9))
     plain = 100 * (1 - test[test.method == "baseline"].works.astype(float).mean())
@@ -347,6 +347,14 @@ def figure_8_checking(alt):
                                       works=("works", "mean")).sort_index()
     ax.plot(100 * g.ik, 100 * (1 - g.works), linestyle=(0, (1, 1.5)), color=INK_2, linewidth=1.1,
             label="check first: oracle")
+    # Check first, regrasp edges only: one point (its budget is set by the
+    # number of regrasp edges, not chosen). Same held-out mazes, same IK measure.
+    regrasp_only = held_out(methods)
+    regrasp_only = regrasp_only[regrasp_only.method == "check regrasp steps"]
+    ax.plot(100 * regrasp_only.fraction_of_full_check_ik.mean(),
+            100 * (1 - regrasp_only.works.astype(float).mean()), "D", color=INK_2,
+            markersize=5, markeredgecolor="white", markeredgewidth=0.5, linestyle="none",
+            label="check first: regrasp edges only")
     for predictor, marker, label in [("", "P", "lazy: path order"), ("wall", "*", "lazy: geometric order")]:
         rows = test[(test.method == "lazy") & (test.predictor.fillna("") == predictor)]
         ax.plot(100 * rows.fraction_of_full_check_ik.mean(), 0, marker, color=LAZY,
@@ -482,7 +490,7 @@ def main():
 
     print("fig6 maze:", figure_6_example(methods))
     print("fig7 causes (%):", figure_7_how_wrong(mazes, edges, methods).round(1).to_dict())
-    figure_8_checking(alt)
+    figure_8_checking(alt, methods)
     figure_9_risk_weight(lazy_orig, lazy_hard)
     print("fig10 AUC, edges, % failing:", figure_10_predictor())
 
