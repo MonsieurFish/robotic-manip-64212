@@ -186,7 +186,7 @@ We complete reference Drake IK and collision checks for the regrasp map using an
 
 \item{\textbf{Transit Check}}: We check whether an arm can move between two grasps. This transit first attempts a straight-line interpolation between the a "hover pose", which is a pose $10$ cm above the starting and ending joint angles specified by the vertex IK. If that leads to a collision, it tries an alternate path where the arm is lifted $15$ cm above the "hover pose" and linearly interpolates between the two lifted poses.
 
-\item{\textbf{Carry Check}}: This represents a carry of the block without any regrasp. This is completed by taking the stored path from the regrasp map from one vertex to another and creating finer waypoints by interpolating such that poses are within $2$ cm and $4$ degrees of yaw between each other. Then, IK is completed for each waypoints from the previous waypoint, along with collision checks. The trajectory also fails if between waypoints, any joint angle changes by more than $3^\circ$ to prevent unsmooth motion. Finally, since the finer waypoints may not lead to the exact final pose specified by the end vertex, the arm uses its additional degree of freedom to attempt to reach the end specified pose.
+\item{\textbf{Carry Check}}: This represents a carry of the block without any regrasp. This is completed by taking the stored path from the regrasp map from one vertex to another and creating finer waypoints by interpolating such that poses are within $2$ cm and $4$ degrees of yaw between each other. Then, IK is completed for each waypoints from the previous waypoint, along with collision checks. The trajectory also fails if between waypoints, any joint angle changes by more than $0.3$ rad to prevent unsmooth motion. Finally, since the finer waypoints may not lead to the exact final pose specified by the end vertex, the arm uses its additional degree of freedom to attempt to reach the end specified pose.
 \end{enumerate}
 For regrasp edges, the vertex, release, and transit checks are used, while for a carry edge, only the carry check is used.
 
@@ -221,7 +221,7 @@ The reach predictor checks whether the iiwa's gripper is actually able to reach 
 
 \subsubsection{Geometric Predictor}
 
-The geometric predictor combines geometric signals from both the reach predictor and a wall predictor, which leverages knowledge of the height of maze walls. The wall predictor begins with a wall table, which uses IK to precompute a point cloud for the arm geometry for a grid of poses of the robot arm. This table is indexed by (distance from base)  ×  (hand yaw relative to radial line)  ×  (level), where level is $4$ discrete heights from the floor. For each index, we use IK to find $3$ robot poses that achieve the desired properties. We then store the point clouds of these three poses for downstream collision checks.
+The geometric predictor combines geometric signals from both the reach predictor and a wall predictor, which leverages knowledge of the height of maze walls. The wall predictor begins with a wall table, which uses IK to precompute a point cloud for the arm geometry for a grid of poses of the robot arm. This table is indexed by (distance from base)  ×  (hand yaw relative to radial line)  ×  (level), where level is $7$ discrete heights from the floor. For each index, we use IK to find $3$ robot poses that achieve the desired properties. We then store the point clouds of these three poses for downstream collision checks.
 
 The wall predictor is then a simple logistic regression that predicts the probability a given edge will fail. It is trained using the following features:
 \begin{enumerate}
@@ -266,6 +266,13 @@ We sample mazes by drawing $180$ combinations of mazes with tall fraction in $\{
 
 We run each planner on the $149$ solvable mazes and record how many successful paths each planner finds, as well as what fraction of the reference check is completed to achieve that successful path. For the geometric predictor, we use a training set of $108$ mazes with seeds $0-19$, and evaluate on the remaining $56$ held out mazes, with seeds $20-29$. Because the split is by seed, this ensures that every test maze is a shape the predictor was not trained on.  
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig8_perwall_checking.pdf}
+\caption{Check first versus lazy Dijkstra on the 52 held-out mazes. Each check-first curve is one ranking of which edges to check, over budgets of 2, 5, 10, 25 and 50\% of the edges; the horizontal axis is the IK solves paid, as a share of those needed to check every edge (log scale). The oracle ranks edges by their reference checks. Checking only the regrasp edges (diamond) costs 64\% of the full check and still fails in 65\% of mazes, no better than checking random edges: carries fail as often as regrasps. Lazy Dijkstra never fails, at 3.4\% (path order) and 2.1\% (geometric order) of the full check.}
+\label{fig:main}
+\end{figure}
+
 % =====================================================================
 \section{Results}
 \label{sec:results}
@@ -300,13 +307,6 @@ To measure the quality of our predictors, we use AUC using the reference checks 
     
 \subsection{Does checking or risk-weighting help?}
 \label{sec:res-main}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig8_perwall_checking.pdf}
-\caption{Check first versus lazy Dijkstra on the 52 held-out mazes. Each check-first curve is one ranking of which edges to check, over budgets of 2, 5, 10, 25 and 50\% of the edges; the horizontal axis is the IK solves paid, as a share of those needed to check every edge (log scale). The oracle ranks edges by their reference checks. Checking only the regrasp edges (diamond) costs 64\% of the full check and still fails in 65\% of mazes, no better than checking random edges: carries fail as often as regrasps. Lazy Dijkstra never fails, at 3.4\% (path order) and 2.1\% (geometric order) of the full check.}
-\label{fig:main}
-\end{figure}
 
 \begin{table*}[t]
 \centering
