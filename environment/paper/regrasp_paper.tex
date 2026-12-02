@@ -112,7 +112,7 @@ In theory, any graph can be verified exactly by simply testing every edge in a s
 To this end, we investigate how search of the 2D map can be modified to produce collision-free manipulation with the following baseline and alternates:
 \begin{enumerate}
   \item \textbf{Baseline:} Ignore arm kinematic checks and apply Dijkstra on the unedited cheap graph.
-  \item \textbf{Alternate 1, Check Fixed Fraction:} Check a fixed fraction of edges, selected using a few different methods (elaborated on in Section \ref{sec:methods}), then applying Dijkstra.
+  \item \textbf{Alternate 1, Check First:} Check a fixed fraction of edges, selected using a few different methods (elaborated on in Section \ref{sec:methods}), then applying Dijkstra.
   \item \textbf{Alternate 2, Geometric Predictor:} Create a geometric predictor of whether kinematics will fail using a fixed number of samples, and reweight the edges of the graph to prefer safer trajectories before applying Dijkstra. 
   \item \textbf{Alternate 3, Lazy Dijkstra:} Complete kinematic checks only on a chosen path and replan when checks fail.
 \end{enumerate}
@@ -137,7 +137,7 @@ Capability maps~\cite{zacharias2007capability} precompute an arm's reachability.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{environment/figures/fig11_construction.png}
-\caption{Building the 2D regrasp map on one particular maze (radius 0.6\,m, tall fraction 0.5). (a) The maze from above: 15\,cm walls light, 25\,cm walls dark. The colored line is the block's path under the map's cheapest plan, colored by grasp offset. (b) A visualization of the regrasp map. Each bar is one piece: a connected set of poses for one grasp offset, placed by where it lies around the robot. Bars break where that grasp cannot get through a bay (shaded bands). Grey ticks are regrasp spots joining two pieces. No single bar reaches from start to goal, so the plan (black) must change grasp three times.}
+\caption{The 2D regrasp map for a maze with radius 0.6\,m and tall-wall fraction 0.5. (a) Top view, with 15\,cm walls in light grey and 25\,cm walls in dark grey. The line traces the block's path along the cheapest plan in the map; its color indicates the grasp offset. (b) Each capped bar represents a piece: a connected set of poses at a fixed grasp offset, positioned according to its location around the robot. Thin grey lines connect pieces where a regrasp is possible. The chosen plan is shown in black, with numbered circles marking its regrasps. No piece connects start to goal on its own. The plan uses three regrasps, the minimum required by the map. Shaded bands mark the bays; a bar breaks wherever its grasp cannot pass through a bay.}
 \label{fig:construction}
 \end{figure*}
 %****know wtf is going on in this 
@@ -145,7 +145,7 @@ Capability maps~\cite{zacharias2007capability} precompute an arm's reachability.
 
 \subsection{Ring Mazes}
 \label{sec:mazes}
-The ring maze is generated randomly depending on a seed, with a general setup aimed at requiring regrasps. This setup can be seen in Figure \ref{fig:construction} on the next page. The ring maze has some fraction (either 0.25 or 0.5, chosen randomly) of randomly selected wall segments that are taller than the others, which creates collision risk for potential trajectories. Additionally, the radius of the ring is randomly selected to be either 0.5, 0.6, or 0.7 meters, which creates reachability risk for trajectories. \\
+We generate ring mazes from random seeds using the layout shown in Fig.~\ref{fig:construction}. The block measures $60\times5\times5$\,cm. Corridors are 22\,cm wide and connect four or five bays with side lengths of 24--33\,cm. Each corridor and bay independently receives either 15\,cm or 25\,cm walls, with probability $f$ of receiving tall walls. We test each maze shape at both $f=0.25$ and $f=0.5$, using ring radii of 0.5, 0.6, and 0.7\,m. Tall walls can obstruct the arm, while the ring radius affects whether it can reach the required poses.
 
 The robot (positioned in the center of the ring) is tasked with moving a long rectangular block through the ring. Throughout our experiments, the block is carried flat just above the floor, so the state of the block is a planar pose $(x,y,\theta)$. A grasp is defined as a top-down pinch at offset $g$ from the block's center along its length. The gripper itself therefore travels inside the corridor (we selected wall heights such that next to a tall wall, the gripper's wrist is also inside the corridor, thus creating a collision that the planner must optimize around). We chose this setup in order to both force regrasping in most seeds as well as concretize the general problem of "threading" described in the introduction. 
 
@@ -156,11 +156,11 @@ The regrasp map is built from 2D footprints only: the block is a rectangle, and 
 \begin{enumerate}
     \item \textbf{Permitted block poses:} Flood-fill from the start pose over all grid poses where the block's footprint lies inside the maze.
     \item \textbf{Permitted grasps:} For each grasp offset $g\in\{0,2,\ldots,12\}$\,cm, keep the poses where the fingers and palm fit between the walls.
-    \item \textbf{Within-grasp edges:} Split each grasp's poses into connected pieces inside a piece the block can be carried without letting go, but between pieces it cannot.
+    \item \textbf{Within-grasp edges:} Split the valid poses for each grasp into connected pieces. Within a piece, the block can move without changing grasps. Moving between pieces requires a regrasp.
     \item \textbf{Between-grasp edges:} Where two pieces with different grasps share a block pose, and both grasps have room there to open the fingers, the block can be set down and regrasped.
 \end{enumerate}
 %****review for raymond
-Each vertex in this graph is a tuple containing (piece pose, regrasp spot, wrist orientation). To avoid an excess of nearby vertices that are functionally all the same, for each pair of overlapping pieces we keep only up to three regrasp spots, chosen to be spread out and at least 3 cm apart. \\
+Each vertex records a piece, a regrasp spot, and a wrist orientation. To avoid an excess of nearby vertices that are functionally all the same, for each pair of overlapping pieces we keep only up to three regrasp spots, chosen to be spread out and at least 3 cm apart. \\
 
 There are two kinds of edges in the graph: a \emph{regrasp} edge joins two vertices at the same block pose (same block pose but different grasps). A \emph{move} edge carries the block between two spots of the same piece while maintaining the same grasp, along a shortest grid path inside the piece. Each vertex is joined this way to its two nearest neighbors in its piece, with a spanning tree so the piece stays connected. \\
 %****review for raymond, why keep up to three regrasp spots?
@@ -193,7 +193,7 @@ For carry edges, the vertex, release, and transit checks are used, while for a c
 \subsection{Metrics}
 \label{sec:metrics}
 
-For each planner, we measure the following metrics by averaging across mazes generated by 52 different seeds:
+For each planner, we measure the following metrics over the 52 held-out solvable mazes (seeds 20--29):
 \begin{itemize}
     \item \textbf{Plan failure rate:} A plan \emph{fails} if any of its edges fails the ground-truth check of Sec.~\ref{sec:checker}. The rate is taken over \emph{solvable} mazes: those where some plan survives in the ground truth graph after every edge has been checked.
     \item \textbf{Checking cost:} We measure how many IK checks a planner needs to complete before it returns a trajectory. In general, we report this as a percentage relative to the amount of IK solves needed to check every edge in the ground truth graph. Building the 2D map and running Dijkstra are the same for every method and are left out of this cost.
@@ -250,7 +250,7 @@ In general, we would expect to see a tradeoff between the failure rate and check
 \begin{figure}[h]
 \centering
 \includegraphics[width=\columnwidth]{fig12_reach_table.pdf}
-\caption{The reach table along any line from the base; it is the same at every relative yaw and at both hand heights. Dots: whether IK finds a top-down grasp at each grid distance. Line: the table's $p$ after averaging each cell with its eight neighbors and clipping to $[0.001, 0.999]$, read off bilinearly as the planner does. Averaging turns each yes/no step at 0.400 and 0.775\,m into a ramp.}
+\caption{The reach table along any line from the base; it is the same at every relative yaw and at both hand heights. Dots: whether IK finds a top-down grasp at each grid distance. Line: the table's $p$ after averaging each cell with its eight neighbors and clipping to $[0.001, 0.999]$.}
 \label{fig:reach}
 \end{figure}
 
@@ -262,25 +262,24 @@ The reach predictor checks whether the iiwa's gripper is actually able to reach 
 
 The geometric predictor combines geometric signals from both the reach predictor and a wall predictor, which leverages knowledge of the height of maze walls. The wall predictor begins with a wall table, which uses IK to precompute a point cloud for the arm geometry for a grid of poses of the robot arm. This table is indexed by (distance from base)  ×  (hand yaw relative to radial line)  ×  (level), where level is $4$ discrete heights from the floor. For each index, we use IK to find $3$ robot poses that achieve the desired properties. We then store the point clouds of these three poses for downstream collision checks.\\
 
-The wall predictor is then a simple logistic regression that predicts the probability a given arm pose will fail IK or collide with a wall. It is trained using the following features:\\
+The wall predictor is then a simple logistic regression that predicts the probability a given arm pose will fail IK or collide with a wall. It is trained using the following features:
 \begin{enumerate}
 \item{\texttt{link\_clearance}}: the smallest signed distance from the iiwa links to a wall, using the wall table's point cloud.
 \item{\texttt{body\_clearance}}: the same as above, but for the gripper body.
 \item{\texttt{clear\_fraction}}: for the three IK shapes found, the fraction where no point is inside a wall.
 \item{\texttt{no\_ik}}: for some pose on an edge, there is no IK solution in the table.
 \item{\texttt{reach\_risk}}: the reach table's $p(success)$, ignoring walls.
-\item{\texttt{tall\_distance}}: the distance from the gripper to the nearest tall wall.\\
+\item{\texttt{tall\_distance}}: the distance from the gripper to the nearest tall wall.
 \end{enumerate}
 
 During inference, we take the arm pose and snap it to the closest arm pose found in the wall table. This allows us to extract the features needed in the predictor.
 
 \subsection{Planners}
-\subsubsection{Baseline} plain Dijkstra, no checks.
+\subsubsection{Baseline} plain Dijkstra, no checks. \\
 
-\subsubsection{Alternate 1, Check First} This planning approach checks a fixed fraction of the graph and deletes nodes according to three different methods. The first method uses the wall predictor to identify the riskiest edges in the graph. It checks edges above a risk threshold, deleting those that fail, and graph search is completed again. The second method randomly deletes edges to see if the wall predictor helps. The third only checks regrasp edges, based on the intuition that failures occur during regrasps since the arm must grab the block at a new fixed pose, which may lead to arm collisions that did not happen during a continuous carry motion. These methods prevent a full check of the graph and probe whether checking a fixed fraction of the graph can resolve baseline failures.
+\subsubsection{Alternate 1, Check First} This planning approach checks a fixed fraction of the graph and deletes nodes according to three different methods. The first method uses the wall predictor to identify the riskiest edges in the graph. It checks edges above a risk threshold, deleting those that fail, and graph search is completed again. The second method randomly deletes edges to see if the wall predictor helps. The third only checks regrasp edges, based on the intuition that failures occur during regrasps since the arm must grab the block at a new fixed pose, which may lead to arm collisions that did not happen during a continuous carry motion. These methods prevent a full check of the graph and probe whether checking a fixed fraction of the graph can resolve baseline failures. \\
 
-The first two use budgets of 2, 5, 10, 25 and 50\% of the graph's edges.
-\subsubsection{Alternate 2, risk-weighted Dijkstra} This approach uses both the reach and geometry predictors to modify each edge's cost. For each edge with previous cost $c$, the new cost is $c + \lambda(-\ln p)$ where $\lambda$ is a chosen hyperparameter and $p$ is the probability of the edge being achievable based on the kinematic risk predictors. We tested $\lambda \in \{0.1, 0.25, 0.5, 1, 2, 4, 8\}$. Note this method contains no direct IK checks beyond those needed to set up the kinematric risk predictors.
+\subsubsection{Alternate 2, Risk-weighted Dijkstra} This approach uses both the reach and geometry predictors to modify each edge's cost. For each edge with previous cost $c$, the new cost is $c + \lambda(-\ln p)$ where $\lambda$ is a chosen hyperparameter and $p$ is the probability of the edge being achievable based on the kinematic risk predictors. We tested $\lambda \in \{0.1, 0.25, 0.5, 1, 2, 4, 8\}$. Note this method contains no direct IK checks beyond those needed to set up the kinematric risk predictors. \\
 \subsubsection{Lazy Dijkstra} This approach observes that despite the large size of the graph, the chosen path is comparatively short. Therefore, it allows Dijkstra to first find a path, complete full IK and collision checks on that path, delete the first edge in the path that fail these checks, then replan. For this approach, we also investigate whether the geometric predictor can reduce the number of checks by prioritizing checks on riskier edges first.
 
 % (Floats are defined about a page before the text that cites them, so they land next to it.)
@@ -315,7 +314,6 @@ Check everything (reference) & all edges & 0.0 & 0.0--0.0 & 1.77 & 100.0 & 158.9
 % =====================================================================
 \section{Experiments}
 \label{sec:experiments}
-\statusdone{\texttt{run\_regrasp\_experiment.py} and \texttt{make\_regrasp\_figures.py}, Nov 27.}
 We sample mazes by drawing $180$ combinations of mazes with tall fraction in $\{0.25, 0.50\}$ and ring radius in $\{0.5, 0.6, 0.7\}$, across $30$ different seeds $0-29$. Sixteen mazes are invalid due to the ring self-intersecting or a geometry where it is impossible for a block to pass. This leaves $164$ valid mazes, which we construct 2D regrasp maps on and run the ground-truth check on every edge ($168$ seconds per maze on one core, or $7.7$ core hours in total). Following the ground-truth check, $149$ were solvable, which we use as the set of mazes for our planning methods.\\
 
 We run each planner on the $149$ solvable mazes and record how many successful paths each planner finds, as well as what fraction of the ground truth check is completed to achieve that successful path. For the geometric predictor, we use a training set of $108$ mazes with seeds $0-19$, and evaluate on the remaining $56$ held out mazes, with seeds $20-29$. Because the split is by seed, this ensures that every test maze is a shape the predictor was not trained on.  
@@ -326,18 +324,18 @@ We run each planner on the $149$ solvable mazes and record how many successful p
 
 \subsection{2D Regrasp Map}
 \label{sec:res-wrong}
-Of the 1,117,056 edges in the 164 maps, 60,806 (5.4\%) fail the ground-truth check (Fig.~\ref{fig:wrong}). Increasing the tall-wall fraction from $f=0.25$ to $f=0.5$ raises the failure rate from 3.8\% to 7.1\% even though the 2D map for each maze remains unchanged. Regrasp and carry edges both have failure rates of about 5.5\%, compared to 0.3\% for place edges. All 4,264 pick edges pass. The failure rate varies across mazes, with a median of 4.5\% and a maximum of 23\%; three mazes have no failing edges.
+Across the 164 valid mazes, the maps contain an average of 46 pieces, 1,691 vertices, and 6,811 edges. Building a map takes 12.8\,s on average. Of the 1,117,056 edges in the 164 maps, 60,806 (5.4\%) fail the ground-truth check (Fig.~\ref{fig:wrong}). Increasing the tall-wall fraction from $f=0.25$ to $f=0.5$ raises the failure rate from 3.8\% to 7.1\% even though the 2D map for each maze remains unchanged. Regrasp and carry edges both have failure rates of about 5.5\%, compared to 0.3\% for place edges. All 4,264 pick edges pass. The failure rate varies across mazes, with a median of 4.5\% and a maximum of 23\%; three mazes have no failing edges. \\
 
-Most failures are collisions, not reach. In 74\% of the failing edges, the grasp pose places the arm or block in collision with a wall. Another 10\% fail during a carry because of collisions with the maze, and 3\% during placement or lift-off. Missing IK solutions account for 13\% of the failures, while joint jumps account for less than 1\%. A predictor based only on arm reachability therefore misses the main source of infeasibility in these mazes (Sec.~\ref{sec:res-predictor}).
+Most failures are collisions, not reach. In 74\% of the failing edges, the grasp pose places the arm or block in collision with a wall. Another 10\% fail during a carry because of collisions with the maze, and 3\% during placement or lift-off. Missing IK solutions account for 13\% of the failures, while joint jumps account for less than 1\%. A predictor based only on arm reachability therefore misses the main source of infeasibility in these mazes (Sec.~\ref{sec:res-predictor}). \\
 
-The relatively low edge failure rate does not translate into reliable plans. Plain Dijkstra returns an arm-infeasible plan in 115 of the 149 solvable mazes (77\%). This rate rises from 63\% at $f=0.25$ to 92\% at $f=0.5$ and exceeds 50\% at every ring radius (Fig.~\ref{fig:wrong}c). A single infeasible edge is enough to invalidate a plan. In 111 of the 115 failed plans, the first failing edge involves a collision with the maze.
+The relatively low edge failure rate does not translate into reliable plans. Plain Dijkstra returns an arm-infeasible plan in 115 of the 149 solvable mazes (77\%). This rate rises from 63\% at $f=0.25$ to 92\% at $f=0.5$ and exceeds 50\% at every ring radius (Fig.~\ref{fig:wrong}c). A single infeasible edge is enough to invalidate a plan. In 111 of the 115 failed plans, the first failing edge involves a collision with the maze. \\
 
 The map also underestimates the number of regrasps needed. Its cheapest plans use an average of 1.2 regrasps across the 149 solvable mazes, compared with 2.0 for the best arm-feasible plans. In 84 mazes, the arm requires at least one additional regrasp. Fig.~\ref{fig:example} shows one such example maze: the map's plan carries the block into the goal pocket using a grasp that causes the wrist to collide with a 25\,cm wall. The feasible plan requires one more regrasp before entering the pocket.
 
 
 \subsection{Predictor Quality}
 \label{sec:res-predictor}
-
+To measure the quality of our predictors, we use AUC using the ground truth checks as the reference order. This is because all of the alternate planners effectively use the predictors to rank edges for checks. From Table 2, we see that reach table was only slightly more accurate than completely random, showing that wall collisions rather than kinematic reachability led to maze edge failures. The nearby-wall heuristic measures the straight-line distance from the gripper to the nearest tall wall. This is taken as a minimum across the entire carry or regrasp edge. While this improves the AUC compared to the reach table, the geometric predictor which includes the nearby-wall heuristic as well as other geometric heuristics performs the strongest, at $0.94$ AUC.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.72\textwidth]{fig10_perwall_predictor.pdf}
@@ -369,15 +367,15 @@ Geometric predictor & \textbf{0.94} [0.94, 0.95] \\
 \label{sec:res-main}
 
 
-Table~\ref{tab:main} and Fig.~\ref{fig:main} collect the main results.
+Table~\ref{tab:main} and Fig.~\ref{fig:main} collect the main results. \\
 
-\paragraph{Baseline.} Fails in a majority of cases. Its average regrasps across mazes is lower than the optimal set by checking everything, which is reflective of the fact that the cheap graph is an optimistic version of the true graph, and thus the baseline is prone to taking trajectories with fewer regrasps but greater risk of collisions.
+\paragraph{Baseline} Fails in a majority of cases. Its average regrasps across mazes is lower than the optimal set by checking everything, which is reflective of the fact that the cheap graph is an optimistic version of the true graph, and thus the baseline is prone to taking trajectories with fewer regrasps but greater risk of collisions. \\
 
-\paragraph{Alternate 1, check first.} Attains a low failure rate of 7.7\%. However, this comes at the cost of having the highest IK cost among all the alternate methods. The riskiest 25\% of edges were checked, which required roughly a third of the cost of checking every edge exhaustively. Figure \ref{fig:main} shows that prioritizing edges that fail based on the geometric predictor is the most effective, and that the reach predictor has less relevance.
+\paragraph{Alternate 1, check first} Attains a low failure rate of 7.7\%. However, this comes at the cost of having the highest IK cost among all the alternate methods. The riskiest 25\% of edges were checked, which required roughly a third of the cost of checking every edge exhaustively. Figure \ref{fig:main} shows that prioritizing edges that fail based on the geometric predictor is the most effective, and that the reach predictor has less relevance. \\
 
-\paragraph{Alternate 2, risk-weighted Dijkstra.} Fails in 48.1\% of cases. This is an improvement over the baseline, and the average number of regrasps is closer to the checking everything ceiling. It comes with the advantage of not requiring any IK checks, but this may also explain why the failure rate is still quite high. 
+\paragraph{Alternate 2, risk-weighted Dijkstra} Fails in 48.1\% of cases. This is an improvement over the baseline, and the average number of regrasps is closer to the checking everything ceiling. It comes with the advantage of not requiring any IK checks, but this may also explain why the failure rate is still quite high.  \\
 
-\paragraph{Lazy Dijkstra.} [Hailey - TODO]
+\paragraph{Lazy Dijkstra} Lazy Dijkstra achieves $0$\% failure with the optimal number of regrasps, by construction. The IK cost is low, at $3.4\%$ of the ground truth check. With the geometric predictor, which allows the lazy Dijkstra to check riskiest edges first, the IK cost is reduced further, to $2.1\%$ of the ground truth check. \\
 
 
 
@@ -419,12 +417,33 @@ Reach table & 1 & 19.2 & 12.25 & 3.29 & 1.011 & & 1.4 & 29.11 & 6.05 & 1.003 \\
 \section{Discussion and Limitations}
 \paragraph{Discussion}
 \label{sec:discussion}
-[Hailey - TODO]
+Our experits and results reveal the following findings:
+
+\emph{A mostly correct map does not give mostly correct plans.} Only 5\% of the 2D map's edges fail, yet plain Dijkstra's plan fails in 77\% of the
+solvable mazes. We first suspected that the high rate of failures was due to Dijkstra choosing riskier paths in order to minimize regrasps. However, edges on its plans fail at the same rate as edges overall (4.9\% vs.\ 5.0\%). Instead, the length of regrasp plans to complete a maze, at an average of 57 edges, caused the large fraction of failures. With so many edges chained in a single plan, and with failing edges clustered near bends in the maze, the probability of a failing plan compounded.
+
+
+\emph{Reach is not what breaks plans.} Reachability is the usual way to filter grasps~\cite{zacharias2007capability}, and it was the first predictor we built. However, due to the highly constrained setting of our task, only 13\% of edges fail because the hand is out of reach. Instead, most edges failed due to collisions with walls in our maze. This led to our geometric predictor which incorporated the 3D height information our 2D map lacked to much more informative about failing edges (AUC 0.94) compared to the usual reach predictor (AUC 0.57).
+
+\emph{Regrasps are not the risky step.} Regrasp and carry edges fail at the same rate (5.0\%). Checking only the regrasp edges costs 64\% of a full check and still leaves 65\% of plans failing. Once failures are understood
+as the arm meeting a wall, this makes sense: what matters is where the hand is relative to the tall walls, not whether it has just changed grasp, and a
+carry visits many such places.
+
+Together, these findings explain why Lazy Dijkstra~\cite{bohlin2000lazyprm,dellin2016lazysp} succeeds over the other methods. Because errors compound along a plan, no edge on it can go unchecked. An AUC of 0.94 is far from the near-certainty each edge would need, which is why risk-weighted Dijkstra without checks still fails in 48\% of mazes. Because failures depend on where the arm is rather than on the kind of edge, no simple rule says which
+part of the graph to check. Even the predictor's riskiest quarter of edges, checked before planning, leaves 7.7\% of plans failing at a third of the cost of a full check, because most of those checks land on edges no plan
+uses. The predictor's role is then left as an improvement to Lazy Dijkstra, by deciding which edge to check first, cutting checking from 3.4\% to 2.1\% of a full check. 
 
 
 \paragraph{Limitations}
 \label{sec:limitations}
-[Raymond - TODO]
+\begin{itemize}
+  \item \emph{Kinematic feasibility and checker limitations.} Our evaluation is limited to kinematic feasibility. We check IK and collisions, but do not simulate contact, friction, or dynamics. We therefore assume that a kinematically feasible regrasp succeeds. Feasibility also depends on the checker: each vertex stores the first valid IK solution from three initial guesses, and release and transit motions are fixed. An edge rejected by this checker could be feasible with a different arm configuration or motion planner. The reported 5.4\% edge failure rate and the set of solvable mazes should be read with this restriction in mind.
+  \item \emph{Small test set and parameter tuning.} The main comparison contains 52 test mazes, which leaves substantial uncertainty in the failure rates. For example, check first's 7.7\% failure rate has a 95\% interval of 1.9--15.4\%. We also selected the risk weight $\lambda=2$ in Table~\ref{tab:main} because it performed best among the values tried on these same test mazes, making that result optimistic.
+  \item \emph{Untested planning choices.}
+  We did not vary the grid resolution, the limit of three regrasp spots per overlap, or the edge costs of 1 per regrasp and 0.1 per meter. These costs favor fewer regrasps and shorter paths; they do not represent execution time.
+\end{itemize}
+
+
 
 % =====================================================================
 \section{Conclusion}
@@ -433,6 +452,7 @@ Building a regrasp map from 2D footprints takes 13\,s, compared with 168\,s to c
 
 
 % =====================================================================
+\newpage
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
