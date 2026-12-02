@@ -255,6 +255,13 @@ Since the features relate to arm poses, an edge is evaluated by taking the minim
 \label{fig:example}
 \end{figure*}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig15_wall_collision.pdf}
+\caption{Why the 2D regrasp map fails: the deepest collision among plain Dijkstra's failing grasp poses in all mazes (tall fraction 0.5, radius 0.5\,m, seed 3), rendered in Drake. (a) Plain Dijkstra's grasp pose, with a 12\,cm grasp. The block, fingers and palm fit in the pocket, so the 2D map keeps this pose, but the collision box of the wrist (iiwa link 6, red) reaches over a 25\,cm wall. The inset is a vertical cross-section across the wall at the wrist: the box overlaps the wall by 15\,mm (solid red). (b) The arm-checked plan holds the block at the same spot with the same grasp, turned 180$^\circ$; the wrist's box stays on the pocket side, 8\,mm clear. Collisions are checked with Drake's box model of the iiwa links.}
+\label{fig:collision}
+\end{figure*}
+
 We sample mazes by drawing $180$ combinations of mazes with tall fraction in $\{0.25, 0.50\}$ and ring radius in $\{0.5, 0.6, 0.7\}$, across $30$ different seeds $0-29$. Sixteen mazes are invalid due to the ring self-intersecting or a geometry where it is impossible for a block to pass. This leaves $164$ valid mazes, which we construct 2D regrasp maps on and run the reference check on every edge ($168$ seconds per maze on one core, or $7.7$ core hours in total). Following the reference check, $149$ were solvable, which we use as the set of mazes for our planning methods.
 
 We run each planner on the $149$ solvable mazes and record how many successful paths each planner finds, as well as what fraction of the reference check is completed to achieve that successful path. For the geometric predictor, we use a training set of $108$ mazes with seeds $0-19$, and evaluate on the remaining $56$ held out mazes, with seeds $20-29$. Because the split is by seed, this ensures that every test maze is a shape the predictor was not trained on.  
@@ -277,7 +284,7 @@ Across the 164 valid mazes, the maps contain an average of 46 pieces, 1,691 vert
 
 Most failures are caused by wall collisions as opposed to being caused by reachability issues (seen in figure \ref{fig:wrong}). In 74\% of the failing edges, the grasp pose places the arm or block in collision with a wall. Another 10\% fail during a carry because of collisions with the maze, and 3\% during placement or lift-off. Missing IK solutions account for 13\% of the failures, while joint jumps account for less than 1\%. A predictor based only on arm reachability therefore misses the main source of infeasibility in these mazes (Sec.~\ref{sec:res-predictor}).
 
-The relatively low edge failure rate does not translate into reliable plans. Plain Dijkstra returns an arm-infeasible plan in 115 of the 149 solvable mazes (77\%). This rate rises from 63\% at $f=0.25$ to 92\% at $f=0.5$ and exceeds 50\% at every ring radius (Fig.~\ref{fig:wrong}c). In 111 of the 115 failed plans, the first failing edge involves a collision with the maze.
+The relatively low edge failure rate does not translate into reliable plans. Plain Dijkstra returns an arm-infeasible plan in 115 of the 149 solvable mazes (77\%). This rate rises from 63\% at $f=0.25$ to 92\% at $f=0.5$ and exceeds 50\% at every ring radius (Fig.~\ref{fig:wrong}c). In 111 of the 115 failed plans, the first failing edge involves a collision with the maze (Fig.~\ref{fig:collision} shows the deepest one).
 
 The map also underestimates the number of regrasps needed. Its cheapest plans use an average of 1.2 regrasps across the 149 solvable mazes, compared with 2.0 for the best arm-feasible plans. In 84 mazes, the arm requires at least one additional regrasp. Fig.~\ref{fig:example} shows one such example maze: the map's plan carries the block into the goal pocket using a grasp that causes the wrist to collide with a 25\,cm wall. The feasible plan requires one more regrasp before entering the pocket.
 
