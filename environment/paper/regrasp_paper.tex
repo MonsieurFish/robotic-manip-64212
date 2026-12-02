@@ -254,9 +254,16 @@ Failure rate and checking cost pull against each other: a method that checks not
 \subsection{Kinematic Risk Predictors (used for alternate 1 and 2)}
 \label{sec:reach}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig12_reach_table.pdf}
+\caption{The reach table along any line from the base; it is the same at every relative yaw and at both hand heights. Dots: whether IK finds a top-down grasp at each grid distance. Line: the table's $p$ after averaging each cell with its eight neighbors and clipping to $[0.001, 0.999]$, read off bilinearly as the planner does. Averaging turns each yes/no step at 0.400 and 0.775\,m into a ramp.}
+\label{fig:reach}
+\end{figure}
+
 \subsubsection{Reach predictor}
 
-The reach predictor checks whether the iiwa's gripper is actually able to reach a given pose. Because of the rotational symmetry of the ring setup and the iiwa's ability to rotate its base joint, this is effectively only a function of distance from the base (relative yaw also matters in theory, but in our tests is also largely dependent on radius from the base). To build the reach predictor, we solve IK at a fixed number of points at various radii and fit linear ramps to represent the probability of success. We then use these fitted probabilities $p$ for a variety of purposes discussed later. \\
+The reach predictor checks whether the iiwa's gripper is actually able to reach a given pose. Because of the rotational symmetry of the ring setup and the iiwa's ability to rotate its base joint, this is effectively only a function of distance from the base (relative yaw also matters in theory, but in our tests is also largely dependent on radius from the base). To build the reach predictor, we solve IK at a fixed number of points at various radii and fit linear ramps to represent the probability of success (Fig.~\ref{fig:reach}). We then use these fitted probabilities $p$ for a variety of purposes discussed later. \\
 
 \subsubsection{Geometric Predictor}
 
